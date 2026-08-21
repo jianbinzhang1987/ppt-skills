@@ -1,0 +1,37 @@
+{
+  "schema_version": "0.1.0",
+  "id": "business_blue_v1",
+  "family": "business_blue",
+  "identity": {"name": "Business Blue", "logo_policy": {"usage": "minimal", "allowed_positions": ["bottom_right"]}},
+  "tokens": {
+    "colors": {"brand_primary": "#0B4DA2", "brand_accent": "#2F7ED8", "text_primary": "#17202A", "text_secondary": "#5B6673", "surface": "#F8FAFD", "surface_alt": "#EEF4FA", "line": "#D5DFEA", "positive": "#267A57", "warning": "#A86A1B", "negative": "#A33F49"},
+    "typography": {
+      "display": {"family": "PingFang SC", "fallback": ["Microsoft YaHei", "Aptos", "Arial"], "weight": 700},
+      "title": {"family": "PingFang SC", "fallback": ["Microsoft YaHei", "Aptos", "Arial"], "weight": 600},
+      "body": {"family": "PingFang SC", "fallback": ["Microsoft YaHei", "Aptos", "Arial"], "weight": 400},
+      "caption": {"family": "PingFang SC", "fallback": ["Microsoft YaHei", "Aptos", "Arial"], "weight": 400}
+    },
+    "spacing": {"xs": 0.018, "sm": 0.032, "md": 0.052, "lg": 0.078},
+    "radius": {"panel": 0.008},
+    "shadow_policy": "none"
+  },
+  "visual_grammar": {
+    "composition": {"symmetry": "medium", "asymmetry": "medium", "preferred_families": ["dominant_visual", "editorial", "split", "matrix", "sequence", "center_stage"], "discouraged_families": ["radial"]},
+    "whitespace": "medium",
+    "visual_noise": "low",
+    "container": {"card_usage": "low", "preferred": ["open_regions", "quiet_rules", "bands"], "discouraged": ["floating_cards", "glass_panels", "decorative_cards"]},
+    "hierarchy": {"headline_dominance": "high", "metric_scale": "large"},
+    "backgrounds": {"dominant": "light", "dark_slide_roles": ["transition", "close"]}
+  },
+  "data_visualization": {
+    "charts": {"palette_mode": "semantic", "gridlines": "minimal", "legend": "direct_label", "three_d": false},
+    "tables": {"vertical_rules": false, "zebra_rows": false, "header_style": "quiet_fill"},
+    "diagrams": {"line_weight": "light", "arrow_style": "simple", "semantic_color_usage": "medium"}
+  },
+  "imagery": {
+    "photography": {"preferred": ["documentary", "natural_light", "enterprise_context"], "forbidden": ["generic_handshake", "overposed_stock", "exaggerated_ai_glow"]},
+    "generated_images": {"allowed_roles": ["atmosphere", "concept_art"], "forbidden_roles": ["factual_chart", "source_evidence", "screenshot"]}
+  },
+  "iconography": {"usage": "low", "style": "clean_outline", "stroke_weight": 1.5},
+  "language": {"tone": ["concise", "credible", "businesslike"], "title_style": "assertion", "max_title_chars_zh": 26, "preferred_terms": {}, "forbidden_terms": ["赋能", "颠覆一切", "遥遥领先"]}
+}

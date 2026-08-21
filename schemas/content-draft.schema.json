@@ -1,0 +1,76 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ppt-skills.local/schemas/content-draft.schema.json",
+  "title": "Evidence-Grounded Content Draft",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "id", "request_id", "draft_type", "author", "review"],
+  "properties": {
+    "schema_version": {"const": "0.1.0"},
+    "id": {"type": "string", "minLength": 1},
+    "request_id": {"type": "string", "minLength": 1},
+    "draft_type": {"enum": ["supporting_summary", "source_summaries"]},
+    "author": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["type", "id"],
+      "properties": {
+        "type": {"enum": ["model", "human"]},
+        "id": {"type": "string", "minLength": 1}
+      }
+    },
+    "supporting_items": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 6,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["text", "evidence_refs", "source_refs"],
+        "properties": {
+          "text": {"type": "string", "minLength": 1},
+          "evidence_refs": {"type": "array", "minItems": 1, "uniqueItems": true, "items": {"type": "string"}},
+          "source_refs": {"type": "array", "minItems": 1, "uniqueItems": true, "items": {"type": "string"}}
+        }
+      }
+    },
+    "source_summaries": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["source_ref", "text"],
+        "properties": {
+          "source_ref": {"type": "string", "minLength": 1},
+          "text": {"type": "string", "minLength": 1},
+          "locator": {"type": "string"}
+        }
+      }
+    },
+    "review": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["status", "reviewer_type", "reviewer_id", "no_invention", "source_semantics_preserved", "evidence_checked"],
+      "properties": {
+        "status": {"enum": ["approved", "rejected", "pending"]},
+        "reviewer_type": {"enum": ["human", "independent_model"]},
+        "reviewer_id": {"type": "string", "minLength": 1},
+        "no_invention": {"type": "boolean"},
+        "source_semantics_preserved": {"type": "boolean"},
+        "evidence_checked": {"type": "boolean"},
+        "notes": {"type": "string"}
+      }
+    }
+  },
+  "allOf": [
+    {
+      "if": {"properties": {"draft_type": {"const": "supporting_summary"}}, "required": ["draft_type"]},
+      "then": {"required": ["supporting_items"]}
+    },
+    {
+      "if": {"properties": {"draft_type": {"const": "source_summaries"}}, "required": ["draft_type"]},
+      "then": {"required": ["source_summaries"]}
+    }
+  ]
+}

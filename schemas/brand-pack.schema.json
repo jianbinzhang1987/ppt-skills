@@ -1,0 +1,193 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ppt-skills.local/schemas/brand-pack.schema.json",
+  "title": "Presentation Brand Pack",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "id", "family", "tokens", "visual_grammar", "data_visualization", "imagery", "language"],
+  "properties": {
+    "schema_version": {"const": "0.1.0"},
+    "id": {"type": "string", "pattern": "^[a-z0-9][a-z0-9._-]+$"},
+    "family": {"type": "string", "minLength": 1},
+    "identity": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "name": {"type": "string"},
+        "logo_policy": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "usage": {"enum": ["none", "minimal", "standard", "prominent"]},
+            "allowed_positions": {"type": "array", "uniqueItems": true, "items": {"enum": ["top_left", "top_right", "bottom_left", "bottom_right", "center"]}}
+          }
+        }
+      }
+    },
+    "tokens": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["colors", "typography", "spacing"],
+      "properties": {
+        "colors": {
+          "type": "object",
+          "minProperties": 3,
+          "additionalProperties": {"type": "string", "pattern": "^#[0-9A-Fa-f]{6}$"}
+        },
+        "typography": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["display", "title", "body"],
+          "properties": {
+            "display": {"$ref": "#/$defs/fontToken"},
+            "title": {"$ref": "#/$defs/fontToken"},
+            "body": {"$ref": "#/$defs/fontToken"},
+            "caption": {"$ref": "#/$defs/fontToken"},
+            "mono": {"$ref": "#/$defs/fontToken"}
+          }
+        },
+        "spacing": {
+          "type": "object",
+          "additionalProperties": {"type": "number", "minimum": 0}
+        },
+        "radius": {"type": "object", "additionalProperties": {"type": "number", "minimum": 0}},
+        "shadow_policy": {"enum": ["none", "minimal", "soft", "expressive"]}
+      }
+    },
+    "visual_grammar": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["composition", "whitespace", "container", "hierarchy", "backgrounds"],
+      "properties": {
+        "composition": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "symmetry": {"enum": ["low", "medium", "high"]},
+            "asymmetry": {"enum": ["low", "medium", "high"]},
+            "preferred_families": {"type": "array", "uniqueItems": true, "items": {"type": "string"}},
+            "discouraged_families": {"type": "array", "uniqueItems": true, "items": {"type": "string"}}
+          }
+        },
+        "whitespace": {"enum": ["low", "medium", "high", "very_high"]},
+        "visual_noise": {"enum": ["low", "medium", "high"]},
+        "container": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "card_usage": {"enum": ["none", "low", "medium", "high"]},
+            "preferred": {"type": "array", "uniqueItems": true, "items": {"type": "string"}},
+            "discouraged": {"type": "array", "uniqueItems": true, "items": {"type": "string"}}
+          }
+        },
+        "hierarchy": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "headline_dominance": {"enum": ["low", "medium", "high", "very_high"]},
+            "metric_scale": {"enum": ["normal", "large", "hero"]}
+          }
+        },
+        "backgrounds": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "dominant": {"enum": ["light", "dark", "mixed"]},
+            "dark_slide_roles": {"type": "array", "uniqueItems": true, "items": {"type": "string"}}
+          }
+        }
+      }
+    },
+    "data_visualization": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["charts", "tables", "diagrams"],
+      "properties": {
+        "charts": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "palette_mode": {"enum": ["brand", "semantic", "mixed"]},
+            "gridlines": {"enum": ["none", "minimal", "standard"]},
+            "legend": {"enum": ["none", "direct_label", "compact_legend", "standard"]},
+            "three_d": {"const": false}
+          }
+        },
+        "tables": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "vertical_rules": {"type": "boolean"},
+            "zebra_rows": {"type": "boolean"},
+            "header_style": {"type": "string"}
+          }
+        },
+        "diagrams": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "line_weight": {"enum": ["light", "medium", "heavy"]},
+            "arrow_style": {"type": "string"},
+            "semantic_color_usage": {"enum": ["low", "medium", "high"]}
+          }
+        }
+      }
+    },
+    "imagery": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["photography", "generated_images"],
+      "properties": {
+        "photography": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "preferred": {"type": "array", "uniqueItems": true, "items": {"type": "string"}},
+            "forbidden": {"type": "array", "uniqueItems": true, "items": {"type": "string"}}
+          }
+        },
+        "generated_images": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "allowed_roles": {"type": "array", "uniqueItems": true, "items": {"type": "string"}},
+            "forbidden_roles": {"type": "array", "uniqueItems": true, "items": {"type": "string"}}
+          }
+        }
+      }
+    },
+    "iconography": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "usage": {"enum": ["none", "low", "medium", "high"]},
+        "style": {"type": "string"},
+        "stroke_weight": {"type": "number", "minimum": 0}
+      }
+    },
+    "language": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["tone", "title_style"],
+      "properties": {
+        "tone": {"type": "array", "minItems": 1, "uniqueItems": true, "items": {"type": "string"}},
+        "title_style": {"enum": ["topic", "assertion", "question", "mixed"]},
+        "max_title_chars_zh": {"type": "integer", "minimum": 1},
+        "preferred_terms": {"type": "object", "additionalProperties": {"type": "string"}},
+        "forbidden_terms": {"type": "array", "uniqueItems": true, "items": {"type": "string"}}
+      }
+    }
+  },
+  "$defs": {
+    "fontToken": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["family", "weight"],
+      "properties": {
+        "family": {"type": "string", "minLength": 1},
+        "fallback": {"type": "array", "items": {"type": "string"}},
+        "weight": {"type": "integer", "minimum": 100, "maximum": 900, "multipleOf": 100}
+      }
+    }
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ppt-skills.local/schemas/theme-comparison.schema.json",
+  "title": "Theme Comparison",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "pack_ids", "dimensions", "distinct_dimensions", "same_dimensions"],
+  "properties": {
+    "schema_version": {"const": "0.1.0"},
+    "deck_id": {"type": "string"},
+    "pack_ids": {"type": "array", "minItems": 2, "uniqueItems": true, "items": {"type": "string"}},
+    "dimensions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["dimension", "values", "varies"],
+        "properties": {
+          "dimension": {"type": "string"},
+          "values": {"type": "object"},
+          "varies": {"type": "boolean"}
+        }
+      }
+    },
+    "distinct_dimensions": {"type": "array", "items": {"type": "string"}},
+    "same_dimensions": {"type": "array", "items": {"type": "string"}}
+  }
+}

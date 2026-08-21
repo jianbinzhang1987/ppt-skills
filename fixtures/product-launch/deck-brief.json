@@ -1,0 +1,39 @@
+{
+  "schema_version": "0.1.0",
+  "deck_id": "product_launch_001",
+  "topic": {
+    "title": "Nova One 产品发布会",
+    "slug": "nova-one-launch",
+    "domain": "consumer_ai_hardware"
+  },
+  "audience": {
+    "primary": ["customers", "media"],
+    "secondary": ["partners", "developers"]
+  },
+  "objective": {
+    "primary": "sell",
+    "secondary": ["inform", "persuade"]
+  },
+  "delivery": {
+    "mode": "live_stage",
+    "duration_minutes": 18,
+    "presenter_present": true,
+    "standalone_readability": "low"
+  },
+  "evidence": {
+    "fidelity": "strict",
+    "invented_data": "forbidden",
+    "citation_policy": "important_claims"
+  },
+  "brand": {
+    "pack_ref": "product_launch_dark_v1",
+    "family": "product_launch_dark"
+  },
+  "constraints": {
+    "target_slides": 10,
+    "max_slides": 12,
+    "appendix_allowed": false,
+    "aspect_ratio": "16:9",
+    "language": "zh-CN"
+  }
+}

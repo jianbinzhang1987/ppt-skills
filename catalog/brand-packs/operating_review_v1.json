@@ -1,0 +1,37 @@
+{
+  "schema_version": "0.1.0",
+  "id": "operating_review_v1",
+  "family": "operating_review",
+  "identity": {"name": "Operating Review Neutral", "logo_policy": {"usage": "minimal", "allowed_positions": ["bottom_right"]}},
+  "tokens": {
+    "colors": {"brand_primary": "#17324D", "brand_accent": "#2B6F92", "text_primary": "#171A1F", "text_secondary": "#5E6670", "surface": "#F7F8FA", "surface_alt": "#EEF2F5", "line": "#D8DEE6", "positive": "#2B6B4C", "warning": "#A46A22", "negative": "#9C3F3F"},
+    "typography": {
+      "display": {"family": "PingFang SC", "fallback": ["Microsoft YaHei", "Arial"], "weight": 700},
+      "title": {"family": "PingFang SC", "fallback": ["Microsoft YaHei", "Arial"], "weight": 600},
+      "body": {"family": "PingFang SC", "fallback": ["Microsoft YaHei", "Arial"], "weight": 400},
+      "caption": {"family": "PingFang SC", "fallback": ["Microsoft YaHei", "Arial"], "weight": 400}
+    },
+    "spacing": {"xs": 0.018, "sm": 0.03, "md": 0.045, "lg": 0.065},
+    "radius": {"panel": 0.006},
+    "shadow_policy": "none"
+  },
+  "visual_grammar": {
+    "composition": {"symmetry": "medium", "asymmetry": "medium", "preferred_families": ["dominant_visual", "matrix", "split", "sequence", "editorial", "center_stage"], "discouraged_families": ["radial", "full_bleed"]},
+    "whitespace": "medium",
+    "visual_noise": "low",
+    "container": {"card_usage": "low", "preferred": ["open_regions", "quiet_rules", "bands"], "discouraged": ["floating_cards", "glass_panels"]},
+    "hierarchy": {"headline_dominance": "high", "metric_scale": "large"},
+    "backgrounds": {"dominant": "light", "dark_slide_roles": ["transition"]}
+  },
+  "data_visualization": {
+    "charts": {"palette_mode": "semantic", "gridlines": "minimal", "legend": "direct_label", "three_d": false},
+    "tables": {"vertical_rules": false, "zebra_rows": false, "header_style": "quiet_fill"},
+    "diagrams": {"line_weight": "light", "arrow_style": "simple", "semantic_color_usage": "medium"}
+  },
+  "imagery": {
+    "photography": {"preferred": ["documentary", "contextual"], "forbidden": ["generic_stock", "decorative_people"]},
+    "generated_images": {"allowed_roles": ["atmosphere"], "forbidden_roles": ["factual_chart", "source_evidence", "dashboard"]}
+  },
+  "iconography": {"usage": "low", "style": "outline", "stroke_weight": 1.5},
+  "language": {"tone": ["concise", "factual", "operational"], "title_style": "assertion", "max_title_chars_zh": 28, "preferred_terms": {}, "forbidden_terms": ["赋能", "全面领先", "闭环一切"]}
+}

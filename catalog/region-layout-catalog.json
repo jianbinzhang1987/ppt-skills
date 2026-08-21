@@ -1,0 +1,186 @@
+{
+  "schema_version": "0.2.0",
+  "catalog_version": "0.1.0",
+  "archetypes": [
+    {
+      "id": "center-stage-message",
+      "family": "center_stage",
+      "intent": "A single message, question, or conclusion dominates the slide.",
+      "compatibility": {"expression_families": ["statement"], "roles": ["open", "claim", "transition", "close"], "densities": ["zero", "low"]},
+      "regions": {
+        "primary": {"kind": "primary", "x": 0.08, "y": 0.18, "w": 0.84, "h": 0.64, "z": 1, "required": true},
+        "brand": {"kind": "brand", "x": 0.84, "y": 0.91, "w": 0.10, "h": 0.035, "z": 2, "required": false}
+      },
+      "reading_order": ["primary", "brand"],
+      "anchor": "primary",
+      "constraints": {"collision_allowed": false, "minimum_gap": 0.02, "overflow_strategy": "alternate_archetype_then_fail"}
+    },
+    {
+      "id": "center-stage-proof",
+      "family": "center_stage",
+      "intent": "One proof object is centered and visually dominant with compact support below it.",
+      "compatibility": {"expression_families": ["metric", "chart", "diagram"], "roles": ["evidence", "orient", "explain"], "densities": ["low", "medium"]},
+      "regions": {
+        "headline": {"kind": "headline", "x": 0.07, "y": 0.05, "w": 0.86, "h": 0.11, "z": 2, "required": false},
+        "primary": {"kind": "primary", "x": 0.12, "y": 0.22, "w": 0.76, "h": 0.57, "z": 1, "required": true},
+        "secondary": {"kind": "secondary", "x": 0.18, "y": 0.82, "w": 0.64, "h": 0.07, "z": 2, "required": false},
+        "source": {"kind": "source", "x": 0.07, "y": 0.93, "w": 0.86, "h": 0.035, "z": 2, "required": false}
+      },
+      "reading_order": ["headline", "primary", "secondary", "source"],
+      "anchor": "primary",
+      "constraints": {"collision_allowed": false, "minimum_gap": 0.02, "overflow_strategy": "alternate_archetype_then_fail"}
+    },
+    {
+      "id": "center-stage-decision",
+      "family": "center_stage",
+      "intent": "A recommendation or explicit decision is centered, with a short action/support region beneath it.",
+      "compatibility": {"expression_families": ["decision_summary", "statement"], "roles": ["orient", "recommend", "decide"], "densities": ["low", "medium"]},
+      "regions": {
+        "headline": {"kind": "headline", "x": 0.07, "y": 0.06, "w": 0.86, "h": 0.10, "z": 2, "required": false},
+        "primary": {"kind": "primary", "x": 0.12, "y": 0.23, "w": 0.76, "h": 0.27, "z": 1, "required": true},
+        "secondary": {"kind": "secondary", "x": 0.12, "y": 0.56, "w": 0.76, "h": 0.25, "z": 1, "required": false},
+        "source": {"kind": "source", "x": 0.07, "y": 0.93, "w": 0.86, "h": 0.035, "z": 2, "required": false}
+      },
+      "reading_order": ["headline", "primary", "secondary", "source"],
+      "anchor": "primary",
+      "constraints": {"collision_allowed": false, "minimum_gap": 0.02, "overflow_strategy": "alternate_archetype_then_fail"}
+    },
+    {
+      "id": "dominant-visual-rail",
+      "family": "dominant_visual",
+      "intent": "A large evidence visual occupies most of the slide with a narrow interpretation rail.",
+      "compatibility": {"expression_families": ["chart", "annotated_figure", "photo", "map"], "roles": ["evidence"], "densities": ["low", "medium", "high"]},
+      "regions": {
+        "headline": {"kind": "headline", "x": 0.06, "y": 0.05, "w": 0.88, "h": 0.11, "z": 2, "required": false},
+        "primary": {"kind": "primary", "x": 0.06, "y": 0.20, "w": 0.66, "h": 0.66, "z": 1, "required": true},
+        "secondary": {"kind": "secondary", "x": 0.76, "y": 0.24, "w": 0.18, "h": 0.48, "z": 2, "required": false},
+        "source": {"kind": "source", "x": 0.06, "y": 0.93, "w": 0.88, "h": 0.035, "z": 2, "required": false}
+      },
+      "reading_order": ["headline", "primary", "secondary", "source"],
+      "anchor": "primary",
+      "constraints": {"collision_allowed": false, "minimum_gap": 0.02, "overflow_strategy": "alternate_archetype_then_fail"}
+    },
+    {
+      "id": "asymmetric-split-visual",
+      "family": "asymmetric_split",
+      "intent": "A dominant visual and a smaller explanatory panel share the canvas asymmetrically.",
+      "compatibility": {"expression_families": ["chart", "screenshot", "photo", "story"], "roles": ["evidence", "explain"], "densities": ["low", "medium"]},
+      "regions": {
+        "headline": {"kind": "headline", "x": 0.06, "y": 0.05, "w": 0.88, "h": 0.11, "z": 2, "required": false},
+        "primary": {"kind": "primary", "x": 0.06, "y": 0.20, "w": 0.61, "h": 0.66, "z": 1, "required": true},
+        "secondary": {"kind": "secondary", "x": 0.71, "y": 0.24, "w": 0.23, "h": 0.50, "z": 2, "required": true},
+        "source": {"kind": "source", "x": 0.06, "y": 0.93, "w": 0.88, "h": 0.035, "z": 2, "required": false}
+      },
+      "reading_order": ["headline", "primary", "secondary", "source"],
+      "anchor": "primary",
+      "constraints": {"collision_allowed": false, "minimum_gap": 0.02, "overflow_strategy": "alternate_archetype_then_fail"}
+    },
+    {
+      "id": "editorial-open",
+      "family": "editorial",
+      "intent": "An open editorial structure balances a main argument area with a smaller supporting rail.",
+      "compatibility": {"expression_families": ["framework", "document", "statement"], "roles": ["frame", "orient", "recommend", "reference"], "densities": ["low", "medium", "reference"]},
+      "regions": {
+        "headline": {"kind": "headline", "x": 0.07, "y": 0.05, "w": 0.86, "h": 0.12, "z": 2, "required": false},
+        "primary": {"kind": "primary", "x": 0.07, "y": 0.22, "w": 0.58, "h": 0.62, "z": 1, "required": true},
+        "secondary": {"kind": "secondary", "x": 0.70, "y": 0.22, "w": 0.23, "h": 0.55, "z": 2, "required": false},
+        "source": {"kind": "source", "x": 0.07, "y": 0.93, "w": 0.86, "h": 0.035, "z": 2, "required": false}
+      },
+      "reading_order": ["headline", "primary", "secondary", "source"],
+      "anchor": "primary",
+      "constraints": {"collision_allowed": false, "minimum_gap": 0.02, "overflow_strategy": "alternate_archetype_then_fail"}
+    },
+    {
+      "id": "full-bleed-stage",
+      "family": "full_bleed",
+      "intent": "A full-canvas product, photo, or atmospheric visual supports a stage moment with optional overlaid text.",
+      "compatibility": {"expression_families": ["statement", "product_hero", "photo"], "roles": ["open", "claim", "close"], "densities": ["zero", "low"]},
+      "regions": {
+        "primary": {"kind": "primary", "x": 0.00, "y": 0.00, "w": 1.00, "h": 1.00, "z": 0, "required": true},
+        "headline": {"kind": "headline", "x": 0.08, "y": 0.10, "w": 0.84, "h": 0.14, "z": 2, "required": false},
+        "secondary": {"kind": "secondary", "x": 0.08, "y": 0.78, "w": 0.84, "h": 0.10, "z": 2, "required": false},
+        "brand": {"kind": "brand", "x": 0.84, "y": 0.91, "w": 0.10, "h": 0.035, "z": 3, "required": false}
+      },
+      "reading_order": ["headline", "primary", "secondary", "brand"],
+      "anchor": "primary",
+      "constraints": {"collision_allowed": true, "minimum_gap": 0.00, "overflow_strategy": "fail"}
+    },
+    {
+      "id": "layered-diagram",
+      "family": "layered",
+      "intent": "A large diagram occupies the main canvas while a compact note, legend, or implication sits in a secondary layer.",
+      "compatibility": {"expression_families": ["diagram", "network", "hierarchy"], "roles": ["explain", "frame"], "densities": ["low", "medium", "high"]},
+      "regions": {
+        "headline": {"kind": "headline", "x": 0.06, "y": 0.05, "w": 0.88, "h": 0.11, "z": 2, "required": false},
+        "primary": {"kind": "primary", "x": 0.08, "y": 0.20, "w": 0.70, "h": 0.67, "z": 1, "required": true},
+        "secondary": {"kind": "secondary", "x": 0.81, "y": 0.24, "w": 0.13, "h": 0.48, "z": 2, "required": false},
+        "source": {"kind": "source", "x": 0.06, "y": 0.93, "w": 0.88, "h": 0.035, "z": 2, "required": false}
+      },
+      "reading_order": ["headline", "primary", "secondary", "source"],
+      "anchor": "primary",
+      "constraints": {"collision_allowed": false, "minimum_gap": 0.02, "overflow_strategy": "alternate_archetype_then_fail"}
+    },
+    {
+      "id": "matrix-with-rail",
+      "family": "matrix",
+      "intent": "A comparison or risk matrix dominates the slide with a compact takeaway or mitigation rail.",
+      "compatibility": {"expression_families": ["matrix", "comparison"], "roles": ["compare", "explore"], "densities": ["medium", "high"]},
+      "regions": {
+        "headline": {"kind": "headline", "x": 0.06, "y": 0.05, "w": 0.88, "h": 0.11, "z": 2, "required": false},
+        "primary": {"kind": "primary", "x": 0.06, "y": 0.20, "w": 0.68, "h": 0.67, "z": 1, "required": true},
+        "secondary": {"kind": "secondary", "x": 0.77, "y": 0.22, "w": 0.17, "h": 0.58, "z": 2, "required": false},
+        "source": {"kind": "source", "x": 0.06, "y": 0.93, "w": 0.88, "h": 0.035, "z": 2, "required": false}
+      },
+      "reading_order": ["headline", "primary", "secondary", "source"],
+      "anchor": "primary",
+      "constraints": {"collision_allowed": false, "minimum_gap": 0.02, "overflow_strategy": "alternate_archetype_then_fail"}
+    },
+    {
+      "id": "sequence-with-support",
+      "family": "sequence",
+      "intent": "A horizontal or staged sequence occupies the main region with compact gate, method, or status support beneath it.",
+      "compatibility": {"expression_families": ["timeline", "flow"], "roles": ["act", "explain"], "densities": ["medium"]},
+      "regions": {
+        "headline": {"kind": "headline", "x": 0.06, "y": 0.05, "w": 0.88, "h": 0.11, "z": 2, "required": false},
+        "primary": {"kind": "primary", "x": 0.06, "y": 0.22, "w": 0.88, "h": 0.48, "z": 1, "required": true},
+        "secondary": {"kind": "secondary", "x": 0.06, "y": 0.74, "w": 0.88, "h": 0.12, "z": 2, "required": false},
+        "source": {"kind": "source", "x": 0.06, "y": 0.93, "w": 0.88, "h": 0.035, "z": 2, "required": false}
+      },
+      "reading_order": ["headline", "primary", "secondary", "source"],
+      "anchor": "primary",
+      "constraints": {"collision_allowed": false, "minimum_gap": 0.02, "overflow_strategy": "alternate_archetype_then_fail"}
+    },
+    {
+      "id": "split-explain-wide",
+      "family": "split",
+      "intent": "Explanation split with a wider primary diagram area, narrower interpretation rail, and a two-line headline allowance.",
+      "compatibility": {"expression_families": ["diagram"], "roles": ["explain"], "densities": ["medium", "high"]},
+      "regions": {
+        "headline": {"kind": "headline", "x": 0.06, "y": 0.04, "w": 0.88, "h": 0.14, "z": 2, "required": false},
+        "primary": {"kind": "primary", "x": 0.06, "y": 0.22, "w": 0.50, "h": 0.56, "z": 1, "required": true},
+        "secondary": {"kind": "secondary", "x": 0.60, "y": 0.22, "w": 0.34, "h": 0.56, "z": 1, "required": true},
+        "tertiary": {"kind": "tertiary", "x": 0.06, "y": 0.82, "w": 0.88, "h": 0.07, "z": 2, "required": false},
+        "source": {"kind": "source", "x": 0.06, "y": 0.94, "w": 0.88, "h": 0.03, "z": 2, "required": false}
+      },
+      "reading_order": ["headline", "primary", "secondary", "tertiary", "source"],
+      "anchor": "primary",
+      "constraints": {"collision_allowed": false, "minimum_gap": 0.02, "overflow_strategy": "alternate_archetype_then_fail"}
+    },
+    {
+      "id": "split-two-pane",
+      "family": "split",
+      "intent": "Two peer regions support before/after, evidence/interpretation, or matrix/constraint comparisons.",
+      "compatibility": {"expression_families": ["comparison", "diagram", "matrix"], "roles": ["compare", "explain", "explore"], "densities": ["medium", "high"]},
+      "regions": {
+        "headline": {"kind": "headline", "x": 0.06, "y": 0.05, "w": 0.88, "h": 0.11, "z": 2, "required": false},
+        "primary": {"kind": "primary", "x": 0.06, "y": 0.20, "w": 0.42, "h": 0.62, "z": 1, "required": true},
+        "secondary": {"kind": "secondary", "x": 0.52, "y": 0.20, "w": 0.42, "h": 0.62, "z": 1, "required": true},
+        "tertiary": {"kind": "tertiary", "x": 0.06, "y": 0.85, "w": 0.88, "h": 0.055, "z": 2, "required": false},
+        "source": {"kind": "source", "x": 0.06, "y": 0.94, "w": 0.88, "h": 0.03, "z": 2, "required": false}
+      },
+      "reading_order": ["headline", "primary", "secondary", "tertiary", "source"],
+      "anchor": "primary",
+      "constraints": {"collision_allowed": false, "minimum_gap": 0.02, "overflow_strategy": "alternate_archetype_then_fail"}
+    }
+  ]
+}

@@ -1,0 +1,102 @@
+{
+  "schema_version": "0.1.0",
+  "catalog_version": "0.1.0",
+  "entries": [
+    {
+      "id": "executive_consulting_v1",
+      "family": "executive_consulting",
+      "pack_path": "catalog/brand-packs/executive_consulting_v1.json",
+      "status": "active",
+      "aliases": ["executive_consulting", "executive-neutral", "董事会策略", "高管战略"],
+      "tags": ["executive", "strategy", "consulting", "board", "light", "evidence"],
+      "use_cases": ["board_strategy", "investment_decision", "executive_proposal", "strategy_review"],
+      "delivery_modes": ["meeting", "readable_deck", "hybrid"],
+      "intent": "Evidence-led executive strategy style with restrained containers and strong assertion headlines.",
+      "origin": {"type": "validated_fixture", "source_ref": "fixtures/ceo-strategy"}
+    },
+    {
+      "id": "operating_review_v1",
+      "family": "operating_review",
+      "pack_path": "catalog/brand-packs/operating_review_v1.json",
+      "status": "active",
+      "aliases": ["operating_review", "qbr", "business-review", "经营复盘", "季度复盘"],
+      "tags": ["operations", "qbr", "metrics", "risk", "actions", "light"],
+      "use_cases": ["quarterly_business_review", "operating_review", "performance_review", "recovery_plan"],
+      "delivery_modes": ["meeting", "readable_deck", "hybrid"],
+      "intent": "Operational review system optimized for variance, risk, actions, and executive decisions.",
+      "origin": {"type": "validated_fixture", "source_ref": "fixtures/quarterly-business-review"}
+    },
+    {
+      "id": "academic_research_v1",
+      "family": "academic_research",
+      "pack_path": "catalog/brand-packs/academic_research_v1.json",
+      "status": "active",
+      "aliases": ["academic_research", "academic", "research", "学术研究", "论文汇报"],
+      "tags": ["academic", "research", "evidence", "figures", "citations", "light"],
+      "use_cases": ["research_talk", "paper_presentation", "experiment_review", "academic_defense"],
+      "delivery_modes": ["classroom", "meeting", "readable_deck", "hybrid"],
+      "intent": "Evidence-first academic presentation grammar with restrained decoration and source-figure fidelity.",
+      "origin": {"type": "validated_fixture", "source_ref": "fixtures/academic-research"}
+    },
+    {
+      "id": "technology_architecture_v1",
+      "family": "technology_architecture",
+      "pack_path": "catalog/brand-packs/technology_architecture_v1.json",
+      "status": "active",
+      "aliases": ["technology_architecture", "architecture", "technical-blue", "技术架构", "架构蓝"],
+      "tags": ["technology", "architecture", "systems", "engineering", "diagrams", "light"],
+      "use_cases": ["architecture_review", "technical_decision", "migration_plan", "engineering_proposal"],
+      "delivery_modes": ["meeting", "readable_deck", "classroom", "hybrid"],
+      "intent": "Technical decision style for architectures, boundaries, migration plans, and benchmark evidence.",
+      "origin": {"type": "validated_fixture", "source_ref": "fixtures/software-architecture"}
+    },
+    {
+      "id": "product_launch_dark_v1",
+      "family": "product_launch_dark",
+      "pack_path": "catalog/brand-packs/product_launch_dark_v1.json",
+      "status": "active",
+      "aliases": ["product_launch_dark", "launch-dark", "产品发布深色", "发布会黑"],
+      "tags": ["product", "launch", "dark", "stage", "hero", "imagery", "minimal"],
+      "use_cases": ["product_launch", "keynote", "developer_launch", "hero_demo"],
+      "delivery_modes": ["live_stage", "hybrid"],
+      "intent": "Dark live-stage product launch grammar with very high whitespace, hero imagery, and minimal copy.",
+      "origin": {"type": "validated_fixture", "source_ref": "fixtures/product-launch"}
+    },
+    {
+      "id": "business_blue_v1",
+      "family": "business_blue",
+      "pack_path": "catalog/brand-packs/business_blue_v1.json",
+      "status": "active",
+      "aliases": ["business_blue", "business-blue", "商务蓝", "企业蓝"],
+      "tags": ["business", "enterprise", "blue", "proposal", "professional", "light"],
+      "use_cases": ["enterprise_proposal", "sales_proposal", "business_plan", "executive_report"],
+      "delivery_modes": ["meeting", "readable_deck", "document", "hybrid"],
+      "intent": "General-purpose enterprise blue system for credible proposals, business plans, and executive reporting.",
+      "origin": {"type": "curated"}
+    },
+    {
+      "id": "government_red_v1",
+      "family": "government_formal",
+      "pack_path": "catalog/brand-packs/government_red_v1.json",
+      "status": "active",
+      "aliases": ["government_red", "government-red", "government_formal", "政务红", "政府正式"],
+      "tags": ["government", "public_sector", "red", "formal", "policy", "light"],
+      "use_cases": ["government_report", "policy_brief", "public_sector_review", "formal_summary"],
+      "delivery_modes": ["meeting", "readable_deck", "document", "classroom"],
+      "intent": "Formal public-sector presentation grammar with high symmetry, restrained red accents, and documentary evidence treatment.",
+      "origin": {"type": "curated"}
+    },
+    {
+      "id": "technology_green_v1",
+      "family": "technology_green",
+      "pack_path": "catalog/brand-packs/technology_green_v1.json",
+      "status": "active",
+      "aliases": ["technology_green", "technology-green", "科技绿", "技术绿"],
+      "tags": ["technology", "green", "modern", "security", "platform", "technical"],
+      "use_cases": ["technology_proposal", "security_platform", "technical_product", "architecture_review"],
+      "delivery_modes": ["meeting", "readable_deck", "hybrid", "live_stage"],
+      "intent": "Modern technology-green design system for platform, security, and technical product presentations.",
+      "origin": {"type": "curated"}
+    }
+  ]
+}

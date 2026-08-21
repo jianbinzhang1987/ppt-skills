@@ -1,0 +1,53 @@
+{
+  "schema_version": "0.1.0",
+  "policy_version": "2026.08.17-v1",
+  "preferred_rank": {"max_bonus": 0.18, "min_bonus": 0.04},
+  "discouraged_penalty": 0.22,
+  "unlisted_penalty": 0.04,
+  "asymmetry": {
+    "low": {
+      "prefer": ["editorial", "split", "matrix", "sequence", "balanced", "center_stage"],
+      "avoid": ["asymmetric_split", "full_bleed", "layered"],
+      "bonus": 0.05,
+      "penalty": 0.20
+    },
+    "medium": {
+      "prefer": [],
+      "avoid": [],
+      "bonus": 0.0,
+      "penalty": 0.0
+    },
+    "high": {
+      "prefer": ["asymmetric_split", "layered", "full_bleed", "dominant_visual"],
+      "avoid": ["grid"],
+      "bonus": 0.06,
+      "penalty": 0.05
+    }
+  },
+  "whitespace": {
+    "low": {
+      "prefer": ["grid", "matrix", "split", "editorial"],
+      "avoid": ["full_bleed", "center_stage"],
+      "bonus": 0.04,
+      "penalty": 0.04
+    },
+    "medium": {
+      "prefer": [],
+      "avoid": [],
+      "bonus": 0.0,
+      "penalty": 0.0
+    },
+    "high": {
+      "prefer": ["dominant_visual", "asymmetric_split", "layered", "center_stage"],
+      "avoid": ["grid"],
+      "bonus": 0.05,
+      "penalty": 0.04
+    },
+    "very_high": {
+      "prefer": ["full_bleed", "center_stage", "dominant_visual", "asymmetric_split"],
+      "avoid": ["grid", "matrix"],
+      "bonus": 0.08,
+      "penalty": 0.06
+    }
+  }
+}

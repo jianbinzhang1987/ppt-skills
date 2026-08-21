@@ -1,0 +1,96 @@
+[
+  {
+    "id": "s01",
+    "order": 1,
+    "role": "orient",
+    "claim": {"id": "claim.s01", "text": "Q2 核心偏差集中在续费与中型客户，但下半年仍有明确纠偏窗口", "importance": "primary"},
+    "proof_refs": ["proof.executive_summary"],
+    "context": {"audience": ["executive_team"], "decision_relevance": "critical", "time": {"period": "2026-Q2", "compare_to": ["target"]}, "uncertainty": "medium", "fidelity": "strict"},
+    "continuity": {"to_slide": "s02", "relation": "continue"}
+  },
+  {
+    "id": "s02",
+    "order": 2,
+    "role": "evidence",
+    "claim": {"id": "claim.s02", "text": "Q2 收入低于计划，缺口主要来自续费而非新增销售", "importance": "primary"},
+    "proof_refs": ["proof.revenue_variance"],
+    "context": {"audience": ["executive_team", "finance"], "decision_relevance": "high", "time": {"period": "2026-Q2", "compare_to": ["target", "2026-Q1"]}, "uncertainty": "none", "fidelity": "strict"},
+    "continuity": {"from_slide": "s01", "to_slide": "s03", "relation": "continue"}
+  },
+  {
+    "id": "s03",
+    "order": 3,
+    "role": "evidence",
+    "claim": {"id": "claim.s03", "text": "企业客户续费率已连续两个季度低于年度目标，中型客户下降最明显", "importance": "primary"},
+    "proof_refs": ["proof.retention_trend"],
+    "context": {"audience": ["executive_team", "business_unit_leads"], "decision_relevance": "critical", "time": {"period": "2026-Q2", "compare_to": ["target", "prior_year"]}, "uncertainty": "none", "fidelity": "strict"},
+    "continuity": {"from_slide": "s02", "to_slide": "s04", "relation": "continue"}
+  },
+  {
+    "id": "s04",
+    "order": 4,
+    "role": "explain",
+    "claim": {"id": "claim.s04", "text": "续费下降由产品可靠性、价值感知与价格结构三类因素共同驱动", "importance": "primary"},
+    "proof_refs": ["proof.driver_tree"],
+    "context": {"audience": ["executive_team", "business_unit_leads"], "decision_relevance": "critical", "uncertainty": "low", "fidelity": "strict"},
+    "continuity": {"from_slide": "s03", "to_slide": "s05", "relation": "continue"}
+  },
+  {
+    "id": "s05",
+    "order": 5,
+    "role": "compare",
+    "claim": {"id": "claim.s05", "text": "中型客户同时贡献最大收入缺口与最高可恢复空间，应成为第一优先级", "importance": "primary"},
+    "proof_refs": ["proof.segment_comparison"],
+    "context": {"audience": ["executive_team", "business_unit_leads"], "decision_relevance": "critical", "time": {"period": "2026-Q2", "compare_to": ["target"]}, "uncertainty": "low", "fidelity": "strict"},
+    "continuity": {"from_slide": "s04", "to_slide": "s06", "relation": "continue"}
+  },
+  {
+    "id": "s06",
+    "order": 6,
+    "role": "explore",
+    "claim": {"id": "claim.s06", "text": "下半年最大执行风险不是需求不足，而是工程容量与挽回窗口同时收紧", "importance": "primary"},
+    "proof_refs": ["proof.risk_register"],
+    "context": {"audience": ["executive_team"], "decision_relevance": "high", "uncertainty": "medium", "fidelity": "strict"},
+    "continuity": {"from_slide": "s05", "to_slide": "s07", "relation": "resolve"}
+  },
+  {
+    "id": "s07",
+    "order": 7,
+    "role": "recommend",
+    "claim": {"id": "claim.s07", "text": "下半年应把资源集中到续费挽回、价格调整与可靠性三个动作", "importance": "primary"},
+    "proof_refs": ["proof.recovery_plan"],
+    "action_refs": ["action.retention_program", "action.pricing_adjustment", "action.reliability_sprint"],
+    "context": {"audience": ["executive_team"], "decision_relevance": "critical", "uncertainty": "medium", "fidelity": "strict"},
+    "continuity": {"from_slide": "s06", "to_slide": "s08", "relation": "recommend_from", "object_refs": ["recovery_priorities"]}
+  },
+  {
+    "id": "s08",
+    "order": 8,
+    "role": "act",
+    "claim": {"id": "claim.s08", "text": "三项纠偏行动已经具备明确负责人，但可靠性冲刺仍被工程容量阻塞", "importance": "primary"},
+    "proof_refs": ["proof.recovery_plan"],
+    "action_refs": ["action.retention_program", "action.pricing_adjustment", "action.reliability_sprint"],
+    "context": {"audience": ["executive_team", "business_unit_leads"], "decision_relevance": "critical", "time": {"period": "2026-H2", "compare_to": []}, "uncertainty": "low", "fidelity": "strict"},
+    "continuity": {"from_slide": "s07", "to_slide": "s09", "relation": "continue", "object_refs": ["recovery_priorities"]}
+  },
+  {
+    "id": "s09",
+    "order": 9,
+    "role": "evidence",
+    "claim": {"id": "claim.s09", "text": "若三项行动按计划落地，基准情景仍可把全年结果拉回可接受区间", "importance": "primary"},
+    "proof_refs": ["proof.h2_forecast"],
+    "context": {"audience": ["executive_team", "finance"], "decision_relevance": "critical", "time": {"period": "2026-H2", "compare_to": ["annual_target"]}, "uncertainty": "medium", "fidelity": "strict"},
+    "continuity": {"from_slide": "s08", "to_slide": "s10", "relation": "conclude"}
+  },
+  {
+    "id": "s10",
+    "order": 10,
+    "role": "decide",
+    "claim": {"id": "claim.s10", "text": "今天需要批准三项纠偏行动及相应资源优先级", "importance": "primary"},
+    "proof_refs": ["proof.decision_reference"],
+    "action_refs": ["action.retention_program", "action.pricing_adjustment", "action.reliability_sprint"],
+    "purpose": {"audience_should_do": "批准纠偏计划并解除可靠性冲刺的资源阻塞"},
+    "context": {"audience": ["executive_team"], "decision_relevance": "critical", "uncertainty": "medium", "fidelity": "strict"},
+    "continuity": {"from_slide": "s09", "relation": "decision_from", "object_refs": ["recovery_priorities"]}
+  }
+]

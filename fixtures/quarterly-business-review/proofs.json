@@ -1,0 +1,144 @@
+[
+  {
+    "id": "proof.revenue_variance",
+    "mode": "direct",
+    "family": "quantitative",
+    "kind": "variance",
+    "supports_claims": ["claim.s02"],
+    "source_refs": ["src.qbr.actuals", "src.qbr.targets"],
+    "benchmark": {"type": "target", "label": "2026 Q2 target"},
+    "time": {"period": "2026-Q2", "compare_to": ["target", "2026-Q1"]},
+    "uncertainty": {"level": "none", "basis": "observed"},
+    "fidelity": {"source_grounded": true, "mode": "derived", "preserve_values": "strict"},
+    "editability": "required",
+    "preferred_expressions": ["variance_waterfall", "actual_vs_target"]
+  },
+  {
+    "id": "proof.retention_trend",
+    "mode": "direct",
+    "family": "quantitative",
+    "kind": "trend",
+    "supports_claims": ["claim.s03"],
+    "source_refs": ["src.qbr.retention", "src.qbr.targets"],
+    "benchmark": {"type": "target", "label": "annual renewal target"},
+    "time": {"period": "2026-Q2", "lookback_periods": 4, "compare_to": ["target", "prior_year"]},
+    "uncertainty": {"level": "none", "basis": "observed"},
+    "fidelity": {"source_grounded": true, "mode": "derived", "preserve_values": "strict"},
+    "editability": "required",
+    "preferred_expressions": ["trend_line", "cohort_retention"]
+  },
+  {
+    "id": "proof.driver_tree",
+    "mode": "direct",
+    "family": "relational",
+    "kind": "cause_effect",
+    "supports_claims": ["claim.s04"],
+    "source_refs": ["src.qbr.rootcause", "src.qbr.retention"],
+    "entities": [
+      {"id": "reliability", "label": "Product reliability", "kind": "driver"},
+      {"id": "value_perception", "label": "Value perception", "kind": "driver"},
+      {"id": "pricing_structure", "label": "Pricing structure", "kind": "driver"},
+      {"id": "renewal_rate", "label": "Renewal rate", "kind": "outcome"}
+    ],
+    "relationships": [
+      {"from": "reliability", "to": "renewal_rate", "kind": "contributes_to", "direction": "forward"},
+      {"from": "value_perception", "to": "renewal_rate", "kind": "contributes_to", "direction": "forward"},
+      {"from": "pricing_structure", "to": "renewal_rate", "kind": "contributes_to", "direction": "forward"}
+    ],
+    "fidelity": {"source_grounded": true, "mode": "transform_with_constraints", "preserve_values": "normal"},
+    "editability": "required",
+    "preferred_expressions": ["driver_tree", "cause_chain"]
+  },
+  {
+    "id": "proof.segment_comparison",
+    "mode": "direct",
+    "family": "relational",
+    "kind": "comparison",
+    "supports_claims": ["claim.s05"],
+    "source_refs": ["src.qbr.segments"],
+    "time": {"period": "2026-Q2", "compare_to": ["target"]},
+    "comparison_model": {
+      "dimensions": [
+        {"id": "revenue_gap", "label": "收入缺口", "direction": "lower_better"},
+        {"id": "recoverable_value", "label": "可恢复价值", "direction": "higher_better"},
+        {"id": "renewal_rate", "label": "续费率", "direction": "higher_better"}
+      ],
+      "items": [
+        {"id": "enterprise", "label": "大型企业", "values": {"revenue_gap": "medium", "recoverable_value": "medium", "renewal_rate": "high"}, "emphasis": "normal"},
+        {"id": "mid_market", "label": "中型客户", "values": {"revenue_gap": "high", "recoverable_value": "high", "renewal_rate": "low"}, "emphasis": "primary"},
+        {"id": "smb", "label": "小微客户", "values": {"revenue_gap": "low", "recoverable_value": "low", "renewal_rate": "medium"}, "emphasis": "normal"}
+      ]
+    },
+    "fidelity": {"source_grounded": true, "mode": "derived", "preserve_values": "strict"},
+    "editability": "required",
+    "preferred_expressions": ["segment_matrix", "small_multiples"]
+  },
+  {
+    "id": "proof.risk_register",
+    "mode": "direct",
+    "family": "relational",
+    "kind": "risk",
+    "supports_claims": ["claim.s06"],
+    "source_refs": ["src.qbr.risks"],
+    "risk_model": {
+      "axes": {
+        "probability": {"label": "发生概率", "scale_max": 5},
+        "impact": {"label": "经营影响", "scale_max": 5}
+      },
+      "items": [
+        {"id": "engineering_capacity", "label": "工程容量不足", "probability": 5, "impact": 5, "mitigation": "重新分配平台工程容量", "indicator": "关键可靠性缺陷清零速度", "owner": "Platform Engineering", "status": "mitigating"},
+        {"id": "renewal_window", "label": "续费挽回窗口收紧", "probability": 4, "impact": 5, "mitigation": "提前锁定高风险中型客户", "indicator": "90 天内到期高风险 ARR", "owner": "Customer Success", "status": "mitigating"},
+        {"id": "demand", "label": "需求弱于预期", "probability": 2, "impact": 3, "mitigation": "按周跟踪商机和使用深度", "indicator": "活跃使用与商机转化", "owner": "Revenue Operations", "status": "open"}
+      ]
+    },
+    "uncertainty": {"level": "medium", "basis": "estimated", "assumptions": ["current mitigation plans remain funded"]},
+    "fidelity": {"source_grounded": true, "mode": "transform_with_constraints", "preserve_values": "normal"},
+    "editability": "required",
+    "preferred_expressions": ["risk_matrix", "risk_priority_list"]
+  },
+  {
+    "id": "proof.recovery_plan",
+    "mode": "synthesis",
+    "family": "relational",
+    "kind": "priority",
+    "supports_claims": ["claim.s07", "claim.s08"],
+    "evidence_refs": ["proof.retention_trend", "proof.driver_tree", "proof.segment_comparison", "proof.risk_register"],
+    "fidelity": {"source_grounded": true, "mode": "derived", "preserve_values": "not_applicable"},
+    "editability": "preferred",
+    "preferred_expressions": ["priority_stack", "action_portfolio"]
+  },
+  {
+    "id": "proof.h2_forecast",
+    "mode": "direct",
+    "family": "quantitative",
+    "kind": "forecast",
+    "supports_claims": ["claim.s09"],
+    "source_refs": ["src.qbr.forecast"],
+    "benchmark": {"type": "target", "label": "FY2026 target"},
+    "time": {"period": "2026-H2", "compare_to": ["annual_target"]},
+    "uncertainty": {"level": "medium", "basis": "modeled", "scenarios": ["downside", "base", "upside"]},
+    "fidelity": {"source_grounded": true, "mode": "derived", "preserve_values": "strict"},
+    "editability": "required",
+    "preferred_expressions": ["scenario_forecast", "target_bridge"]
+  },
+  {
+    "id": "proof.executive_summary",
+    "mode": "synthesis",
+    "family": "relational",
+    "kind": "positioning",
+    "supports_claims": ["claim.s01"],
+    "evidence_refs": ["proof.revenue_variance", "proof.retention_trend", "proof.h2_forecast"],
+    "fidelity": {"source_grounded": true, "mode": "derived", "preserve_values": "not_applicable"},
+    "editability": "preferred"
+  },
+  {
+    "id": "proof.decision_reference",
+    "mode": "reference",
+    "family": "relational",
+    "kind": "priority",
+    "supports_claims": ["claim.s10"],
+    "evidence_refs": ["proof.recovery_plan", "proof.h2_forecast"],
+    "fidelity": {"source_grounded": true, "mode": "derived", "preserve_values": "not_applicable"},
+    "editability": "preferred"
+  }
+]

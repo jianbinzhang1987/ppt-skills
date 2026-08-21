@@ -1,0 +1,74 @@
+[
+  {
+    "id": "src.qbr.actuals",
+    "type": "workbook",
+    "title": "2026 Q2 实际经营数据",
+    "origin": {"path": "inputs/q2-actuals.xlsx", "author": "Finance"},
+    "locator": {"sheet": "P&L", "range": "A1:N40"},
+    "trust": {"level": "authoritative", "verified": true},
+    "rights": {"usage": "internal", "attribution_required": false}
+  },
+  {
+    "id": "src.qbr.targets",
+    "type": "workbook",
+    "title": "2026 年度经营目标",
+    "origin": {"path": "inputs/2026-plan.xlsx", "author": "Finance"},
+    "locator": {"sheet": "Targets", "range": "A1:J30"},
+    "trust": {"level": "authoritative", "verified": true},
+    "rights": {"usage": "internal", "attribution_required": false}
+  },
+  {
+    "id": "src.qbr.retention",
+    "type": "database",
+    "title": "客户续费与流失明细",
+    "origin": {"uri": "internal://crm/retention", "publisher": "CRM"},
+    "locator": {"section": "2026-Q2 cohort"},
+    "trust": {"level": "authoritative", "verified": true},
+    "rights": {"usage": "internal", "attribution_required": false}
+  },
+  {
+    "id": "src.qbr.segments",
+    "type": "workbook",
+    "title": "客户分层经营表现",
+    "origin": {"path": "inputs/segment-performance.xlsx", "author": "Revenue Operations"},
+    "locator": {"sheet": "Segments", "range": "A1:M28"},
+    "trust": {"level": "authoritative", "verified": true},
+    "rights": {"usage": "internal", "attribution_required": false}
+  },
+  {
+    "id": "src.qbr.rootcause",
+    "type": "document",
+    "title": "Q2 偏差根因分析",
+    "origin": {"path": "inputs/q2-root-cause.docx", "author": "Business Operations"},
+    "locator": {"section": "Primary drivers"},
+    "trust": {"level": "high", "verified": true},
+    "rights": {"usage": "internal", "attribution_required": false}
+  },
+  {
+    "id": "src.qbr.risks",
+    "type": "document",
+    "title": "H2 经营风险清单",
+    "origin": {"path": "inputs/h2-risk-register.docx", "author": "Risk Committee"},
+    "locator": {"section": "Top operational risks"},
+    "trust": {"level": "authoritative", "verified": true},
+    "rights": {"usage": "internal", "attribution_required": false}
+  },
+  {
+    "id": "src.qbr.actions",
+    "type": "workbook",
+    "title": "经营纠偏行动跟踪表",
+    "origin": {"path": "inputs/recovery-actions.xlsx", "author": "PMO"},
+    "locator": {"sheet": "Action Tracker", "range": "A1:L24"},
+    "trust": {"level": "authoritative", "verified": true},
+    "rights": {"usage": "internal", "attribution_required": false}
+  },
+  {
+    "id": "src.qbr.forecast",
+    "type": "workbook",
+    "title": "2026 H2 滚动预测",
+    "origin": {"path": "inputs/h2-forecast.xlsx", "author": "Corporate Finance"},
+    "locator": {"sheet": "Base Case", "range": "A1:N36"},
+    "trust": {"level": "authoritative", "verified": true},
+    "rights": {"usage": "internal", "attribution_required": false}
+  }
+]

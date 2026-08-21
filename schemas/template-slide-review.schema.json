@@ -1,0 +1,116 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ppt-skills.local/schemas/template-slide-review.schema.json",
+  "title": "Template Slide Semantic Review",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "source_deck_sha256", "reviewer", "slides"],
+  "properties": {
+    "schema_version": {"const": "0.1.0"},
+    "source_deck_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+    "reviewer": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "kind"],
+      "properties": {
+        "id": {"type": "string", "minLength": 1},
+        "kind": {"enum": ["human", "independent_model"]}
+      }
+    },
+    "slides": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["slide_order", "status", "template_id"],
+        "properties": {
+          "slide_order": {"type": "integer", "minimum": 1},
+          "status": {"enum": ["approved", "rejected"]},
+          "template_id": {"type": "string", "pattern": "^[a-z0-9][a-z0-9._-]+$"},
+          "compatibility": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "roles": {"type": "array", "minItems": 1, "uniqueItems": true, "items": {"type": "string"}},
+              "expression_ids": {"type": "array", "uniqueItems": true, "items": {"type": "string"}},
+              "expression_families": {"type": "array", "uniqueItems": true, "items": {"type": "string"}},
+              "composition_families": {"type": "array", "uniqueItems": true, "items": {"type": "string"}},
+              "densities": {"type": "array", "minItems": 1, "uniqueItems": true, "items": {"enum": ["zero", "low", "medium", "high", "reference"]}},
+              "capabilities": {"type": "array", "minItems": 1, "uniqueItems": true, "items": {"enum": ["text", "metric", "chart", "visual", "diagram", "timeline", "matrix", "framework", "document"]}}
+            }
+          },
+          "slots": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["id", "kind", "required", "editable"],
+              "properties": {
+                "id": {"type": "string", "minLength": 1},
+                "kind": {"enum": ["headline", "body", "metric", "chart", "visual", "diagram", "timeline", "matrix", "framework", "document", "source", "brand"]},
+                "required": {"type": "boolean"},
+                "editable": {"type": "boolean"},
+                "max_text_chars": {"type": "integer", "minimum": 1},
+                "source_target": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": ["shape_id", "expected_kind"],
+                  "properties": {
+                    "shape_id": {"type": "integer", "minimum": 1},
+                    "expected_kind": {"enum": ["text_shape", "shape", "picture", "chart", "table", "graphic_frame", "connector"]}
+                  }
+                }
+              },
+              "allOf": [
+                {
+                  "if": {"properties": {"editable": {"const": true}}, "required": ["editable"]},
+                  "then": {"required": ["source_target"]}
+                }
+              ]
+            }
+          },
+          "capacity": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "max_total_text_chars": {"type": "integer", "minimum": 1},
+              "max_visual_items": {"type": "integer", "minimum": 0}
+            }
+          },
+          "preserved_static_targets": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["shape_id", "expected_kind", "classification", "approved_preserve"],
+              "properties": {
+                "shape_id": {"type": "integer", "minimum": 1},
+                "expected_kind": {"enum": ["text_shape", "shape", "picture", "chart", "table", "graphic_frame", "connector"]},
+                "classification": {"enum": ["page_number", "brand", "legal_fixed", "decorative"]},
+                "approved_preserve": {"const": true}
+              }
+            }
+          },
+          "preservation": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "preserve_master_layout": {"type": "boolean"},
+              "preserve_background": {"type": "boolean"},
+              "preserve_decorative_shapes": {"type": "boolean"},
+              "existing_media_policy": {"enum": ["forbid", "brand_decorative_only"]}
+            }
+          },
+          "notes": {"type": "string"}
+        },
+        "allOf": [
+          {
+            "if": {"properties": {"status": {"const": "approved"}}, "required": ["status"]},
+            "then": {"required": ["compatibility", "slots", "capacity", "preserved_static_targets", "preservation"]}
+          }
+        ]
+      }
+    }
+  }
+}

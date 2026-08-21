@@ -1,0 +1,21 @@
+{
+  "schema_version": "0.1.0",
+  "deck_id": "software_architecture_001",
+  "topic": {"title": "核心交易平台架构演进方案", "slug": "core-platform-architecture", "domain": "software_architecture"},
+  "audience": {"primary": ["cto", "architecture_board"], "secondary": ["engineering_leads", "security"]},
+  "objective": {"primary": "decide", "secondary": ["inform", "persuade"]},
+  "decision": {
+    "required": true,
+    "question": "是否批准目标架构与第一阶段迁移计划？",
+    "recommendation": "approve_target_architecture",
+    "asks": [
+      {"id": "approve_target_architecture", "label": "批准目标架构作为后续演进基线"},
+      {"id": "approve_phase_1_migration", "label": "批准第一阶段迁移计划"},
+      {"id": "approve_platform_capacity", "label": "锁定第一阶段所需平台工程容量"}
+    ]
+  },
+  "delivery": {"mode": "meeting", "duration_minutes": 40, "presenter_present": true, "standalone_readability": "high"},
+  "evidence": {"fidelity": "strict", "invented_data": "forbidden", "citation_policy": "important_claims"},
+  "brand": {"pack_ref": "technology_architecture_v1", "family": "technology_architecture"},
+  "constraints": {"target_slides": 10, "max_slides": 12, "appendix_allowed": true, "aspect_ratio": "16:9", "language": "zh-CN"}
+}

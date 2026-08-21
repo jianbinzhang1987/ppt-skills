@@ -1,0 +1,31 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ppt-skills.local/schemas/reference-layout-review.schema.json",
+  "title": "Reference Layout Review",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "approve_layout_candidate"],
+  "properties": {
+    "schema_version": {"const": "0.1.0"},
+    "approve_layout_candidate": {"type": "boolean"},
+    "candidate_id": {"type": "string", "minLength": 1},
+    "abstraction_statement": {"type": "string", "minLength": 20},
+    "semantic_regions_reviewed": {"type": "boolean"},
+    "archetype": {"type": "object"},
+    "holdout_cases": {
+      "type": "array",
+      "minItems": 3,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "role", "expression_family", "density"],
+        "properties": {
+          "id": {"type": "string", "minLength": 1},
+          "role": {"type": "string", "minLength": 1},
+          "expression_family": {"type": "string", "minLength": 1},
+          "density": {"type": "string", "minLength": 1}
+        }
+      }
+    }
+  }
+}

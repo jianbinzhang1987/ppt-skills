@@ -1,0 +1,163 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ppt-skills.local/schemas/reference-deck-profile.schema.json",
+  "title": "Reference Deck Profile",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "source", "slide_size", "package", "theme", "observed", "slides", "rhythm", "confidence"],
+  "properties": {
+    "schema_version": {"const": "0.1.0"},
+    "source": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["path", "sha256", "size_bytes"],
+      "properties": {
+        "path": {"type": "string"},
+        "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+        "size_bytes": {"type": "integer", "minimum": 1}
+      }
+    },
+    "slide_size": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["cx", "cy", "aspect_ratio"],
+      "properties": {
+        "cx": {"type": "integer", "minimum": 1},
+        "cy": {"type": "integer", "minimum": 1},
+        "aspect_ratio": {"type": "number", "minimum": 0.5, "maximum": 3}
+      }
+    },
+    "package": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["slides", "masters", "layouts", "themes", "media", "charts"],
+      "properties": {
+        "slides": {"type": "integer", "minimum": 1},
+        "masters": {"type": "integer", "minimum": 0},
+        "layouts": {"type": "integer", "minimum": 0},
+        "themes": {"type": "integer", "minimum": 0},
+        "media": {"type": "integer", "minimum": 0},
+        "charts": {"type": "integer", "minimum": 0}
+      }
+    },
+    "theme": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "major_font": {"type": "string"},
+        "minor_font": {"type": "string"},
+        "colors": {"type": "object", "additionalProperties": {"type": "string", "pattern": "^[0-9A-Fa-f]{6}$"}}
+      }
+    },
+    "observed": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["fonts", "font_sizes", "colors", "background_colors", "layout_usage", "geometry_signatures"],
+      "properties": {
+        "fonts": {"type": "array", "items": {"$ref": "#/$defs/countItem"}},
+        "font_sizes": {"type": "array", "items": {"$ref": "#/$defs/numberCountItem"}},
+        "colors": {"type": "array", "items": {"$ref": "#/$defs/countItem"}},
+        "background_colors": {"type": "array", "items": {"$ref": "#/$defs/countItem"}},
+        "layout_usage": {"type": "array", "items": {"$ref": "#/$defs/countItem"}},
+        "geometry_signatures": {"type": "array", "items": {"$ref": "#/$defs/countItem"}}
+      }
+    },
+    "slides": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["order", "layout", "shape_count", "text_chars", "picture_count", "chart_count", "table_count", "connector_count", "geometry_signature", "density"],
+        "properties": {
+          "order": {"type": "integer", "minimum": 1},
+          "layout": {"type": "string"},
+          "shape_count": {"type": "integer", "minimum": 0},
+          "text_chars": {"type": "integer", "minimum": 0},
+          "picture_count": {"type": "integer", "minimum": 0},
+          "chart_count": {"type": "integer", "minimum": 0},
+          "table_count": {"type": "integer", "minimum": 0},
+          "connector_count": {"type": "integer", "minimum": 0},
+          "geometry_signature": {"type": "string", "minLength": 1},
+          "density": {"enum": ["very_low", "low", "medium", "high", "very_high"]},
+          "explicit_fonts": {"type": "array", "items": {"type": "string"}},
+          "font_sizes": {"type": "array", "items": {"type": "number", "minimum": 1}},
+          "colors": {"type": "array", "items": {"type": "string", "pattern": "^[0-9A-Fa-f]{6}$"}},
+          "background_color": {"type": "string", "pattern": "^[0-9A-Fa-f]{6}$"},
+          "occupied_area_estimate": {"type": "number", "minimum": 0, "maximum": 1},
+          "editable_targets": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["shape_id", "name", "kind", "has_text"],
+              "properties": {
+                "shape_id": {"type": "integer", "minimum": 1},
+                "name": {"type": "string"},
+                "kind": {"enum": ["text_shape", "shape", "picture", "chart", "table", "graphic_frame", "connector"]},
+                "has_text": {"type": "boolean"},
+                "placeholder_type": {"type": "string"},
+                "placeholder_idx": {"type": "integer", "minimum": 0},
+                "box": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": ["x", "y", "w", "h"],
+                  "properties": {
+                    "x": {"type": "number", "minimum": 0, "maximum": 1},
+                    "y": {"type": "number", "minimum": 0, "maximum": 1},
+                    "w": {"type": "number", "minimum": 0, "maximum": 1},
+                    "h": {"type": "number", "minimum": 0, "maximum": 1}
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "rhythm": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["layout_diversity", "geometry_diversity", "picture_frequency", "chart_frequency", "average_shapes", "average_text_chars"],
+      "properties": {
+        "layout_diversity": {"type": "number", "minimum": 0, "maximum": 1},
+        "geometry_diversity": {"type": "number", "minimum": 0, "maximum": 1},
+        "picture_frequency": {"type": "number", "minimum": 0, "maximum": 1},
+        "chart_frequency": {"type": "number", "minimum": 0, "maximum": 1},
+        "average_shapes": {"type": "number", "minimum": 0},
+        "average_text_chars": {"type": "number", "minimum": 0}
+      }
+    },
+    "confidence": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["theme", "typography", "color", "layout"],
+      "properties": {
+        "theme": {"enum": ["low", "medium", "high"]},
+        "typography": {"enum": ["low", "medium", "high"]},
+        "color": {"enum": ["low", "medium", "high"]},
+        "layout": {"enum": ["low", "medium", "high"]}
+      }
+    }
+  },
+  "$defs": {
+    "countItem": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["value", "count"],
+      "properties": {
+        "value": {"type": "string"},
+        "count": {"type": "integer", "minimum": 1}
+      }
+    },
+    "numberCountItem": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["value", "count"],
+      "properties": {
+        "value": {"type": "number"},
+        "count": {"type": "integer", "minimum": 1}
+      }
+    }
+  }
+}

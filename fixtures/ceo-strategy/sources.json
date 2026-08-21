@@ -1,0 +1,65 @@
+[
+  {
+    "id": "src.finance.history",
+    "type": "workbook",
+    "title": "核心业务五年经营数据",
+    "origin": {"path": "inputs/core-business-history.xlsx", "author": "Finance"},
+    "locator": {"sheet": "Revenue", "range": "A1:H20"},
+    "trust": {"level": "authoritative", "verified": true},
+    "rights": {"usage": "internal", "attribution_required": false}
+  },
+  {
+    "id": "src.market.report",
+    "type": "pdf",
+    "title": "目标市场规模与增长预测",
+    "origin": {"path": "inputs/market-outlook.pdf", "publisher": "External Research"},
+    "locator": {"page": 18, "figure": "Market outlook"},
+    "trust": {"level": "high", "verified": true},
+    "rights": {"usage": "licensed", "attribution_required": true}
+  },
+  {
+    "id": "src.strategy.principles",
+    "type": "document",
+    "title": "集团战略选择原则",
+    "origin": {"path": "inputs/strategy-principles.docx", "author": "Strategy Office"},
+    "locator": {"section": "Investment criteria"},
+    "trust": {"level": "authoritative", "verified": true},
+    "rights": {"usage": "internal", "attribution_required": false}
+  },
+  {
+    "id": "src.option.model",
+    "type": "workbook",
+    "title": "战略选项评价模型",
+    "origin": {"path": "inputs/option-scorecard.xlsx", "author": "Strategy Office"},
+    "locator": {"sheet": "Weighted Score", "range": "A1:K18"},
+    "trust": {"level": "authoritative", "verified": true},
+    "rights": {"usage": "internal", "attribution_required": false}
+  },
+  {
+    "id": "src.financial.model",
+    "type": "workbook",
+    "title": "第二增长曲线三年财务模型",
+    "origin": {"path": "inputs/financial-model.xlsx", "author": "Corporate Finance"},
+    "locator": {"sheet": "Base Case", "range": "A1:N40"},
+    "trust": {"level": "authoritative", "verified": true},
+    "rights": {"usage": "internal", "attribution_required": false}
+  },
+  {
+    "id": "src.risk.register",
+    "type": "document",
+    "title": "投资风险清单与缓释措施",
+    "origin": {"path": "inputs/risk-register.docx", "author": "Risk Committee"},
+    "locator": {"section": "Top risks"},
+    "trust": {"level": "authoritative", "verified": true},
+    "rights": {"usage": "internal", "attribution_required": false}
+  },
+  {
+    "id": "src.implementation.plan",
+    "type": "document",
+    "title": "18个月实施与验证计划",
+    "origin": {"path": "inputs/implementation-plan.docx", "author": "PMO"},
+    "locator": {"section": "Phase gates"},
+    "trust": {"level": "authoritative", "verified": true},
+    "rights": {"usage": "internal", "attribution_required": false}
+  }
+]

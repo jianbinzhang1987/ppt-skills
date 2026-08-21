@@ -1,0 +1,234 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ppt-skills.local/schemas/resolution-result.schema.json",
+  "title": "Presentation Resolution Result",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "id",
+    "request_id",
+    "deck_id",
+    "slide_id",
+    "resolver",
+    "request_type",
+    "status",
+    "source_refs",
+    "proof_refs",
+    "verification"
+  ],
+  "properties": {
+    "schema_version": {"const": "0.1.0"},
+    "id": {"type": "string", "minLength": 1},
+    "request_id": {"type": "string", "minLength": 1},
+    "deck_id": {"type": "string", "minLength": 1},
+    "slide_id": {"type": "string", "pattern": "^s[0-9]{2,}$"},
+    "resolver": {"enum": ["data", "document", "content", "asset"]},
+    "request_type": {"enum": ["chart_series", "metric_value", "document_content", "supporting_summary", "asset_binding"]},
+    "status": {"enum": ["resolved", "blocked"]},
+    "source_refs": {"type": "array", "uniqueItems": true, "items": {"type": "string"}},
+    "proof_refs": {"type": "array", "uniqueItems": true, "items": {"type": "string"}},
+    "payload": {"type": "object"},
+    "lineage": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["source_ref", "method"],
+        "properties": {
+          "source_ref": {"type": "string", "minLength": 1},
+          "locator": {"type": "string"},
+          "method": {"enum": ["table_extract", "figure_extract", "text_extract", "file_reference", "manual_verified", "api_query", "database_query"]},
+          "notes": {"type": "string"}
+        }
+      }
+    },
+    "verification": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["source_refs_match", "no_invention", "source_semantics_preserved"],
+      "properties": {
+        "source_refs_match": {"const": true},
+        "no_invention": {"const": true},
+        "source_semantics_preserved": {"const": true},
+        "values_verified": {"type": "boolean"},
+        "uncertainty_preserved": {"type": "boolean"},
+        "citations_verified": {"type": "boolean"}
+      }
+    },
+    "blockers": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["code", "message"],
+        "properties": {
+          "code": {"enum": ["SOURCE_NOT_FOUND", "SOURCE_UNREADABLE", "LOCATOR_NOT_FOUND", "AMBIGUOUS_VALUE", "INSUFFICIENT_EVIDENCE", "RIGHTS_BLOCKED", "MANUAL_REVIEW_REQUIRED"]},
+          "message": {"type": "string", "minLength": 1},
+          "source_ref": {"type": "string"}
+        }
+      }
+    }
+  },
+  "allOf": [
+    {
+      "if": {"properties": {"status": {"const": "resolved"}}, "required": ["status"]},
+      "then": {"required": ["payload", "lineage"], "properties": {"lineage": {"minItems": 1}}}
+    },
+    {
+      "if": {"properties": {"status": {"const": "blocked"}}, "required": ["status"]},
+      "then": {"required": ["blockers"]}
+    },
+    {
+      "if": {"properties": {"request_type": {"const": "chart_series"}}, "required": ["request_type"]},
+      "then": {
+        "properties": {
+          "payload": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["series"],
+            "properties": {
+              "series": {
+                "type": "array",
+                "minItems": 1,
+                "items": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": ["id", "label", "points"],
+                  "properties": {
+                    "id": {"type": "string", "minLength": 1},
+                    "label": {"type": "string", "minLength": 1},
+                    "role": {"type": "string"},
+                    "points": {
+                      "type": "array",
+                      "minItems": 1,
+                      "items": {
+                        "type": "object",
+                        "additionalProperties": false,
+                        "required": ["x", "y"],
+                        "properties": {
+                          "x": {"type": ["string", "number"]},
+                          "y": {"type": "number"},
+                          "lower": {"type": "number"},
+                          "upper": {"type": "number"},
+                          "label": {"type": "string"}
+                        }
+                      }
+                    }
+                  }
+                }
+              },
+              "benchmark": {"type": "object"},
+              "notes": {"type": "array", "items": {"type": "string"}}
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {"properties": {"request_type": {"const": "metric_value"}}, "required": ["request_type"]},
+      "then": {
+        "properties": {
+          "payload": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["value"],
+            "properties": {
+              "value": {"type": "number"},
+              "unit": {"type": "string"},
+              "benchmark": {"type": "object"},
+              "label": {"type": "string"}
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {"properties": {"request_type": {"const": "document_content"}}, "required": ["request_type"]},
+      "then": {
+        "properties": {
+          "payload": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["entries"],
+            "properties": {
+              "entries": {
+                "type": "array",
+                "minItems": 1,
+                "items": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": ["source_ref", "mode"],
+                  "properties": {
+                    "source_ref": {"type": "string"},
+                    "mode": {"enum": ["citation", "summary", "excerpt"]},
+                    "text": {"type": "string"},
+                    "locator": {"type": "string"}
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {"properties": {"request_type": {"const": "asset_binding"}}, "required": ["request_type"]},
+      "then": {
+        "properties": {
+          "payload": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["source_ref", "path", "fingerprint", "source_type"],
+            "properties": {
+              "source_ref": {"type": "string", "minLength": 1},
+              "path": {"type": "string", "minLength": 1},
+              "source_type": {"const": "image"},
+              "fingerprint": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": ["sha256", "size_bytes"],
+                "properties": {
+                  "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+                  "size_bytes": {"type": "integer", "minimum": 0},
+                  "modified_ns": {"type": "integer", "minimum": 0}
+                }
+              },
+              "usage": {"enum": ["internal", "licensed", "public", "unknown"]},
+              "attribution_required": {"type": "boolean"}
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {"properties": {"request_type": {"const": "supporting_summary"}}, "required": ["request_type"]},
+      "then": {
+        "properties": {
+          "payload": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["items"],
+            "properties": {
+              "items": {
+                "type": "array",
+                "minItems": 1,
+                "maxItems": 6,
+                "items": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": ["text", "evidence_refs"],
+                  "properties": {
+                    "text": {"type": "string", "minLength": 1},
+                    "evidence_refs": {"type": "array", "minItems": 1, "uniqueItems": true, "items": {"type": "string"}}
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,112 @@
+[
+  {
+    "id": "s01",
+    "order": 1,
+    "role": "orient",
+    "claim": {"id": "claim.s01", "text": "建议启动第二增长曲线投资计划，并以阶段 Gate 控制资本暴露", "importance": "primary"},
+    "purpose": {"audience_should_understand": "本次会议需要围绕一个明确投资决策展开", "audience_should_do": "带着批准/调整投资计划的决策视角阅读后续证据"},
+    "proof_refs": ["p01.executive_summary"],
+    "emphasis": ["第二增长曲线", "阶段 Gate"],
+    "context": {"audience": ["board", "ceo"], "decision_relevance": "critical", "fidelity": "strict"},
+    "continuity": {"to_slide": "s02", "relation": "continue"}
+  },
+  {
+    "id": "s02",
+    "order": 2,
+    "role": "evidence",
+    "claim": {"id": "claim.s02", "text": "现有核心业务的增长模型正在逼近上限", "importance": "primary"},
+    "purpose": {"audience_should_understand": "不寻找第二增长曲线的机会成本正在上升"},
+    "proof_refs": ["p02.growth_ceiling"],
+    "emphasis": ["增长趋缓", "管理目标差距"],
+    "context": {"audience": ["board", "ceo", "cfo"], "decision_relevance": "high", "time": {"period": "5Y", "compare_to": ["management_target"]}, "uncertainty": "low", "fidelity": "strict"},
+    "continuity": {"from_slide": "s01", "to_slide": "s03", "relation": "continue"}
+  },
+  {
+    "id": "s03",
+    "order": 3,
+    "role": "evidence",
+    "claim": {"id": "claim.s03", "text": "目标市场提供足够大的可获取增长空间，但需要用情景而非单点预测评估", "importance": "primary"},
+    "purpose": {"audience_should_understand": "外部机会足以支撑战略讨论，同时预测存在模型不确定性"},
+    "proof_refs": ["p03.market_opportunity"],
+    "emphasis": ["可获取市场", "Base case"],
+    "context": {"audience": ["board", "ceo"], "decision_relevance": "high", "time": {"period": "2026-2030", "compare_to": ["current_market"]}, "uncertainty": "medium", "fidelity": "strict"},
+    "continuity": {"from_slide": "s02", "to_slide": "s04", "relation": "continue"}
+  },
+  {
+    "id": "s04",
+    "order": 4,
+    "role": "frame",
+    "claim": {"id": "claim.s04", "text": "战略选择应围绕市场吸引力、能力匹配、资本效率与执行风险四个标准展开", "importance": "primary"},
+    "purpose": {"audience_should_understand": "后续方案比较使用统一评价框架，而不是逐项主观讨论"},
+    "proof_refs": ["p04.evaluation_criteria"],
+    "emphasis": ["市场吸引力", "能力匹配", "资本效率", "执行风险"],
+    "context": {"audience": ["board", "ceo"], "decision_relevance": "high", "fidelity": "strict"},
+    "continuity": {"from_slide": "s03", "to_slide": "s05", "relation": "continue"}
+  },
+  {
+    "id": "s05",
+    "order": 5,
+    "role": "compare",
+    "claim": {"id": "claim.s05", "text": "三种路径中，方案 B 在风险收益与能力匹配之间取得最佳平衡", "importance": "primary"},
+    "purpose": {"audience_should_understand": "方案 B 胜出来自统一标准下的综合比较，而非单一财务指标"},
+    "proof_refs": ["p05.option_tradeoff"],
+    "emphasis": ["方案 B", "综合评分"],
+    "context": {"audience": ["board", "ceo", "cfo"], "decision_relevance": "critical", "uncertainty": "low", "fidelity": "strict"},
+    "continuity": {"from_slide": "s04", "to_slide": "s06", "relation": "recommend_from", "object_refs": ["option_a", "option_b", "option_c"], "focus_next": ["option_b"]}
+  },
+  {
+    "id": "s06",
+    "order": 6,
+    "role": "recommend",
+    "claim": {"id": "claim.s06", "text": "建议选择方案 B，并用分阶段投入控制战略与执行风险", "importance": "primary"},
+    "purpose": {"audience_should_understand": "推荐方案建立在市场、选项与财务证据的综合判断之上"},
+    "proof_refs": ["p06.recommendation"],
+    "emphasis": ["方案 B", "分阶段投入"],
+    "context": {"audience": ["board", "ceo"], "decision_relevance": "critical", "fidelity": "strict"},
+    "continuity": {"from_slide": "s05", "to_slide": "s07", "relation": "conclude", "object_refs": ["option_b"]}
+  },
+  {
+    "id": "s07",
+    "order": 7,
+    "role": "evidence",
+    "claim": {"id": "claim.s07", "text": "在基准情景下方案 B 达到投资门槛，同时下行情景仍可通过阶段 Gate 控制损失", "importance": "primary"},
+    "purpose": {"audience_should_understand": "经济回报必须与情景不确定性和资本暴露一起看"},
+    "proof_refs": ["p07.financial_case"],
+    "emphasis": ["Base case", "Downside", "投资门槛"],
+    "context": {"audience": ["board", "ceo", "cfo"], "decision_relevance": "critical", "time": {"period": "3Y", "compare_to": ["base_case", "downside", "upside"]}, "uncertainty": "medium", "fidelity": "strict"},
+    "continuity": {"from_slide": "s06", "to_slide": "s08", "relation": "continue"}
+  },
+  {
+    "id": "s08",
+    "order": 8,
+    "role": "explore",
+    "claim": {"id": "claim.s08", "text": "最大风险集中在三类可管理因素，且均可设置前置监控指标与退出条件", "importance": "primary"},
+    "purpose": {"audience_should_understand": "风险不是被忽略，而是被转化为可监控、可缓释、可退出的条件"},
+    "proof_refs": ["p08.risk_scenarios"],
+    "emphasis": ["Top 3 risks", "退出条件"],
+    "context": {"audience": ["board", "ceo"], "decision_relevance": "high", "uncertainty": "medium", "fidelity": "strict"},
+    "continuity": {"from_slide": "s07", "to_slide": "s09", "relation": "resolve"}
+  },
+  {
+    "id": "s09",
+    "order": 9,
+    "role": "act",
+    "claim": {"id": "claim.s09", "text": "18个月内可以完成第一阶段验证，并在三个 Gate 点决定继续、调整或退出", "importance": "primary"},
+    "purpose": {"audience_should_understand": "实施计划把战略承诺拆成可逆的阶段性决策"},
+    "proof_refs": ["p09.roadmap"],
+    "emphasis": ["18个月", "3个 Gate"],
+    "context": {"audience": ["board", "ceo", "strategy_team"], "decision_relevance": "high", "time": {"period": "18M", "compare_to": ["phase_gates"]}, "uncertainty": "low", "fidelity": "strict"},
+    "continuity": {"from_slide": "s08", "to_slide": "s10", "relation": "decision_from"}
+  },
+  {
+    "id": "s10",
+    "order": 10,
+    "role": "decide",
+    "claim": {"id": "claim.s10", "text": "建议董事会批准第一阶段投资授权，并以6个月 Gate 复审后续资本投入", "importance": "primary"},
+    "purpose": {"audience_should_do": "批准第一阶段预算、试点启动授权与复审 Gate"},
+    "proof_refs": ["p10.decision"],
+    "emphasis": ["批准", "第一阶段", "6个月 Gate"],
+    "context": {"audience": ["board", "ceo"], "decision_relevance": "critical", "fidelity": "strict"},
+    "continuity": {"from_slide": "s09", "relation": "conclude"}
+  }
+]

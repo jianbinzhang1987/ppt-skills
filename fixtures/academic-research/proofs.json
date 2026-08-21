@@ -1,0 +1,160 @@
+[
+  {
+    "id": "proof.research_gap",
+    "mode": "direct",
+    "family": "documentary",
+    "kind": "citation",
+    "supports_claims": ["claim.s02"],
+    "source_refs": ["src.paper.prior_a", "src.paper.prior_b"],
+    "fidelity": {"source_grounded": true, "mode": "preserve_source", "preserve_values": "not_applicable"},
+    "editability": "preferred",
+    "preferred_expressions": ["literature_gap", "citation_comparison"]
+  },
+  {
+    "id": "proof.conceptual_model",
+    "mode": "direct",
+    "family": "structural",
+    "kind": "mechanism",
+    "supports_claims": ["claim.s03"],
+    "source_refs": ["src.paper.main"],
+    "entities": [
+      {"id": "task", "label": "Interactive Task", "kind": "input"},
+      {"id": "local_planner", "label": "Local Planner", "kind": "mechanism"},
+      {"id": "execution", "label": "Tool Execution", "kind": "process"},
+      {"id": "completion", "label": "Task Completion", "kind": "outcome"}
+    ],
+    "relationships": [
+      {"from": "task", "to": "local_planner", "kind": "plan", "direction": "forward"},
+      {"from": "local_planner", "to": "execution", "kind": "schedule", "direction": "forward"},
+      {"from": "execution", "to": "completion", "kind": "produce", "direction": "forward"}
+    ],
+    "fidelity": {"source_grounded": true, "mode": "transform_with_constraints", "preserve_values": "not_applicable"},
+    "editability": "required",
+    "preferred_expressions": ["mechanism_diagram"]
+  },
+  {
+    "id": "proof.method",
+    "mode": "direct",
+    "family": "structural",
+    "kind": "process",
+    "supports_claims": ["claim.s04"],
+    "source_refs": ["src.methods.protocol", "src.paper.main"],
+    "entities": [
+      {"id": "sample", "label": "480 validated trials", "kind": "sample"},
+      {"id": "baseline", "label": "Cloud-planning baseline", "kind": "condition"},
+      {"id": "edgeplan", "label": "EdgePlan condition", "kind": "condition"},
+      {"id": "outcomes", "label": "Completion + latency outcomes", "kind": "measurement"}
+    ],
+    "relationships": [
+      {"from": "sample", "to": "baseline", "kind": "assign", "direction": "forward"},
+      {"from": "sample", "to": "edgeplan", "kind": "assign", "direction": "forward"},
+      {"from": "baseline", "to": "outcomes", "kind": "measure", "direction": "forward"},
+      {"from": "edgeplan", "to": "outcomes", "kind": "measure", "direction": "forward"}
+    ],
+    "fidelity": {"source_grounded": true, "mode": "preserve_source", "preserve_values": "strict"},
+    "editability": "required",
+    "preferred_expressions": ["study_design_flow"]
+  },
+  {
+    "id": "proof.primary_figure",
+    "mode": "direct",
+    "family": "documentary",
+    "kind": "source_figure",
+    "supports_claims": ["claim.s05"],
+    "source_refs": ["src.paper.main", "src.figure.primary"],
+    "fidelity": {
+      "source_grounded": true,
+      "mode": "preserve_source",
+      "preserve_values": "strict",
+      "allowed_transform": ["crop", "enlarge", "annotation", "highlight"],
+      "forbidden_transform": ["redraw_values", "alter_axis", "remove_error_bars", "invent_series"]
+    },
+    "editability": "not_required",
+    "preferred_expressions": ["source_figure_annotated"]
+  },
+  {
+    "id": "proof.primary_effect",
+    "mode": "direct",
+    "family": "quantitative",
+    "kind": "metric",
+    "supports_claims": ["claim.s06"],
+    "source_refs": ["src.experiment.dataset", "src.analysis.results"],
+    "statistics": {
+      "estimate": 0.31,
+      "unit": "standardized_effect",
+      "confidence_interval": {"lower": 0.24, "upper": 0.38, "level": 0.95},
+      "p_value": 0.004,
+      "sample_size": 480,
+      "test": "pre-registered primary comparison"
+    },
+    "uncertainty": {"level": "low", "basis": "observed"},
+    "fidelity": {"source_grounded": true, "mode": "derived", "preserve_values": "strict"},
+    "editability": "required",
+    "preferred_expressions": ["effect_size_interval", "hero_metric_with_ci"]
+  },
+  {
+    "id": "proof.secondary_result",
+    "mode": "direct",
+    "family": "quantitative",
+    "kind": "correlation",
+    "supports_claims": ["claim.s07"],
+    "source_refs": ["src.experiment.dataset", "src.analysis.results"],
+    "statistics": {
+      "estimate": -0.42,
+      "unit": "correlation",
+      "confidence_interval": {"lower": -0.50, "upper": -0.33, "level": 0.95},
+      "p_value": 0.012,
+      "sample_size": 480,
+      "test": "secondary exploratory association"
+    },
+    "uncertainty": {"level": "medium", "basis": "observed"},
+    "fidelity": {"source_grounded": true, "mode": "derived", "preserve_values": "strict"},
+    "editability": "required",
+    "preferred_expressions": ["scatter_with_interval", "association_plot"]
+  },
+  {
+    "id": "proof.interpretation",
+    "mode": "synthesis",
+    "family": "relational",
+    "kind": "cause_effect",
+    "supports_claims": ["claim.s08"],
+    "evidence_refs": ["proof.conceptual_model", "proof.primary_figure", "proof.primary_effect", "proof.secondary_result"],
+    "entities": [
+      {"id": "local_planning", "label": "Local planning", "kind": "mechanism"},
+      {"id": "planning_wait", "label": "Planning wait time", "kind": "mediator"},
+      {"id": "execution_efficiency", "label": "Execution efficiency", "kind": "mediator"},
+      {"id": "task_completion", "label": "Task completion", "kind": "outcome"}
+    ],
+    "relationships": [
+      {"from": "local_planning", "to": "planning_wait", "kind": "reduces", "direction": "forward"},
+      {"from": "planning_wait", "to": "execution_efficiency", "kind": "influences", "direction": "forward"},
+      {"from": "execution_efficiency", "to": "task_completion", "kind": "supports", "direction": "forward"}
+    ],
+    "uncertainty": {"level": "medium", "basis": "estimated", "assumptions": ["observed association is consistent with, but does not by itself prove, the proposed mechanism"]},
+    "fidelity": {"source_grounded": true, "mode": "derived", "preserve_values": "not_applicable"},
+    "editability": "preferred",
+    "preferred_expressions": ["mechanism_interpretation"]
+  },
+  {
+    "id": "proof.conclusion",
+    "mode": "synthesis",
+    "family": "relational",
+    "kind": "positioning",
+    "supports_claims": ["claim.s09"],
+    "evidence_refs": ["proof.research_gap", "proof.primary_effect", "proof.interpretation"],
+    "uncertainty": {"level": "medium", "basis": "estimated"},
+    "fidelity": {"source_grounded": true, "mode": "derived", "preserve_values": "not_applicable"},
+    "editability": "preferred"
+  },
+  {
+    "id": "proof.references",
+    "mode": "direct",
+    "family": "documentary",
+    "kind": "citation",
+    "supports_claims": ["claim.s10"],
+    "source_refs": ["src.paper.main", "src.paper.prior_a", "src.paper.prior_b", "src.methods.protocol"],
+    "fidelity": {"source_grounded": true, "mode": "preserve_source", "preserve_values": "not_applicable"},
+    "editability": "preferred",
+    "preferred_expressions": ["reference_list"]
+  }
+]

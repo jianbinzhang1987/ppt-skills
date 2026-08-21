@@ -1,0 +1,61 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ppt-skills.local/schemas/region-layout-catalog.schema.json",
+  "title": "Region Layout Catalog",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "catalog_version", "archetypes"],
+  "properties": {
+    "schema_version": {"const": "0.2.0"},
+    "catalog_version": {"type": "string"},
+    "archetypes": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/archetype"}}
+  },
+  "$defs": {
+    "region": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["kind", "x", "y", "w", "h", "required"],
+      "properties": {
+        "kind": {"enum": ["headline", "primary", "secondary", "tertiary", "source", "brand"]},
+        "x": {"type": "number", "minimum": 0, "maximum": 1},
+        "y": {"type": "number", "minimum": 0, "maximum": 1},
+        "w": {"type": "number", "exclusiveMinimum": 0, "maximum": 1},
+        "h": {"type": "number", "exclusiveMinimum": 0, "maximum": 1},
+        "z": {"type": "integer", "minimum": 0},
+        "required": {"type": "boolean"}
+      }
+    },
+    "archetype": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "family", "intent", "compatibility", "regions", "reading_order", "anchor", "constraints"],
+      "properties": {
+        "id": {"type": "string", "pattern": "^[a-z0-9][a-z0-9._-]+$"},
+        "family": {"enum": ["center_stage", "dominant_visual", "split", "balanced", "asymmetric_split", "sequence", "grid", "matrix", "radial", "layered", "editorial", "full_bleed"]},
+        "intent": {"type": "string", "minLength": 1},
+        "compatibility": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "expression_families": {"type": "array", "uniqueItems": true, "items": {"type": "string"}},
+            "roles": {"type": "array", "uniqueItems": true, "items": {"type": "string"}},
+            "densities": {"type": "array", "uniqueItems": true, "items": {"type": "string"}}
+          }
+        },
+        "regions": {"type": "object", "minProperties": 1, "additionalProperties": {"$ref": "#/$defs/region"}},
+        "reading_order": {"type": "array", "minItems": 1, "uniqueItems": true, "items": {"type": "string"}},
+        "anchor": {"type": "string"},
+        "constraints": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["collision_allowed", "overflow_strategy"],
+          "properties": {
+            "collision_allowed": {"type": "boolean"},
+            "minimum_gap": {"type": "number", "minimum": 0, "maximum": 1},
+            "overflow_strategy": {"enum": ["reflow_then_fail", "alternate_archetype_then_fail", "split_slide", "fail"]}
+          }
+        }
+      }
+    }
+  }
+}

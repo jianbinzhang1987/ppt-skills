@@ -1,0 +1,178 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ppt-skills.local/schemas/diagram-contract.schema.json",
+  "title": "Compiled Diagram Contract",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "slide_id",
+    "target_region",
+    "expression_id",
+    "proof_id",
+    "diagram_kind",
+    "data_binding",
+    "abstraction",
+    "graph",
+    "layout",
+    "semantics",
+    "style",
+    "fidelity"
+  ],
+  "properties": {
+    "schema_version": {"const": "0.1.0"},
+    "slide_id": {"type": "string", "pattern": "^s[0-9]{2,}$"},
+    "target_region": {"const": "primary"},
+    "expression_id": {"enum": ["causal-diagram", "architecture-diagram", "sequence-flow"]},
+    "proof_id": {"type": "string", "minLength": 1},
+    "diagram_kind": {
+      "enum": [
+        "system_context",
+        "container_architecture",
+        "mechanism_chain",
+        "cause_effect",
+        "driver_tree",
+        "process_flow",
+        "sequence"
+      ]
+    },
+    "data_binding": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["mode", "proof_ref", "source_refs", "status"],
+      "properties": {
+        "mode": {"const": "proof_graph"},
+        "proof_ref": {"type": "string", "minLength": 1},
+        "source_refs": {"type": "array", "uniqueItems": true, "items": {"type": "string"}},
+        "status": {"enum": ["semantic_only", "resolved"]}
+      }
+    },
+    "abstraction": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "model": {"type": "string"},
+        "level": {"type": "string"},
+        "audience": {"type": "array", "uniqueItems": true, "items": {"type": "string"}}
+      }
+    },
+    "graph": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["nodes", "edges", "groups"],
+      "properties": {
+        "nodes": {
+          "type": "array",
+          "minItems": 2,
+          "items": {"$ref": "#/$defs/node"}
+        },
+        "edges": {
+          "type": "array",
+          "minItems": 1,
+          "items": {"$ref": "#/$defs/edge"}
+        },
+        "groups": {
+          "type": "array",
+          "items": {"$ref": "#/$defs/group"}
+        }
+      }
+    },
+    "layout": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["strategy", "flow_direction", "routing"],
+      "properties": {
+        "strategy": {"enum": ["hub_spoke", "layered_dag", "grouped_lanes", "ordered_sequence"]},
+        "flow_direction": {"enum": ["left_to_right", "top_to_bottom", "radial"]},
+        "routing": {"enum": ["straight", "orthogonal", "curved"]},
+        "progressive_reveal": {"type": "boolean"}
+      }
+    },
+    "semantics": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["uncertainty_level", "causal_status"],
+      "properties": {
+        "uncertainty_level": {"enum": ["none", "low", "medium", "high"]},
+        "causal_status": {"enum": ["asserted", "hypothesized", "not_applicable"]},
+        "caution_required": {"type": "boolean"}
+      }
+    },
+    "style": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["node_treatment", "external_node_treatment", "line_weight", "arrow_style", "semantic_color_usage"],
+      "properties": {
+        "node_treatment": {"type": "string", "minLength": 1},
+        "external_node_treatment": {"type": "string", "minLength": 1},
+        "line_weight": {"enum": ["light", "medium", "heavy"]},
+        "arrow_style": {"type": "string", "minLength": 1},
+        "semantic_color_usage": {"enum": ["low", "medium", "high"]}
+      }
+    },
+    "fidelity": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["preserve_nodes", "preserve_edges", "preserve_labels", "allow_synthetic_nodes", "allow_synthetic_edges"],
+      "properties": {
+        "preserve_nodes": {"const": true},
+        "preserve_edges": {"const": true},
+        "preserve_labels": {"const": true},
+        "allow_synthetic_nodes": {"const": false},
+        "allow_synthetic_edges": {"const": false}
+      }
+    }
+  },
+  "$defs": {
+    "box": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["x", "y", "w", "h"],
+      "properties": {
+        "x": {"type": "number", "minimum": 0, "maximum": 1},
+        "y": {"type": "number", "minimum": 0, "maximum": 1},
+        "w": {"type": "number", "exclusiveMinimum": 0, "maximum": 1},
+        "h": {"type": "number", "exclusiveMinimum": 0, "maximum": 1}
+      }
+    },
+    "node": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "label", "kind", "emphasis", "box"],
+      "properties": {
+        "id": {"type": "string", "minLength": 1},
+        "label": {"type": "string", "minLength": 1},
+        "kind": {"type": "string"},
+        "group": {"type": "string"},
+        "emphasis": {"enum": ["primary", "normal", "secondary"]},
+        "box": {"$ref": "#/$defs/box"}
+      }
+    },
+    "edge": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["from", "to", "kind", "direction", "routing", "emphasis"],
+      "properties": {
+        "from": {"type": "string", "minLength": 1},
+        "to": {"type": "string", "minLength": 1},
+        "kind": {"type": "string", "minLength": 1},
+        "direction": {"enum": ["forward", "reverse", "bidirectional", "none"]},
+        "label": {"type": "string"},
+        "protocol": {"type": "string"},
+        "routing": {"enum": ["straight", "orthogonal", "curved"]},
+        "emphasis": {"enum": ["primary", "normal", "secondary"]}
+      }
+    },
+    "group": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "label", "members", "box"],
+      "properties": {
+        "id": {"type": "string", "minLength": 1},
+        "label": {"type": "string", "minLength": 1},
+        "members": {"type": "array", "minItems": 1, "uniqueItems": true, "items": {"type": "string"}},
+        "box": {"$ref": "#/$defs/box"}
+      }
+    }
+  }
+}

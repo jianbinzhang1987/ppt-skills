@@ -1,0 +1,55 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ppt-skills.local/schemas/source.schema.json",
+  "title": "Source Registry Entry",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["id", "type", "title", "origin", "trust"],
+  "properties": {
+    "id": {"type": "string", "pattern": "^[a-zA-Z0-9._-]+$"},
+    "type": {"enum": ["pdf", "document", "workbook", "web", "database", "image", "presentation", "api", "manual"]},
+    "title": {"type": "string", "minLength": 1},
+    "origin": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "uri": {"type": "string"},
+        "path": {"type": "string"},
+        "author": {"type": "string"},
+        "publisher": {"type": "string"},
+        "date": {"type": "string"}
+      }
+    },
+    "locator": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "page": {"type": "integer", "minimum": 1},
+        "sheet": {"type": "string"},
+        "range": {"type": "string"},
+        "figure": {"type": ["string", "integer"]},
+        "section": {"type": "string"},
+        "anchor": {"type": "string"}
+      }
+    },
+    "trust": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["level"],
+      "properties": {
+        "level": {"enum": ["authoritative", "high", "medium", "low"]},
+        "verified": {"type": "boolean"},
+        "notes": {"type": "string"}
+      }
+    },
+    "rights": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "usage": {"enum": ["internal", "licensed", "public", "unknown"]},
+        "attribution_required": {"type": "boolean"}
+      }
+    },
+    "metadata": {"type": "object"}
+  }
+}

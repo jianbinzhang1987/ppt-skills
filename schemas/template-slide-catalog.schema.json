@@ -1,0 +1,65 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ppt-skills.local/schemas/template-slide-catalog.schema.json",
+  "title": "Reviewed Template Slide Catalog",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "source", "reviewer", "templates"],
+  "properties": {
+    "schema_version": {"const": "0.1.0"},
+    "source": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["deck_path", "deck_sha256", "slide_count", "aspect_ratio"],
+      "properties": {
+        "deck_path": {"type": "string"},
+        "deck_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+        "slide_count": {"type": "integer", "minimum": 1},
+        "aspect_ratio": {"type": "number", "minimum": 0.5, "maximum": 3}
+      }
+    },
+    "reviewer": {"type": "object"},
+    "templates": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "source_slide_order", "source_layout", "geometry_signature", "observed", "compatibility", "slots", "capacity", "preserved_static_targets", "preservation", "fill_policy"],
+        "properties": {
+          "id": {"type": "string", "pattern": "^[a-z0-9][a-z0-9._-]+$"},
+          "source_slide_order": {"type": "integer", "minimum": 1},
+          "source_layout": {"type": "string"},
+          "geometry_signature": {"type": "string"},
+          "observed": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["density", "text_chars", "picture_count", "chart_count", "table_count", "shape_count"],
+            "properties": {
+              "density": {"type": "string"},
+              "text_chars": {"type": "integer", "minimum": 0},
+              "picture_count": {"type": "integer", "minimum": 0},
+              "chart_count": {"type": "integer", "minimum": 0},
+              "table_count": {"type": "integer", "minimum": 0},
+              "shape_count": {"type": "integer", "minimum": 0}
+            }
+          },
+          "compatibility": {"type": "object"},
+          "slots": {"type": "array", "items": {"type": "object"}},
+          "capacity": {"type": "object"},
+          "preserved_static_targets": {"type": "array", "items": {"type": "object"}},
+          "preservation": {"type": "object"},
+          "fill_policy": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["overflow", "missing_capability", "unsupported_content"],
+            "properties": {
+              "overflow": {"const": "semantic_fallback"},
+              "missing_capability": {"const": "semantic_fallback"},
+              "unsupported_content": {"const": "semantic_fallback"}
+            }
+          }
+        }
+      }
+    }
+  }
+}

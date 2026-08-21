@@ -1,0 +1,53 @@
+{
+  "schema_version": "0.1.0",
+  "deck_id": "strategy_board_001",
+  "topic": {
+    "title": "第二增长曲线三年投资战略",
+    "slug": "second-growth-curve-strategy",
+    "domain": "corporate-strategy"
+  },
+  "audience": {
+    "primary": ["board", "ceo"],
+    "secondary": ["cfo", "strategy_team"]
+  },
+  "objective": {
+    "primary": "decide",
+    "secondary": ["persuade"]
+  },
+  "decision": {
+    "required": true,
+    "question": "是否批准第二增长曲线的三年投资计划？",
+    "recommendation": "approve",
+    "asks": [
+      {"id": "approve_phase_1_budget", "label": "批准第一阶段投资预算"},
+      {"id": "authorize_pilot", "label": "授权启动第一阶段试点"},
+      {"id": "approve_review_gate", "label": "批准 6 个月复审 Gate 机制"}
+    ],
+    "investment": {
+      "amount": 200000000,
+      "currency": "CNY"
+    }
+  },
+  "delivery": {
+    "mode": "meeting",
+    "duration_minutes": 30,
+    "presenter_present": true,
+    "standalone_readability": "high"
+  },
+  "evidence": {
+    "fidelity": "strict",
+    "invented_data": "forbidden",
+    "citation_policy": "all_external_claims"
+  },
+  "brand": {
+    "pack_ref": "executive_consulting_v1",
+    "family": "executive_consulting"
+  },
+  "constraints": {
+    "target_slides": 10,
+    "max_slides": 12,
+    "appendix_allowed": true,
+    "aspect_ratio": "16:9",
+    "language": "zh-CN"
+  }
+}

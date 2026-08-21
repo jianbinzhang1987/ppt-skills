@@ -1,0 +1,71 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ppt-skills.local/schemas/framework-contract.schema.json",
+  "title": "Framework Contract",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "slide_id", "target_region", "expression_id", "framework_kind", "items", "fidelity", "local_layout"],
+  "properties": {
+    "schema_version": {"const": "0.1.0"},
+    "slide_id": {"type": "string", "pattern": "^s[0-9]{2,}$"},
+    "target_region": {"const": "primary"},
+    "expression_id": {"const": "evaluation-framework"},
+    "framework_kind": {"enum": ["criteria", "principles", "priorities", "actions"]},
+    "proof_id": {"type": "string"},
+    "items": {
+      "type": "array",
+      "minItems": 2,
+      "maxItems": 8,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "label", "source"],
+        "properties": {
+          "id": {"type": "string", "minLength": 1},
+          "label": {"type": "string", "minLength": 1},
+          "source": {"enum": ["proof", "action"]},
+          "ref": {"type": "string"},
+          "description": {"type": "string"},
+          "status": {"type": "string"},
+          "owner": {"type": "string"},
+          "priority": {"type": "string"}
+        }
+      }
+    },
+    "local_layout": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["strategy", "item_boxes"],
+      "properties": {
+        "strategy": {"enum": ["columns", "priority_stack", "open_grid"]},
+        "item_boxes": {
+          "type": "array",
+          "minItems": 2,
+          "items": {"$ref": "#/$defs/box"}
+        }
+      }
+    },
+    "fidelity": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["allow_inferred_items"],
+      "properties": {
+        "allow_inferred_items": {"const": false},
+        "source_mode": {"enum": ["proof_items", "actions"]}
+      }
+    }
+  },
+  "$defs": {
+    "box": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["x", "y", "w", "h"],
+      "properties": {
+        "x": {"type": "number", "minimum": 0, "maximum": 1},
+        "y": {"type": "number", "minimum": 0, "maximum": 1},
+        "w": {"type": "number", "exclusiveMinimum": 0, "maximum": 1},
+        "h": {"type": "number", "exclusiveMinimum": 0, "maximum": 1}
+      }
+    }
+  }
+}

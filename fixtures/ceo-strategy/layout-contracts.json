@@ -1,0 +1,153 @@
+[
+  {
+    "schema_version": "0.1.0",
+    "slide_id": "s01",
+    "expression": {"family": "decision_summary", "type": "executive_answer", "proof_refs": ["p01.executive_summary"]},
+    "layout": {"family": "center_stage", "variant": "executive_answer_with_evidence_strip", "coordinate_space": "normalized_body", "density": "low", "rhythm_beat": "anchor"},
+    "reading_order": ["headline", "recommendation", "evidence_strip"],
+    "anchor": "recommendation",
+    "slots": {
+      "headline": {"x": 0.05, "y": 0.04, "w": 0.90, "h": 0.16, "component": "assertion_title", "content_ref": "claim.s01"},
+      "recommendation": {"x": 0.10, "y": 0.30, "w": 0.80, "h": 0.28, "component": "hero_recommendation", "content_ref": "claim.s01"},
+      "evidence_strip": {"x": 0.10, "y": 0.70, "w": 0.80, "h": 0.16, "component": "evidence_reference_strip", "proof_ref": "p01.executive_summary"}
+    },
+    "constraints": {"minimum_gap": 0.02, "collision_allowed": false, "headline": {"max_lines": 2, "min_font_size_pt": 28}, "overflow_strategy": "alternate_variant_then_fail"}
+  },
+  {
+    "schema_version": "0.1.0",
+    "slide_id": "s02",
+    "expression": {"family": "chart", "type": "line_trend_actual_vs_target", "proof_refs": ["p02.growth_ceiling"]},
+    "layout": {"family": "dominant_visual", "variant": "headline_chart_annotation", "coordinate_space": "normalized_body", "density": "high", "rhythm_beat": "dense"},
+    "reading_order": ["headline", "chart", "annotation", "implication", "source"],
+    "anchor": "chart",
+    "slots": {
+      "headline": {"x": 0.00, "y": 0.00, "w": 1.00, "h": 0.14, "component": "assertion_title", "content_ref": "claim.s02"},
+      "chart": {"x": 0.00, "y": 0.20, "w": 0.70, "h": 0.62, "component": "line_chart", "proof_ref": "p02.growth_ceiling"},
+      "annotation": {"x": 0.74, "y": 0.22, "w": 0.26, "h": 0.24, "component": "key_annotation", "proof_ref": "p02.growth_ceiling"},
+      "implication": {"x": 0.74, "y": 0.56, "w": 0.26, "h": 0.24, "component": "implication_text", "content_ref": "claim.s02"},
+      "source": {"x": 0.00, "y": 0.92, "w": 1.00, "h": 0.06, "component": "source_line", "proof_ref": "p02.growth_ceiling"}
+    },
+    "constraints": {"minimum_gap": 0.02, "collision_allowed": false, "headline": {"max_lines": 2, "min_font_size_pt": 26}, "source": {"max_lines": 1, "min_font_size_pt": 8}, "max_chart_series": 4, "overflow_strategy": "alternate_variant_then_fail"}
+  },
+  {
+    "schema_version": "0.1.0",
+    "slide_id": "s03",
+    "expression": {"family": "chart", "type": "market_opportunity_scenario", "proof_refs": ["p03.market_opportunity"]},
+    "layout": {"family": "asymmetric_split", "variant": "dominant_market_visual_with_implication", "coordinate_space": "normalized_body", "density": "medium", "rhythm_beat": "advance"},
+    "reading_order": ["headline", "market_visual", "scenario_note", "implication", "source"],
+    "anchor": "market_visual",
+    "slots": {
+      "headline": {"x": 0.00, "y": 0.00, "w": 1.00, "h": 0.14, "component": "assertion_title", "content_ref": "claim.s03"},
+      "market_visual": {"x": 0.00, "y": 0.20, "w": 0.62, "h": 0.62, "component": "market_scenario_chart", "proof_ref": "p03.market_opportunity"},
+      "scenario_note": {"x": 0.68, "y": 0.22, "w": 0.32, "h": 0.22, "component": "uncertainty_note", "proof_ref": "p03.market_opportunity"},
+      "implication": {"x": 0.68, "y": 0.54, "w": 0.32, "h": 0.26, "component": "implication_text", "content_ref": "claim.s03"},
+      "source": {"x": 0.00, "y": 0.92, "w": 1.00, "h": 0.06, "component": "source_line", "proof_ref": "p03.market_opportunity"}
+    },
+    "constraints": {"minimum_gap": 0.02, "collision_allowed": false, "headline": {"max_lines": 2, "min_font_size_pt": 26}, "source": {"max_lines": 1, "min_font_size_pt": 8}, "max_visual_items": 4, "overflow_strategy": "alternate_variant_then_fail"}
+  },
+  {
+    "schema_version": "0.1.0",
+    "slide_id": "s04",
+    "expression": {"family": "framework", "type": "four_criteria_evaluation_framework", "proof_refs": ["p04.evaluation_criteria"]},
+    "layout": {"family": "editorial", "variant": "open_four_column_criteria", "coordinate_space": "normalized_body", "density": "low", "rhythm_beat": "breathe"},
+    "reading_order": ["headline", "criteria", "bridge"],
+    "anchor": "criteria",
+    "slots": {
+      "headline": {"x": 0.04, "y": 0.04, "w": 0.92, "h": 0.16, "component": "assertion_title", "content_ref": "claim.s04"},
+      "criteria": {"x": 0.04, "y": 0.30, "w": 0.92, "h": 0.38, "component": "open_criteria_columns", "proof_ref": "p04.evaluation_criteria"},
+      "bridge": {"x": 0.18, "y": 0.76, "w": 0.64, "h": 0.12, "component": "bridge_statement", "content_ref": "claim.s04"}
+    },
+    "constraints": {"minimum_gap": 0.03, "collision_allowed": false, "headline": {"max_lines": 2, "min_font_size_pt": 26}, "max_visual_items": 4, "overflow_strategy": "alternate_variant_then_fail"}
+  },
+  {
+    "schema_version": "0.1.0",
+    "slide_id": "s05",
+    "expression": {"family": "comparison", "type": "weighted_option_score_matrix", "proof_refs": ["p05.option_tradeoff"]},
+    "layout": {"family": "matrix", "variant": "three_option_scorecard_with_takeaway", "coordinate_space": "normalized_body", "density": "high", "rhythm_beat": "dense"},
+    "reading_order": ["headline", "matrix", "takeaway", "source"],
+    "anchor": "matrix",
+    "slots": {
+      "headline": {"x": 0.00, "y": 0.00, "w": 1.00, "h": 0.14, "component": "assertion_title", "content_ref": "claim.s05"},
+      "matrix": {"x": 0.00, "y": 0.20, "w": 0.74, "h": 0.64, "component": "option_score_matrix", "proof_ref": "p05.option_tradeoff"},
+      "takeaway": {"x": 0.78, "y": 0.28, "w": 0.22, "h": 0.46, "component": "recommendation_prefigure", "content_ref": "claim.s05"},
+      "source": {"x": 0.00, "y": 0.92, "w": 1.00, "h": 0.06, "component": "source_line", "proof_ref": "p05.option_tradeoff"}
+    },
+    "constraints": {"minimum_gap": 0.02, "collision_allowed": false, "headline": {"max_lines": 2, "min_font_size_pt": 26}, "source": {"max_lines": 1, "min_font_size_pt": 8}, "max_visual_items": 8, "overflow_strategy": "alternate_variant_then_fail"}
+  },
+  {
+    "schema_version": "0.1.0",
+    "slide_id": "s06",
+    "expression": {"family": "decision_summary", "type": "recommendation_stage", "proof_refs": ["p06.recommendation"]},
+    "layout": {"family": "center_stage", "variant": "single_recommendation_with_support", "coordinate_space": "normalized_body", "density": "low", "rhythm_beat": "climax"},
+    "reading_order": ["headline", "recommendation", "support", "evidence_refs"],
+    "anchor": "recommendation",
+    "slots": {
+      "headline": {"x": 0.06, "y": 0.05, "w": 0.88, "h": 0.16, "component": "assertion_title", "content_ref": "claim.s06"},
+      "recommendation": {"x": 0.12, "y": 0.30, "w": 0.76, "h": 0.26, "component": "hero_recommendation", "content_ref": "claim.s06"},
+      "support": {"x": 0.18, "y": 0.64, "w": 0.64, "h": 0.12, "component": "supporting_rationale", "proof_ref": "p06.recommendation"},
+      "evidence_refs": {"x": 0.18, "y": 0.82, "w": 0.64, "h": 0.08, "component": "evidence_reference_strip", "proof_ref": "p06.recommendation"}
+    },
+    "constraints": {"minimum_gap": 0.025, "collision_allowed": false, "headline": {"max_lines": 2, "min_font_size_pt": 28}, "overflow_strategy": "alternate_variant_then_fail"}
+  },
+  {
+    "schema_version": "0.1.0",
+    "slide_id": "s07",
+    "expression": {"family": "chart", "type": "scenario_return_chart", "proof_refs": ["p07.financial_case"]},
+    "layout": {"family": "dominant_visual", "variant": "scenario_chart_with_assumption_rail", "coordinate_space": "normalized_body", "density": "high", "rhythm_beat": "dense"},
+    "reading_order": ["headline", "scenario_chart", "assumptions", "gate_note", "source"],
+    "anchor": "scenario_chart",
+    "slots": {
+      "headline": {"x": 0.00, "y": 0.00, "w": 1.00, "h": 0.14, "component": "assertion_title", "content_ref": "claim.s07"},
+      "scenario_chart": {"x": 0.00, "y": 0.20, "w": 0.68, "h": 0.62, "component": "scenario_return_chart", "proof_ref": "p07.financial_case"},
+      "assumptions": {"x": 0.72, "y": 0.22, "w": 0.28, "h": 0.28, "component": "assumption_rail", "proof_ref": "p07.financial_case"},
+      "gate_note": {"x": 0.72, "y": 0.58, "w": 0.28, "h": 0.20, "component": "risk_gate_note", "content_ref": "claim.s07"},
+      "source": {"x": 0.00, "y": 0.92, "w": 1.00, "h": 0.06, "component": "source_line", "proof_ref": "p07.financial_case"}
+    },
+    "constraints": {"minimum_gap": 0.02, "collision_allowed": false, "headline": {"max_lines": 2, "min_font_size_pt": 26}, "source": {"max_lines": 1, "min_font_size_pt": 8}, "max_chart_series": 4, "overflow_strategy": "alternate_variant_then_fail"}
+  },
+  {
+    "schema_version": "0.1.0",
+    "slide_id": "s08",
+    "expression": {"family": "matrix", "type": "risk_matrix_with_mitigation", "proof_refs": ["p08.risk_scenarios"]},
+    "layout": {"family": "matrix", "variant": "risk_matrix_plus_mitigation_rail", "coordinate_space": "normalized_body", "density": "medium", "rhythm_beat": "advance"},
+    "reading_order": ["headline", "risk_matrix", "mitigation", "source"],
+    "anchor": "risk_matrix",
+    "slots": {
+      "headline": {"x": 0.00, "y": 0.00, "w": 1.00, "h": 0.14, "component": "assertion_title", "content_ref": "claim.s08"},
+      "risk_matrix": {"x": 0.00, "y": 0.20, "w": 0.62, "h": 0.62, "component": "risk_matrix", "proof_ref": "p08.risk_scenarios"},
+      "mitigation": {"x": 0.68, "y": 0.24, "w": 0.32, "h": 0.54, "component": "mitigation_rail", "proof_ref": "p08.risk_scenarios"},
+      "source": {"x": 0.00, "y": 0.92, "w": 1.00, "h": 0.06, "component": "source_line", "proof_ref": "p08.risk_scenarios"}
+    },
+    "constraints": {"minimum_gap": 0.02, "collision_allowed": false, "headline": {"max_lines": 2, "min_font_size_pt": 26}, "source": {"max_lines": 1, "min_font_size_pt": 8}, "max_visual_items": 6, "overflow_strategy": "alternate_variant_then_fail"}
+  },
+  {
+    "schema_version": "0.1.0",
+    "slide_id": "s09",
+    "expression": {"family": "timeline", "type": "phase_gate_roadmap", "proof_refs": ["p09.roadmap"]},
+    "layout": {"family": "sequence", "variant": "horizontal_phase_gate_roadmap", "coordinate_space": "normalized_body", "density": "medium", "rhythm_beat": "advance"},
+    "reading_order": ["headline", "roadmap", "gate_logic", "source"],
+    "anchor": "roadmap",
+    "slots": {
+      "headline": {"x": 0.00, "y": 0.00, "w": 1.00, "h": 0.14, "component": "assertion_title", "content_ref": "claim.s09"},
+      "roadmap": {"x": 0.02, "y": 0.24, "w": 0.96, "h": 0.42, "component": "phase_gate_roadmap", "proof_ref": "p09.roadmap"},
+      "gate_logic": {"x": 0.18, "y": 0.72, "w": 0.64, "h": 0.12, "component": "gate_decision_logic", "content_ref": "claim.s09"},
+      "source": {"x": 0.00, "y": 0.92, "w": 1.00, "h": 0.06, "component": "source_line", "proof_ref": "p09.roadmap"}
+    },
+    "constraints": {"minimum_gap": 0.02, "collision_allowed": false, "headline": {"max_lines": 2, "min_font_size_pt": 26}, "source": {"max_lines": 1, "min_font_size_pt": 8}, "max_visual_items": 7, "overflow_strategy": "alternate_variant_then_fail"}
+  },
+  {
+    "schema_version": "0.1.0",
+    "slide_id": "s10",
+    "expression": {"family": "decision_summary", "type": "board_decision_ask", "proof_refs": ["p10.decision"]},
+    "layout": {"family": "center_stage", "variant": "decision_ask_with_three_actions", "coordinate_space": "normalized_body", "density": "low", "rhythm_beat": "anchor"},
+    "reading_order": ["headline", "decision_statement", "asks", "next_gate"],
+    "anchor": "decision_statement",
+    "slots": {
+      "headline": {"x": 0.06, "y": 0.05, "w": 0.88, "h": 0.16, "component": "assertion_title", "content_ref": "claim.s10"},
+      "decision_statement": {"x": 0.10, "y": 0.30, "w": 0.80, "h": 0.22, "component": "decision_statement", "content_ref": "claim.s10"},
+      "asks": {"x": 0.16, "y": 0.62, "w": 0.68, "h": 0.16, "component": "numbered_action_list"},
+      "next_gate": {"x": 0.24, "y": 0.84, "w": 0.52, "h": 0.08, "component": "next_gate_note", "proof_ref": "p10.decision"}
+    },
+    "constraints": {"minimum_gap": 0.025, "collision_allowed": false, "headline": {"max_lines": 2, "min_font_size_pt": 28}, "overflow_strategy": "alternate_variant_then_fail"}
+  }
+]

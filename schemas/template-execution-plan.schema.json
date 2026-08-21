@@ -1,0 +1,72 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ppt-skills.local/schemas/template-execution-plan.schema.json",
+  "title": "Template Execution Plan",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "deck_id", "template_source", "slides", "summary"],
+  "properties": {
+    "schema_version": {"const": "0.1.0"},
+    "deck_id": {"type": "string"},
+    "template_source": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["deck_path", "deck_sha256"],
+      "properties": {
+        "deck_path": {"type": "string"},
+        "deck_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"}
+      }
+    },
+    "slides": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["slide_id", "route", "reasons", "fills"],
+        "properties": {
+          "slide_id": {"type": "string"},
+          "route": {"enum": ["template_clone_text", "semantic_fallback", "selection_required", "executor_blocked"]},
+          "template_id": {"type": "string"},
+          "source_slide_order": {"type": "integer", "minimum": 1},
+          "preservation": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "preserve_master_layout": {"type": "boolean"},
+              "preserve_background": {"type": "boolean"},
+              "preserve_decorative_shapes": {"type": "boolean"},
+              "existing_media_policy": {"enum": ["forbid", "brand_decorative_only"]}
+            }
+          },
+          "fills": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["slot_id", "shape_id", "operation", "text"],
+              "properties": {
+                "slot_id": {"type": "string"},
+                "shape_id": {"type": "integer", "minimum": 1},
+                "operation": {"const": "set_text"},
+                "text": {"type": "string"}
+              }
+            }
+          },
+          "reasons": {"type": "array", "items": {"type": "string"}}
+        }
+      }
+    },
+    "summary": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["template_clone_text", "semantic_fallback", "selection_required", "executor_blocked"],
+      "properties": {
+        "template_clone_text": {"type": "integer", "minimum": 0},
+        "semantic_fallback": {"type": "integer", "minimum": 0},
+        "selection_required": {"type": "integer", "minimum": 0},
+        "executor_blocked": {"type": "integer", "minimum": 0}
+      }
+    }
+  }
+}

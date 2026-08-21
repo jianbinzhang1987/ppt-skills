@@ -1,0 +1,76 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ppt-skills.local/schemas/expression-catalog.schema.json",
+  "title": "Expression Catalog",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "catalog_version", "expressions"],
+  "properties": {
+    "schema_version": {"const": "0.1.0"},
+    "catalog_version": {"type": "string", "minLength": 1},
+    "expressions": {
+      "type": "array",
+      "minItems": 1,
+      "items": {"$ref": "#/$defs/expression"}
+    }
+  },
+  "$defs": {
+    "expression": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "family", "intent", "compatibility", "composition_candidates", "capabilities", "base_rendering_risk"],
+      "properties": {
+        "id": {"type": "string", "pattern": "^[a-z0-9][a-z0-9._-]+$"},
+        "family": {"enum": ["metric", "chart", "table", "diagram", "map", "timeline", "matrix", "comparison", "flow", "hierarchy", "network", "annotated_figure", "screenshot", "photo", "quote", "statement", "product_hero", "story", "mosaic", "document", "decision_summary", "framework"]},
+        "intent": {"type": "string", "minLength": 1},
+        "aliases": {"type": "array", "uniqueItems": true, "items": {"type": "string", "minLength": 1}},
+        "compatibility": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "roles": {"type": "array", "uniqueItems": true, "items": {"type": "string"}},
+            "proof_families": {"type": "array", "uniqueItems": true, "items": {"type": "string"}},
+            "proof_kinds": {"type": "array", "uniqueItems": true, "items": {"type": "string"}},
+            "delivery_modes": {"type": "array", "uniqueItems": true, "items": {"type": "string"}},
+            "densities": {"type": "array", "uniqueItems": true, "items": {"type": "string"}},
+            "rhythm_beats": {"type": "array", "uniqueItems": true, "items": {"type": "string"}},
+            "brand_families": {"type": "array", "uniqueItems": true, "items": {"type": "string"}},
+            "requires_proof": {"type": "boolean"},
+            "supports_multiple_proofs": {"type": "boolean"}
+          }
+        },
+        "composition_candidates": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["family", "variant", "priority"],
+            "properties": {
+              "family": {"type": "string", "minLength": 1},
+              "variant": {"type": "string", "minLength": 1},
+              "priority": {"type": "number", "minimum": 0, "maximum": 1},
+              "requires_visual_support": {"type": "boolean"},
+              "compatible_roles": {"type": "array", "uniqueItems": true, "items": {"type": "string"}}
+            }
+          }
+        },
+        "capabilities": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["editability", "stage_readiness", "source_fidelity"],
+          "properties": {
+            "editability": {"enum": ["native", "mixed", "raster"]},
+            "stage_readiness": {"enum": ["low", "medium", "high"]},
+            "source_fidelity": {"enum": ["low", "medium", "high", "preserve_source"]},
+            "supports_annotations": {"type": "boolean"},
+            "supports_uncertainty": {"type": "boolean"},
+            "supports_progressive_reveal": {"type": "boolean"}
+          }
+        },
+        "base_rendering_risk": {"type": "number", "minimum": 0, "maximum": 1},
+        "tags": {"type": "array", "uniqueItems": true, "items": {"type": "string"}}
+      }
+    }
+  }
+}

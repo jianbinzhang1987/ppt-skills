@@ -1,0 +1,62 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ppt-skills.local/schemas/template-match-plan.schema.json",
+  "title": "Template Match Plan",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "deck_id", "template_source", "slides", "summary"],
+  "properties": {
+    "schema_version": {"const": "0.1.0"},
+    "deck_id": {"type": "string"},
+    "template_source": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["deck_path", "deck_sha256"],
+      "properties": {
+        "deck_path": {"type": "string"},
+        "deck_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"}
+      }
+    },
+    "slides": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["slide_id", "status", "required_capability", "candidates", "reasons"],
+        "properties": {
+          "slide_id": {"type": "string"},
+          "status": {"enum": ["clone_fill", "semantic_fallback", "selection_required"]},
+          "required_capability": {"type": "string"},
+          "selected_template_id": {"type": "string"},
+          "source_slide_order": {"type": "integer", "minimum": 1},
+          "candidates": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["template_id", "source_slide_order", "score", "reasons"],
+              "properties": {
+                "template_id": {"type": "string"},
+                "source_slide_order": {"type": "integer", "minimum": 1},
+                "score": {"type": "integer", "minimum": 0},
+                "reasons": {"type": "array", "items": {"type": "string"}}
+              }
+            }
+          },
+          "reasons": {"type": "array", "items": {"type": "string"}}
+        }
+      }
+    },
+    "summary": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["clone_fill", "semantic_fallback", "selection_required"],
+      "properties": {
+        "clone_fill": {"type": "integer", "minimum": 0},
+        "semantic_fallback": {"type": "integer", "minimum": 0},
+        "selection_required": {"type": "integer", "minimum": 0}
+      }
+    }
+  }
+}

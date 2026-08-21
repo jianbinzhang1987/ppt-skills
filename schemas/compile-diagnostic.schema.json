@@ -1,0 +1,57 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ppt-skills.local/schemas/compile-diagnostic.schema.json",
+  "title": "Presentation Compile Diagnostic",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "code", "severity", "owner", "message"],
+  "properties": {
+    "schema_version": {"const": "0.1.0"},
+    "code": {
+      "enum": [
+        "CONTENT_OVER_BUDGET",
+        "PROOF_UNGROUNDED",
+        "PROOF_EXPRESSION_MISMATCH",
+        "NO_LAYOUT_FIT",
+        "BRAND_CONFLICT",
+        "DENSITY_CONFLICT",
+        "SOURCE_FIDELITY_CONFLICT",
+        "DECK_REPETITION",
+        "RHYTHM_OVERLOAD",
+        "RENDER_OVERFLOW",
+        "VISUAL_HIERARCHY",
+        "REGION_EMPTY",
+        "VISUAL_BALANCE",
+        "VISUAL_NOISE",
+        "INVALID_REFERENCE",
+        "GRAPH_INTEGRITY",
+        "STATISTICS_INVALID",
+        "DELIVERY_MISMATCH"
+      ]
+    },
+    "severity": {"enum": ["info", "warning", "error", "fatal"]},
+    "owner": {"enum": ["intent", "narrative", "proof", "visual", "deck", "brand", "layout", "renderer", "qa"]},
+    "artifact": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "deck_id": {"type": "string"},
+        "slide_id": {"type": "string"},
+        "proof_id": {"type": "string"},
+        "action_id": {"type": "string"},
+        "layout_id": {"type": "string"}
+      }
+    },
+    "message": {"type": "string", "minLength": 1},
+    "details": {"type": "object"},
+    "repair": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "strategy": {"enum": ["rewrite", "reselect_expression", "reflow", "fallback_variant", "split_slide", "repair_source", "repair_proof", "repair_brand_lock", "repair_deck_rhythm", "repair_renderer", "manual_review"]},
+        "target_owner": {"enum": ["intent", "narrative", "proof", "visual", "deck", "brand", "layout", "renderer", "qa"]},
+        "notes": {"type": "string"}
+      }
+    }
+  }
+}

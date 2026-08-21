@@ -1,0 +1,73 @@
+[
+  {
+    "id": "src.product.brief",
+    "type": "document",
+    "title": "Nova One 产品定义与规格",
+    "origin": {"path": "inputs/nova-one-product-brief.docx", "author": "Product"},
+    "locator": {"section": "Launch claims"},
+    "trust": {"level": "authoritative", "verified": true},
+    "rights": {"usage": "internal", "attribution_required": false}
+  },
+  {
+    "id": "src.product.renders",
+    "type": "image",
+    "title": "Nova One 官方产品渲染资产",
+    "origin": {"path": "inputs/product-renders/", "author": "Industrial Design"},
+    "trust": {"level": "authoritative", "verified": true},
+    "rights": {"usage": "internal", "attribution_required": false}
+  },
+  {
+    "id": "src.benchmark.latency",
+    "type": "workbook",
+    "title": "Nova One 延迟与吞吐基准测试",
+    "origin": {"path": "inputs/benchmark-results.xlsx", "author": "Performance Lab"},
+    "locator": {"sheet": "Validated Results", "range": "A1:J40"},
+    "trust": {"level": "authoritative", "verified": true},
+    "rights": {"usage": "internal", "attribution_required": false}
+  },
+  {
+    "id": "src.architecture",
+    "type": "document",
+    "title": "Nova One 本地 AI 运行架构",
+    "origin": {"path": "inputs/runtime-architecture.md", "author": "Engineering"},
+    "locator": {"section": "Inference path"},
+    "trust": {"level": "authoritative", "verified": true},
+    "rights": {"usage": "internal", "attribution_required": false}
+  },
+  {
+    "id": "src.demo.runbook",
+    "type": "document",
+    "title": "发布会现场 Demo 验证脚本",
+    "origin": {"path": "inputs/demo-runbook.md", "author": "Developer Experience"},
+    "locator": {"section": "Validated demo flow"},
+    "trust": {"level": "high", "verified": true},
+    "rights": {"usage": "internal", "attribution_required": false}
+  },
+  {
+    "id": "src.demo.capture",
+    "type": "image",
+    "title": "Validated Live Demo Capture",
+    "origin": {"path": "inputs/demo-capture.png", "author": "Developer Experience"},
+    "locator": {"anchor": "approved-live-demo-state"},
+    "trust": {"level": "high", "verified": true},
+    "rights": {"usage": "internal", "attribution_required": false}
+  },
+  {
+    "id": "src.competitive.matrix",
+    "type": "workbook",
+    "title": "同类设备能力对比矩阵",
+    "origin": {"path": "inputs/competitive-matrix.xlsx", "author": "Product Marketing"},
+    "locator": {"sheet": "Approved Claims", "range": "A1:H24"},
+    "trust": {"level": "high", "verified": true},
+    "rights": {"usage": "internal", "attribution_required": false}
+  },
+  {
+    "id": "src.launch.plan",
+    "type": "document",
+    "title": "Nova One 上市与开发者计划",
+    "origin": {"path": "inputs/launch-plan.docx", "author": "Go To Market"},
+    "locator": {"section": "Availability and rollout"},
+    "trust": {"level": "authoritative", "verified": true},
+    "rights": {"usage": "internal", "attribution_required": false}
+  }
+]

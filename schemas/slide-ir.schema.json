@@ -1,0 +1,87 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ppt-skills.local/schemas/slide-ir.schema.json",
+  "title": "Semantic Slide IR",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["id", "order", "role", "context"],
+  "properties": {
+    "id": {"type": "string", "pattern": "^s[0-9]{2,}$"},
+    "order": {"type": "integer", "minimum": 1},
+    "role": {
+      "enum": ["open", "orient", "frame", "claim", "evidence", "explain", "compare", "explore", "recommend", "decide", "act", "transition", "close", "reference"]
+    },
+    "claim": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "text", "importance"],
+      "properties": {
+        "id": {"type": "string", "pattern": "^claim\\.[a-zA-Z0-9._-]+$"},
+        "text": {"type": "string", "minLength": 1},
+        "importance": {"enum": ["primary", "supporting", "contextual"]}
+      }
+    },
+    "purpose": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "audience_should_understand": {"type": "string"},
+        "audience_should_feel": {"type": "string"},
+        "audience_should_do": {"type": "string"}
+      }
+    },
+    "proof_refs": {"type": "array", "uniqueItems": true, "items": {"type": "string", "minLength": 1}},
+    "action_refs": {"type": "array", "uniqueItems": true, "items": {"type": "string", "minLength": 1}},
+    "emphasis": {"type": "array", "uniqueItems": true, "items": {"type": "string", "minLength": 1}},
+    "context": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["audience", "decision_relevance"],
+      "properties": {
+        "audience": {"type": "array", "minItems": 1, "uniqueItems": true, "items": {"type": "string"}},
+        "decision_relevance": {"enum": ["none", "low", "medium", "high", "critical"]},
+        "delivery_override": {"enum": ["live_stage", "meeting", "readable_deck", "document", "classroom", "hybrid"]},
+        "time": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "period": {"type": "string"},
+            "compare_to": {"type": "array", "items": {"type": "string"}}
+          }
+        },
+        "uncertainty": {"enum": ["none", "low", "medium", "high"]},
+        "fidelity": {"enum": ["relaxed", "normal", "strict", "preserve_source"]},
+        "abstraction": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "model": {"type": "string"},
+            "level": {"type": "string"}
+          }
+        },
+        "stage": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "reveal": {"enum": ["none", "progressive", "single_reveal"]},
+            "motion_intent": {"enum": ["none", "reveal", "continuity", "compare_change", "focus_shift"]},
+            "presenter_cue_before": {"type": "string"},
+            "presenter_cue_after": {"type": "string"}
+          }
+        }
+      }
+    },
+    "continuity": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "from_slide": {"type": "string", "pattern": "^s[0-9]{2,}$"},
+        "to_slide": {"type": "string", "pattern": "^s[0-9]{2,}$"},
+        "relation": {"enum": ["continue", "contrast", "zoom", "resolve", "reveal", "conclude", "branch", "return", "recommend_from", "decision_from"]},
+        "object_refs": {"type": "array", "uniqueItems": true, "items": {"type": "string"}},
+        "focus_next": {"type": "array", "uniqueItems": true, "items": {"type": "string"}}
+      }
+    },
+    "notes": {"type": "string"}
+  }
+}

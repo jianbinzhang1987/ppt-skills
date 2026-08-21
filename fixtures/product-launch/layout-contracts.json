@@ -1,0 +1,143 @@
+[
+  {
+    "schema_version": "0.1.0",
+    "slide_id": "s01",
+    "expression": {"family": "statement", "type": "cinematic_opening_statement", "proof_refs": ["proof.launch_synthesis"]},
+    "layout": {"family": "full_bleed", "variant": "dark_statement_void", "coordinate_space": "normalized_slide", "density": "zero", "rhythm_beat": "anchor"},
+    "reading_order": ["statement", "brand_mark"],
+    "anchor": "statement",
+    "slots": {
+      "statement": {"x": 0.08, "y": 0.34, "w": 0.84, "h": 0.20, "z": 2, "component": "hero_statement", "content_ref": "claim.s01"},
+      "brand_mark": {"x": 0.84, "y": 0.91, "w": 0.09, "h": 0.035, "z": 2, "component": "brand_mark"}
+    },
+    "constraints": {"collision_allowed": false, "headline": {"max_lines": 1, "min_font_size_pt": 36}, "max_visual_items": 2, "overflow_strategy": "fail"}
+  },
+  {
+    "schema_version": "0.1.0",
+    "slide_id": "s02",
+    "expression": {"family": "chart", "type": "latency_actual_vs_cloud", "proof_refs": ["proof.latency_problem"]},
+    "layout": {"family": "dominant_visual", "variant": "headline_chart_side_annotation", "coordinate_space": "normalized_slide", "density": "medium", "rhythm_beat": "advance"},
+    "reading_order": ["headline", "chart", "annotation", "source"],
+    "anchor": "chart",
+    "slots": {
+      "headline": {"x": 0.07, "y": 0.06, "w": 0.86, "h": 0.12, "z": 2, "component": "headline", "content_ref": "claim.s02"},
+      "chart": {"x": 0.07, "y": 0.24, "w": 0.62, "h": 0.56, "z": 1, "component": "benchmark_chart", "proof_ref": "proof.latency_problem"},
+      "annotation": {"x": 0.74, "y": 0.32, "w": 0.19, "h": 0.30, "z": 2, "component": "key_annotation", "proof_ref": "proof.latency_problem"},
+      "source": {"x": 0.07, "y": 0.91, "w": 0.86, "h": 0.035, "z": 2, "component": "source_line", "proof_ref": "proof.latency_problem"}
+    },
+    "constraints": {"minimum_gap": 0.025, "collision_allowed": false, "headline": {"max_lines": 2, "min_font_size_pt": 28}, "source": {"max_lines": 1, "min_font_size_pt": 8}, "max_chart_series": 3, "overflow_strategy": "alternate_variant_then_fail"}
+  },
+  {
+    "schema_version": "0.1.0",
+    "slide_id": "s03",
+    "expression": {"family": "statement", "type": "question_pivot"},
+    "layout": {"family": "center_stage", "variant": "single_question", "coordinate_space": "normalized_slide", "density": "zero", "rhythm_beat": "pivot"},
+    "reading_order": ["question"],
+    "anchor": "question",
+    "slots": {
+      "question": {"x": 0.10, "y": 0.35, "w": 0.80, "h": 0.18, "z": 2, "component": "hero_question", "content_ref": "claim.s03"}
+    },
+    "constraints": {"collision_allowed": false, "headline": {"max_lines": 1, "min_font_size_pt": 38}, "max_visual_items": 1, "overflow_strategy": "fail"}
+  },
+  {
+    "schema_version": "0.1.0",
+    "slide_id": "s04",
+    "expression": {"family": "product_hero", "type": "product_reveal", "proof_refs": ["proof.product_artifact"]},
+    "layout": {"family": "full_bleed", "variant": "product_center_reveal", "coordinate_space": "normalized_slide", "density": "zero", "rhythm_beat": "climax"},
+    "reading_order": ["product", "headline"],
+    "anchor": "product",
+    "slots": {
+      "product": {"x": 0.00, "y": 0.00, "w": 1.00, "h": 1.00, "z": 1, "component": "full_bleed_product_render", "proof_ref": "proof.product_artifact", "treatment": "cinematic_dark"},
+      "headline": {"x": 0.08, "y": 0.10, "w": 0.40, "h": 0.13, "z": 3, "component": "reveal_title", "content_ref": "claim.s04"}
+    },
+    "constraints": {"collision_allowed": true, "headline": {"max_lines": 1, "min_font_size_pt": 42}, "max_visual_items": 2, "overflow_strategy": "fail"}
+  },
+  {
+    "schema_version": "0.1.0",
+    "slide_id": "s05",
+    "expression": {"family": "diagram", "type": "local_inference_mechanism", "proof_refs": ["proof.architecture"]},
+    "layout": {"family": "layered", "variant": "product_to_runtime_exploded", "coordinate_space": "normalized_slide", "density": "low", "rhythm_beat": "advance"},
+    "reading_order": ["headline", "product_context", "mechanism", "source"],
+    "anchor": "mechanism",
+    "slots": {
+      "headline": {"x": 0.07, "y": 0.06, "w": 0.86, "h": 0.12, "z": 3, "component": "headline", "content_ref": "claim.s05"},
+      "product_context": {"x": 0.07, "y": 0.27, "w": 0.31, "h": 0.46, "z": 1, "component": "product_silhouette", "treatment": "dim_context"},
+      "mechanism": {"x": 0.46, "y": 0.24, "w": 0.47, "h": 0.54, "z": 2, "component": "mechanism_diagram", "proof_ref": "proof.architecture"},
+      "source": {"x": 0.07, "y": 0.91, "w": 0.86, "h": 0.035, "z": 2, "component": "source_line", "proof_ref": "proof.architecture"}
+    },
+    "constraints": {"minimum_gap": 0.03, "collision_allowed": false, "headline": {"max_lines": 2, "min_font_size_pt": 30}, "source": {"max_lines": 1, "min_font_size_pt": 8}, "max_visual_items": 5, "overflow_strategy": "alternate_variant_then_fail"}
+  },
+  {
+    "schema_version": "0.1.0",
+    "slide_id": "s06",
+    "expression": {"family": "metric", "type": "hero_benchmark_metric", "proof_refs": ["proof.performance"]},
+    "layout": {"family": "center_stage", "variant": "metric_with_baseline", "coordinate_space": "normalized_slide", "density": "low", "rhythm_beat": "anchor"},
+    "reading_order": ["headline", "metric", "baseline", "source"],
+    "anchor": "metric",
+    "slots": {
+      "headline": {"x": 0.08, "y": 0.08, "w": 0.84, "h": 0.12, "z": 2, "component": "headline", "content_ref": "claim.s06"},
+      "metric": {"x": 0.20, "y": 0.30, "w": 0.60, "h": 0.28, "z": 2, "component": "hero_metric", "proof_ref": "proof.performance"},
+      "baseline": {"x": 0.28, "y": 0.67, "w": 0.44, "h": 0.10, "z": 2, "component": "benchmark_caption", "proof_ref": "proof.performance"},
+      "source": {"x": 0.08, "y": 0.91, "w": 0.84, "h": 0.035, "z": 2, "component": "source_line", "proof_ref": "proof.performance"}
+    },
+    "constraints": {"collision_allowed": false, "headline": {"max_lines": 2, "min_font_size_pt": 28}, "source": {"max_lines": 1, "min_font_size_pt": 8}, "max_visual_items": 4, "overflow_strategy": "alternate_variant_then_fail"}
+  },
+  {
+    "schema_version": "0.1.0",
+    "slide_id": "s07",
+    "expression": {"family": "screenshot", "type": "live_demo_stage", "proof_refs": ["proof.demo"]},
+    "layout": {"family": "asymmetric_split", "variant": "demo_canvas_with_stage_cue", "coordinate_space": "normalized_slide", "density": "low", "rhythm_beat": "advance"},
+    "reading_order": ["headline", "demo_canvas", "demo_steps", "source"],
+    "anchor": "demo_canvas",
+    "slots": {
+      "headline": {"x": 0.06, "y": 0.06, "w": 0.88, "h": 0.11, "z": 2, "component": "headline", "content_ref": "claim.s07"},
+      "demo_canvas": {"x": 0.06, "y": 0.23, "w": 0.68, "h": 0.58, "z": 1, "component": "demo_surface", "proof_ref": "proof.demo"},
+      "demo_steps": {"x": 0.79, "y": 0.30, "w": 0.15, "h": 0.34, "z": 2, "component": "minimal_step_labels", "proof_ref": "proof.demo"},
+      "source": {"x": 0.06, "y": 0.91, "w": 0.88, "h": 0.035, "z": 2, "component": "source_line", "proof_ref": "proof.demo"}
+    },
+    "constraints": {"minimum_gap": 0.025, "collision_allowed": false, "headline": {"max_lines": 2, "min_font_size_pt": 28}, "source": {"max_lines": 1, "min_font_size_pt": 8}, "max_visual_items": 5, "overflow_strategy": "alternate_variant_then_fail"}
+  },
+  {
+    "schema_version": "0.1.0",
+    "slide_id": "s08",
+    "expression": {"family": "comparison", "type": "competitive_capability_matrix", "proof_refs": ["proof.competitive"]},
+    "layout": {"family": "matrix", "variant": "minimal_feature_comparison", "coordinate_space": "normalized_slide", "density": "high", "rhythm_beat": "dense"},
+    "reading_order": ["headline", "matrix", "source"],
+    "anchor": "matrix",
+    "slots": {
+      "headline": {"x": 0.06, "y": 0.05, "w": 0.88, "h": 0.13, "z": 2, "component": "headline", "content_ref": "claim.s08"},
+      "matrix": {"x": 0.08, "y": 0.25, "w": 0.84, "h": 0.58, "z": 1, "component": "comparison_matrix", "proof_ref": "proof.competitive", "treatment": "minimal_rules"},
+      "source": {"x": 0.08, "y": 0.91, "w": 0.84, "h": 0.035, "z": 2, "component": "source_line", "proof_ref": "proof.competitive"}
+    },
+    "constraints": {"minimum_gap": 0.025, "collision_allowed": false, "headline": {"max_lines": 2, "min_font_size_pt": 26}, "source": {"max_lines": 1, "min_font_size_pt": 8}, "max_visual_items": 8, "overflow_strategy": "alternate_variant_then_fail"}
+  },
+  {
+    "schema_version": "0.1.0",
+    "slide_id": "s09",
+    "expression": {"family": "timeline", "type": "launch_availability_sequence", "proof_refs": ["proof.rollout"]},
+    "layout": {"family": "sequence", "variant": "three_phase_launch", "coordinate_space": "normalized_slide", "density": "medium", "rhythm_beat": "advance"},
+    "reading_order": ["headline", "timeline", "availability", "source"],
+    "anchor": "timeline",
+    "slots": {
+      "headline": {"x": 0.07, "y": 0.06, "w": 0.86, "h": 0.12, "z": 2, "component": "headline", "content_ref": "claim.s09"},
+      "timeline": {"x": 0.08, "y": 0.29, "w": 0.84, "h": 0.30, "z": 1, "component": "launch_timeline", "proof_ref": "proof.rollout"},
+      "availability": {"x": 0.18, "y": 0.69, "w": 0.64, "h": 0.11, "z": 2, "component": "availability_line", "proof_ref": "proof.rollout"},
+      "source": {"x": 0.08, "y": 0.91, "w": 0.84, "h": 0.035, "z": 2, "component": "source_line", "proof_ref": "proof.rollout"}
+    },
+    "constraints": {"collision_allowed": false, "headline": {"max_lines": 2, "min_font_size_pt": 28}, "source": {"max_lines": 1, "min_font_size_pt": 8}, "max_visual_items": 6, "overflow_strategy": "alternate_variant_then_fail"}
+  },
+  {
+    "schema_version": "0.1.0",
+    "slide_id": "s10",
+    "expression": {"family": "product_hero", "type": "closing_product_availability", "proof_refs": ["proof.launch_synthesis", "proof.rollout"]},
+    "layout": {"family": "full_bleed", "variant": "product_close_with_availability", "coordinate_space": "normalized_slide", "density": "low", "rhythm_beat": "breathe"},
+    "reading_order": ["product", "headline", "availability"],
+    "anchor": "product",
+    "slots": {
+      "product": {"x": 0.00, "y": 0.00, "w": 1.00, "h": 1.00, "z": 1, "component": "full_bleed_product_render", "proof_ref": "proof.launch_synthesis", "treatment": "closing_cinematic"},
+      "headline": {"x": 0.08, "y": 0.12, "w": 0.52, "h": 0.13, "z": 3, "component": "closing_statement", "content_ref": "claim.s10"},
+      "availability": {"x": 0.08, "y": 0.79, "w": 0.40, "h": 0.08, "z": 3, "component": "availability_line", "proof_ref": "proof.rollout"}
+    },
+    "constraints": {"collision_allowed": true, "headline": {"max_lines": 2, "min_font_size_pt": 34}, "max_visual_items": 3, "overflow_strategy": "fail"}
+  }
+]

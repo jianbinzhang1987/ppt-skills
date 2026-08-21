@@ -1,0 +1,56 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ppt-skills.local/schemas/expression-candidate.schema.json",
+  "title": "Expression Candidate",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "id", "slide_id", "expression", "composition_candidates", "scores", "status"],
+  "properties": {
+    "schema_version": {"const": "0.1.0"},
+    "id": {"type": "string", "minLength": 1},
+    "slide_id": {"type": "string", "pattern": "^s[0-9]{2,}$"},
+    "expression": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["family", "type"],
+      "properties": {
+        "family": {"type": "string", "minLength": 1},
+        "type": {"type": "string", "minLength": 1},
+        "primary_proof_ref": {"type": "string"},
+        "proof_refs": {"type": "array", "uniqueItems": true, "items": {"type": "string"}}
+      }
+    },
+    "composition_candidates": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["family", "variant"],
+        "properties": {
+          "family": {"type": "string", "minLength": 1},
+          "variant": {"type": "string", "minLength": 1}
+        }
+      }
+    },
+    "scores": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["semantic_fit", "content_fit", "brand_fit", "density_fit", "rhythm_fit", "diversity_fit", "editability_fit", "rendering_risk", "total"],
+      "properties": {
+        "semantic_fit": {"type": "number", "minimum": 0, "maximum": 1},
+        "content_fit": {"type": "number", "minimum": 0, "maximum": 1},
+        "brand_fit": {"type": "number", "minimum": 0, "maximum": 1},
+        "density_fit": {"type": "number", "minimum": 0, "maximum": 1},
+        "rhythm_fit": {"type": "number", "minimum": 0, "maximum": 1},
+        "diversity_fit": {"type": "number", "minimum": 0, "maximum": 1},
+        "editability_fit": {"type": "number", "minimum": 0, "maximum": 1},
+        "rendering_risk": {"type": "number", "minimum": 0, "maximum": 1},
+        "total": {"type": "number"}
+      }
+    },
+    "status": {"enum": ["proposed", "selected", "rejected"]},
+    "rejection_reasons": {"type": "array", "items": {"type": "string"}},
+    "metadata": {"type": "object"}
+  }
+}

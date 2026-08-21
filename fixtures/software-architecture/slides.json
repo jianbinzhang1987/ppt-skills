@@ -1,0 +1,93 @@
+[
+  {
+    "id": "s01",
+    "order": 1,
+    "role": "orient",
+    "claim": {"id": "claim.s01", "text": "核心交易平台位于客户下单与外部支付之间，是当前业务的关键系统边界", "importance": "primary"},
+    "proof_refs": ["proof.system_context"],
+    "context": {"audience": ["cto", "architecture_board"], "decision_relevance": "high", "uncertainty": "none", "fidelity": "strict", "abstraction": {"model": "c4", "level": "system_context"}},
+    "continuity": {"to_slide": "s02", "relation": "continue", "object_refs": ["trading_platform"]}
+  },
+  {
+    "id": "s02",
+    "order": 2,
+    "role": "evidence",
+    "claim": {"id": "claim.s02", "text": "当前主要性能与故障热点集中在单体交易链路的共享瓶颈", "importance": "primary"},
+    "proof_refs": ["proof.bottleneck"],
+    "context": {"audience": ["cto", "architecture_board", "engineering_leads"], "decision_relevance": "critical", "uncertainty": "none", "fidelity": "strict"},
+    "continuity": {"from_slide": "s01", "to_slide": "s03", "relation": "zoom", "object_refs": ["trading_platform"], "focus_next": ["monolith", "shared_db"]}
+  },
+  {
+    "id": "s03",
+    "order": 3,
+    "role": "explain",
+    "claim": {"id": "claim.s03", "text": "共享单体与共享数据库把交易、支付和故障域绑定在一起", "importance": "primary"},
+    "proof_refs": ["proof.current_architecture"],
+    "context": {"audience": ["cto", "architecture_board", "engineering_leads"], "decision_relevance": "critical", "uncertainty": "none", "fidelity": "strict", "abstraction": {"model": "c4", "level": "container"}},
+    "continuity": {"from_slide": "s02", "to_slide": "s04", "relation": "continue", "object_refs": ["monolith", "shared_db"]}
+  },
+  {
+    "id": "s04",
+    "order": 4,
+    "role": "frame",
+    "claim": {"id": "claim.s04", "text": "目标架构必须同时满足故障隔离、交易一致性、渐进迁移和明确安全边界", "importance": "primary"},
+    "proof_refs": ["proof.architecture_principles"],
+    "context": {"audience": ["cto", "architecture_board", "security"], "decision_relevance": "critical", "uncertainty": "low", "fidelity": "preserve_source"},
+    "continuity": {"from_slide": "s03", "to_slide": "s05", "relation": "resolve"}
+  },
+  {
+    "id": "s05",
+    "order": 5,
+    "role": "explain",
+    "claim": {"id": "claim.s05", "text": "目标方案按交易边界拆分服务与数据所有权，并保留清晰的同步主链路", "importance": "primary"},
+    "proof_refs": ["proof.target_architecture"],
+    "context": {"audience": ["cto", "architecture_board", "engineering_leads", "security"], "decision_relevance": "critical", "uncertainty": "low", "fidelity": "strict", "abstraction": {"model": "c4", "level": "container"}},
+    "continuity": {"from_slide": "s04", "to_slide": "s06", "relation": "zoom", "object_refs": ["orders", "payments"], "focus_next": ["checkout_flow"]}
+  },
+  {
+    "id": "s06",
+    "order": 6,
+    "role": "explain",
+    "claim": {"id": "claim.s06", "text": "关键下单链路保持可追踪的同步路径，异步事件只承担解耦后的后续传播", "importance": "primary"},
+    "proof_refs": ["proof.checkout_sequence"],
+    "context": {"audience": ["architecture_board", "engineering_leads"], "decision_relevance": "high", "uncertainty": "low", "fidelity": "strict", "abstraction": {"model": "sequence", "level": "critical_flow"}},
+    "continuity": {"from_slide": "s05", "to_slide": "s07", "relation": "return", "object_refs": ["orders", "payments"]}
+  },
+  {
+    "id": "s07",
+    "order": 7,
+    "role": "compare",
+    "claim": {"id": "claim.s07", "text": "新架构以更高组件数量换取更小故障域、更清晰所有权和可渐进迁移能力", "importance": "primary"},
+    "proof_refs": ["proof.architecture_comparison"],
+    "context": {"audience": ["cto", "architecture_board"], "decision_relevance": "critical", "uncertainty": "low", "fidelity": "strict"},
+    "continuity": {"from_slide": "s06", "to_slide": "s08", "relation": "conclude", "object_refs": ["current_architecture", "target_architecture"]}
+  },
+  {
+    "id": "s08",
+    "order": 8,
+    "role": "evidence",
+    "claim": {"id": "claim.s08", "text": "原型验证显示目标链路在可比负载下已具备性能改进空间", "importance": "primary"},
+    "proof_refs": ["proof.prototype_benchmark"],
+    "context": {"audience": ["cto", "architecture_board", "engineering_leads"], "decision_relevance": "high", "uncertainty": "medium", "fidelity": "strict"},
+    "continuity": {"from_slide": "s07", "to_slide": "s09", "relation": "continue"}
+  },
+  {
+    "id": "s09",
+    "order": 9,
+    "role": "act",
+    "claim": {"id": "claim.s09", "text": "迁移可以按旁路验证、订单拆分、支付拆分三个 Gate 推进，并保留每阶段回滚能力", "importance": "primary"},
+    "proof_refs": ["proof.migration_plan"],
+    "context": {"audience": ["cto", "architecture_board", "engineering_leads"], "decision_relevance": "critical", "uncertainty": "low", "fidelity": "preserve_source"},
+    "continuity": {"from_slide": "s08", "to_slide": "s10", "relation": "conclude"}
+  },
+  {
+    "id": "s10",
+    "order": 10,
+    "role": "decide",
+    "claim": {"id": "claim.s10", "text": "建议批准目标架构与第一阶段迁移，并为平台改造锁定必要工程容量", "importance": "primary"},
+    "proof_refs": ["proof.architecture_decision"],
+    "purpose": {"audience_should_do": "批准目标架构、第一阶段迁移和平台工程容量"},
+    "context": {"audience": ["cto", "architecture_board"], "decision_relevance": "critical", "uncertainty": "medium", "fidelity": "strict"},
+    "continuity": {"from_slide": "s09", "relation": "decision_from"}
+  }
+]

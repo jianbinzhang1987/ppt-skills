@@ -1,0 +1,45 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ppt-skills.local/schemas/visual-critic-report.schema.json",
+  "title": "Rendered Visual Critic Report",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "deck_id", "status", "score", "dimensions", "slides", "diagnostics", "render_qa_status"],
+  "properties": {
+    "schema_version": {"const": "0.1.0"},
+    "deck_id": {"type": "string", "minLength": 1},
+    "status": {"enum": ["pass", "pass_with_warnings", "repair_required", "failed", "environment_blocked"]},
+    "score": {"type": "number", "minimum": 0, "maximum": 100},
+    "render_qa_status": {"enum": ["pass", "pass_with_warnings", "failed", "environment_blocked"]},
+    "dimensions": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["render_integrity", "brand", "whitespace", "hierarchy", "balance", "rhythm"],
+      "properties": {
+        "render_integrity": {"type": "number", "minimum": 0, "maximum": 100},
+        "brand": {"type": "number", "minimum": 0, "maximum": 100},
+        "whitespace": {"type": "number", "minimum": 0, "maximum": 100},
+        "hierarchy": {"type": "number", "minimum": 0, "maximum": 100},
+        "balance": {"type": "number", "minimum": 0, "maximum": 100},
+        "rhythm": {"type": "number", "minimum": 0, "maximum": 100}
+      }
+    },
+    "slides": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["slide_id", "order", "score", "metrics", "diagnostic_codes"],
+        "properties": {
+          "slide_id": {"type": "string", "pattern": "^s[0-9]{2,}$"},
+          "order": {"type": "integer", "minimum": 1},
+          "score": {"type": "number", "minimum": 0, "maximum": 100},
+          "metrics": {"type": "object"},
+          "diagnostic_codes": {"type": "array", "uniqueItems": true, "items": {"type": "string"}}
+        }
+      }
+    },
+    "diagnostics": {"type": "array", "items": {"type": "object"}},
+    "environment": {"type": "object"}
+  }
+}

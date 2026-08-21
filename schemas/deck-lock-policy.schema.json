@@ -1,0 +1,49 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ppt-skills.local/schemas/deck-lock-policy.schema.json",
+  "title": "Deck Lock Compiler Policy",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "policy_version", "delivery", "whitespace", "legend"],
+  "properties": {
+    "schema_version": {"const": "0.1.0"},
+    "policy_version": {"type": "string", "minLength": 1},
+    "delivery": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["max_title_lines", "min_body_font_pt", "max_consecutive_dense", "max_same_composition_consecutive"],
+        "properties": {
+          "max_title_lines": {"type": "integer", "minimum": 1, "maximum": 4},
+          "min_body_font_pt": {"type": "number", "minimum": 8},
+          "max_consecutive_dense": {"type": "integer", "minimum": 1},
+          "max_same_composition_consecutive": {"type": "integer", "minimum": 1}
+        }
+      }
+    },
+    "whitespace": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["body_density", "target_breathe_ratio"],
+        "properties": {
+          "body_density": {"enum": ["spacious", "normal", "compact"]},
+          "target_breathe_ratio": {"type": "number", "minimum": 0, "maximum": 1}
+        }
+      }
+    },
+    "legend": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["none", "direct_label", "compact_legend", "standard"],
+      "properties": {
+        "none": {"enum": ["forbidden", "allowed", "preferred", "required"]},
+        "direct_label": {"enum": ["forbidden", "allowed", "preferred", "required"]},
+        "compact_legend": {"enum": ["forbidden", "allowed", "preferred", "required"]},
+        "standard": {"enum": ["forbidden", "allowed", "preferred", "required"]}
+      }
+    }
+  }
+}

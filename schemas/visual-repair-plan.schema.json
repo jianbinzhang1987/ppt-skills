@@ -1,0 +1,44 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ppt-skills.local/schemas/visual-repair-plan.schema.json",
+  "title": "Visual Repair Plan",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "deck_id", "iteration", "status", "actions", "stop_condition"],
+  "properties": {
+    "schema_version": {"const": "0.1.0"},
+    "deck_id": {"type": "string", "minLength": 1},
+    "iteration": {"type": "integer", "minimum": 1},
+    "status": {"enum": ["no_repair_needed", "repair_required", "manual_review", "environment_blocked"]},
+    "actions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "priority", "diagnostic_code", "owner", "strategy", "automatic", "source_of_truth", "expected_effect", "verification"],
+        "properties": {
+          "id": {"type": "string", "minLength": 1},
+          "priority": {"enum": ["critical", "high", "medium", "low"]},
+          "diagnostic_code": {"type": "string", "minLength": 1},
+          "owner": {"enum": ["intent", "narrative", "proof", "visual", "deck", "brand", "layout", "renderer", "qa"]},
+          "slide_ids": {"type": "array", "uniqueItems": true, "items": {"type": "string", "pattern": "^s[0-9]{2,}$"}},
+          "strategy": {"enum": ["rewrite", "reselect_expression", "reflow", "fallback_variant", "split_slide", "repair_source", "repair_proof", "repair_brand_lock", "repair_deck_rhythm", "repair_renderer", "manual_review"]},
+          "automatic": {"type": "boolean"},
+          "source_of_truth": {"enum": ["slide_ir", "proof", "brand_pack", "deck_lock", "region_layout", "expression_contract", "renderer", "deck_rhythm", "source"]},
+          "expected_effect": {"type": "string", "minLength": 1},
+          "verification": {"type": "array", "minItems": 1, "items": {"type": "string", "minLength": 1}}
+        }
+      }
+    },
+    "stop_condition": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["max_iterations", "require_no_errors", "minimum_score"],
+      "properties": {
+        "max_iterations": {"type": "integer", "minimum": 1, "maximum": 10},
+        "require_no_errors": {"type": "boolean"},
+        "minimum_score": {"type": "number", "minimum": 0, "maximum": 100}
+      }
+    }
+  }
+}

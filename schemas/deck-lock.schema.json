@@ -1,0 +1,115 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ppt-skills.local/schemas/deck-lock.schema.json",
+  "title": "Resolved Deck Design Lock",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "deck_id", "brand_pack_ref", "design_language", "canvas", "typography", "composition", "data_visualization", "rhythm", "repetition"],
+  "properties": {
+    "schema_version": {"const": "0.1.0"},
+    "deck_id": {"type": "string"},
+    "brand_pack_ref": {"type": "string"},
+    "design_language": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["family"],
+      "properties": {
+        "family": {"type": "string"},
+        "variant": {"type": "string"}
+      }
+    },
+    "canvas": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["aspect_ratio", "dominant_background"],
+      "properties": {
+        "aspect_ratio": {"enum": ["16:9", "4:3"]},
+        "dominant_background": {"enum": ["light", "dark", "mixed"]},
+        "section_dark_allowed": {"type": "boolean"}
+      }
+    },
+    "typography": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["title_mode", "max_title_lines", "body_density"],
+      "properties": {
+        "title_mode": {"enum": ["topic", "assertion", "question", "mixed"]},
+        "max_title_lines": {"type": "integer", "minimum": 1, "maximum": 4},
+        "body_density": {"enum": ["spacious", "normal", "compact"]},
+        "min_body_font_pt": {"type": "number", "minimum": 8}
+      }
+    },
+    "composition": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["asymmetry", "whitespace"],
+      "properties": {
+        "asymmetry": {"enum": ["low", "medium", "high"]},
+        "whitespace": {"enum": ["low", "medium", "high", "very_high"]},
+        "preferred_families": {"type": "array", "uniqueItems": true, "items": {"type": "string"}},
+        "forbidden_families": {"type": "array", "uniqueItems": true, "items": {"type": "string"}}
+      }
+    },
+    "container": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "card_usage": {"enum": ["none", "low", "medium", "high"]},
+        "border_usage": {"enum": ["none", "low", "medium", "high"]}
+      }
+    },
+    "data_visualization": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "chart_system": {"type": "string"},
+        "direct_labels": {"enum": ["forbidden", "allowed", "preferred", "required"]},
+        "gridlines": {"enum": ["none", "minimal", "standard"]},
+        "three_d": {"const": false}
+      }
+    },
+    "imagery": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "usage": {"enum": ["none", "low", "medium", "high"]},
+        "roles": {"type": "array", "uniqueItems": true, "items": {"type": "string"}}
+      }
+    },
+    "iconography": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "usage": {"enum": ["none", "low", "medium", "high"]},
+        "system": {"type": "string"}
+      }
+    },
+    "source_policy": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "evidence_slide_required": {"type": "boolean"},
+        "minimum_source_font_pt": {"type": "number", "minimum": 6}
+      }
+    },
+    "rhythm": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["max_consecutive_dense"],
+      "properties": {
+        "max_consecutive_dense": {"type": "integer", "minimum": 1},
+        "target_breathe_ratio": {"type": "number", "minimum": 0, "maximum": 1},
+        "beats": {"type": "array", "items": {"enum": ["anchor", "advance", "dense", "breathe", "pivot", "climax"]}}
+      }
+    },
+    "repetition": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["max_same_composition_consecutive"],
+      "properties": {
+        "max_same_composition_consecutive": {"type": "integer", "minimum": 1},
+        "controlled_diversity": {"type": "boolean"}
+      }
+    }
+  }
+}

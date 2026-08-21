@@ -1,0 +1,72 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ppt-skills.local/schemas/document-contract.schema.json",
+  "title": "Document Content Contract",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "slide_id", "target_region", "expression_id", "document_kind", "data_binding", "entries", "fidelity"],
+  "properties": {
+    "schema_version": {"const": "0.1.0"},
+    "slide_id": {"type": "string", "pattern": "^s[0-9]{2,}$"},
+    "target_region": {"const": "primary"},
+    "expression_id": {"const": "document-evidence"},
+    "document_kind": {"enum": ["literature_gap", "references", "source_summary"]},
+    "proof_id": {"type": "string"},
+    "data_binding": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["mode", "source_refs", "status"],
+      "properties": {
+        "mode": {"enum": ["source_refs", "proof_ref"]},
+        "proof_ref": {"type": "string"},
+        "source_refs": {"type": "array", "minItems": 1, "uniqueItems": true, "items": {"type": "string"}},
+        "status": {"enum": ["semantic_only", "resolved"]}
+      }
+    },
+    "entries": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["source_ref", "mode"],
+        "properties": {
+          "source_ref": {"type": "string"},
+          "mode": {"enum": ["citation", "summary", "excerpt"]},
+          "text": {"type": "string"},
+          "locator": {"type": "string"}
+        }
+      }
+    },
+    "local_layout": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "strategy": {"enum": ["reference_list", "evidence_list", "gap_summary"]},
+        "content": {"$ref": "#/$defs/box"}
+      }
+    },
+    "fidelity": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["allow_invented_quotes", "allow_invented_citations"],
+      "properties": {
+        "allow_invented_quotes": {"const": false},
+        "allow_invented_citations": {"const": false},
+        "requires_source_resolution_for_excerpt": {"const": true}
+      }
+    }
+  },
+  "$defs": {
+    "box": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["x", "y", "w", "h"],
+      "properties": {
+        "x": {"type": "number", "minimum": 0, "maximum": 1},
+        "y": {"type": "number", "minimum": 0, "maximum": 1},
+        "w": {"type": "number", "exclusiveMinimum": 0, "maximum": 1},
+        "h": {"type": "number", "exclusiveMinimum": 0, "maximum": 1}
+      }
+    }
+  }
+}

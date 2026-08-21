@@ -1,0 +1,65 @@
+[
+  {
+    "id": "src.paper.main",
+    "type": "pdf",
+    "title": "EdgePlan: Local Planning for Interactive AI Tasks",
+    "origin": {"path": "inputs/edgeplan-paper.pdf", "author": "Research Team"},
+    "locator": {"page": 1},
+    "trust": {"level": "authoritative", "verified": true},
+    "rights": {"usage": "internal", "attribution_required": true}
+  },
+  {
+    "id": "src.paper.prior_a",
+    "type": "pdf",
+    "title": "Prior Work A",
+    "origin": {"path": "inputs/prior-work-a.pdf", "author": "External Authors"},
+    "locator": {"page": 3},
+    "trust": {"level": "high", "verified": true},
+    "rights": {"usage": "public", "attribution_required": true}
+  },
+  {
+    "id": "src.paper.prior_b",
+    "type": "pdf",
+    "title": "Prior Work B",
+    "origin": {"path": "inputs/prior-work-b.pdf", "author": "External Authors"},
+    "locator": {"page": 5},
+    "trust": {"level": "high", "verified": true},
+    "rights": {"usage": "public", "attribution_required": true}
+  },
+  {
+    "id": "src.experiment.dataset",
+    "type": "workbook",
+    "title": "EdgePlan Evaluation Dataset",
+    "origin": {"path": "inputs/evaluation-data.xlsx", "author": "Research Team"},
+    "locator": {"sheet": "Trials", "range": "A1:P500"},
+    "trust": {"level": "authoritative", "verified": true},
+    "rights": {"usage": "internal", "attribution_required": false}
+  },
+  {
+    "id": "src.analysis.results",
+    "type": "document",
+    "title": "Statistical Analysis Output",
+    "origin": {"path": "inputs/statistical-analysis.md", "author": "Research Team"},
+    "locator": {"section": "Primary and secondary outcomes"},
+    "trust": {"level": "authoritative", "verified": true},
+    "rights": {"usage": "internal", "attribution_required": false}
+  },
+  {
+    "id": "src.figure.primary",
+    "type": "image",
+    "title": "Primary Result Figure",
+    "origin": {"path": "inputs/figures/figure-4.png", "author": "Research Team"},
+    "locator": {"figure": 4},
+    "trust": {"level": "authoritative", "verified": true},
+    "rights": {"usage": "internal", "attribution_required": true}
+  },
+  {
+    "id": "src.methods.protocol",
+    "type": "document",
+    "title": "Evaluation Protocol",
+    "origin": {"path": "inputs/evaluation-protocol.md", "author": "Research Team"},
+    "locator": {"section": "Study design"},
+    "trust": {"level": "authoritative", "verified": true},
+    "rights": {"usage": "internal", "attribution_required": false}
+  }
+]

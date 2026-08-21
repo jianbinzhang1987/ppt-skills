@@ -1,0 +1,92 @@
+[
+  {
+    "id": "s01",
+    "order": 1,
+    "role": "open",
+    "claim": {"id": "claim.s01", "text": "端侧规划能否让交互式 AI 任务完成得更快、更稳定？", "importance": "primary"},
+    "context": {"audience": ["researchers", "graduate_students"], "decision_relevance": "none", "uncertainty": "medium", "fidelity": "normal", "stage": {"reveal": "single_reveal", "motion_intent": "reveal"}},
+    "continuity": {"to_slide": "s02", "relation": "continue"}
+  },
+  {
+    "id": "s02",
+    "order": 2,
+    "role": "orient",
+    "claim": {"id": "claim.s02", "text": "现有工作主要优化模型或工具调用，但对规划位置本身的系统性影响研究不足", "importance": "primary"},
+    "proof_refs": ["proof.research_gap"],
+    "context": {"audience": ["researchers"], "decision_relevance": "none", "uncertainty": "medium", "fidelity": "preserve_source"},
+    "continuity": {"from_slide": "s01", "to_slide": "s03", "relation": "continue"}
+  },
+  {
+    "id": "s03",
+    "order": 3,
+    "role": "frame",
+    "claim": {"id": "claim.s03", "text": "我们的假设是：更靠近执行环境的规划能够减少交互等待并提高任务完成率", "importance": "primary"},
+    "proof_refs": ["proof.conceptual_model"],
+    "context": {"audience": ["researchers", "graduate_students"], "decision_relevance": "none", "uncertainty": "medium", "fidelity": "strict"},
+    "continuity": {"from_slide": "s02", "to_slide": "s04", "relation": "resolve", "object_refs": ["local_planner"]}
+  },
+  {
+    "id": "s04",
+    "order": 4,
+    "role": "explain",
+    "claim": {"id": "claim.s04", "text": "我们在 480 次验证任务中对比云端规划基线与 EdgePlan 条件", "importance": "primary"},
+    "proof_refs": ["proof.method"],
+    "context": {"audience": ["researchers"], "decision_relevance": "none", "uncertainty": "low", "fidelity": "preserve_source"},
+    "continuity": {"from_slide": "s03", "to_slide": "s05", "relation": "continue"}
+  },
+  {
+    "id": "s05",
+    "order": 5,
+    "role": "evidence",
+    "claim": {"id": "claim.s05", "text": "主结果图显示 EdgePlan 在多数任务条件下保持一致的完成效率优势", "importance": "primary"},
+    "proof_refs": ["proof.primary_figure"],
+    "context": {"audience": ["researchers"], "decision_relevance": "none", "uncertainty": "low", "fidelity": "preserve_source", "stage": {"reveal": "progressive", "motion_intent": "focus_shift"}},
+    "continuity": {"from_slide": "s04", "to_slide": "s06", "relation": "zoom", "object_refs": ["primary_result"], "focus_next": ["effect_size"]}
+  },
+  {
+    "id": "s06",
+    "order": 6,
+    "role": "evidence",
+    "claim": {"id": "claim.s06", "text": "预注册主比较的标准化效应为 0.31，95% CI 为 0.24–0.38", "importance": "primary"},
+    "proof_refs": ["proof.primary_effect"],
+    "emphasis": ["0.31", "95% CI 0.24–0.38"],
+    "context": {"audience": ["researchers"], "decision_relevance": "none", "uncertainty": "low", "fidelity": "strict", "stage": {"reveal": "single_reveal", "motion_intent": "reveal"}},
+    "continuity": {"from_slide": "s05", "to_slide": "s07", "relation": "continue"}
+  },
+  {
+    "id": "s07",
+    "order": 7,
+    "role": "evidence",
+    "claim": {"id": "claim.s07", "text": "探索性分析中，交互等待越高，任务完成表现越差", "importance": "supporting"},
+    "proof_refs": ["proof.secondary_result"],
+    "context": {"audience": ["researchers"], "decision_relevance": "none", "uncertainty": "medium", "fidelity": "strict"},
+    "continuity": {"from_slide": "s06", "to_slide": "s08", "relation": "continue"}
+  },
+  {
+    "id": "s08",
+    "order": 8,
+    "role": "explain",
+    "claim": {"id": "claim.s08", "text": "结果与“减少规划等待改善任务完成”的机制一致，但关联证据本身不足以证明因果", "importance": "primary"},
+    "proof_refs": ["proof.interpretation"],
+    "context": {"audience": ["researchers", "graduate_students"], "decision_relevance": "none", "uncertainty": "medium", "fidelity": "strict"},
+    "continuity": {"from_slide": "s07", "to_slide": "s09", "relation": "conclude"}
+  },
+  {
+    "id": "s09",
+    "order": 9,
+    "role": "claim",
+    "claim": {"id": "claim.s09", "text": "EdgePlan 的结果支持把“规划位置”作为交互式 AI 系统设计中的一等变量", "importance": "primary"},
+    "proof_refs": ["proof.conclusion"],
+    "context": {"audience": ["researchers", "industry_researchers"], "decision_relevance": "none", "uncertainty": "medium", "fidelity": "strict", "stage": {"reveal": "single_reveal", "motion_intent": "reveal"}},
+    "continuity": {"from_slide": "s08", "to_slide": "s10", "relation": "conclude"}
+  },
+  {
+    "id": "s10",
+    "order": 10,
+    "role": "reference",
+    "claim": {"id": "claim.s10", "text": "方法、数据与关键引用均可追溯到原始来源", "importance": "contextual"},
+    "proof_refs": ["proof.references"],
+    "context": {"audience": ["researchers", "graduate_students"], "decision_relevance": "none", "uncertainty": "none", "fidelity": "preserve_source"},
+    "continuity": {"from_slide": "s09", "relation": "conclude"}
+  }
+]

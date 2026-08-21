@@ -1,0 +1,175 @@
+[
+  {
+    "id": "valid_metric_strict",
+    "expect_valid": true,
+    "request": {
+      "id": "resolve.demo.s01.metric_value",
+      "deck_id": "demo",
+      "slide_id": "s01",
+      "resolver": "data",
+      "request_type": "metric_value",
+      "source_refs": ["src.metric"],
+      "proof_refs": ["proof.metric"],
+      "fidelity": {"allow_invention": false, "preserve_source_semantics": true, "preserve_values": "strict"}
+    },
+    "result": {
+      "schema_version": "0.1.0",
+      "id": "result.demo.s01.metric_value",
+      "request_id": "resolve.demo.s01.metric_value",
+      "deck_id": "demo",
+      "slide_id": "s01",
+      "resolver": "data",
+      "request_type": "metric_value",
+      "status": "resolved",
+      "source_refs": ["src.metric"],
+      "proof_refs": ["proof.metric"],
+      "payload": {"value": 42.5, "unit": "ms"},
+      "lineage": [{"source_ref": "src.metric", "method": "table_extract", "locator": "sheet:Benchmarks range:B4"}],
+      "verification": {"source_refs_match": true, "no_invention": true, "source_semantics_preserved": true, "values_verified": true}
+    }
+  },
+  {
+    "id": "invalid_metric_unverified_value",
+    "expect_valid": false,
+    "request": {
+      "id": "resolve.demo.s02.metric_value",
+      "deck_id": "demo",
+      "slide_id": "s02",
+      "resolver": "data",
+      "request_type": "metric_value",
+      "source_refs": ["src.metric"],
+      "proof_refs": ["proof.metric"],
+      "fidelity": {"allow_invention": false, "preserve_source_semantics": true, "preserve_values": "strict"}
+    },
+    "result": {
+      "schema_version": "0.1.0",
+      "id": "result.demo.s02.metric_value",
+      "request_id": "resolve.demo.s02.metric_value",
+      "deck_id": "demo",
+      "slide_id": "s02",
+      "resolver": "data",
+      "request_type": "metric_value",
+      "status": "resolved",
+      "source_refs": ["src.metric"],
+      "proof_refs": ["proof.metric"],
+      "payload": {"value": 42.5},
+      "lineage": [{"source_ref": "src.metric", "method": "manual_verified"}],
+      "verification": {"source_refs_match": true, "no_invention": true, "source_semantics_preserved": true, "values_verified": false}
+    }
+  },
+  {
+    "id": "valid_chart_uncertainty",
+    "expect_valid": true,
+    "request": {
+      "id": "resolve.demo.s03.chart_series",
+      "deck_id": "demo",
+      "slide_id": "s03",
+      "resolver": "data",
+      "request_type": "chart_series",
+      "source_refs": ["src.chart"],
+      "proof_refs": ["proof.chart"],
+      "fidelity": {"allow_invention": false, "preserve_source_semantics": true, "preserve_values": "strict", "required_uncertainty": true}
+    },
+    "result": {
+      "schema_version": "0.1.0",
+      "id": "result.demo.s03.chart_series",
+      "request_id": "resolve.demo.s03.chart_series",
+      "deck_id": "demo",
+      "slide_id": "s03",
+      "resolver": "data",
+      "request_type": "chart_series",
+      "status": "resolved",
+      "source_refs": ["src.chart"],
+      "proof_refs": ["proof.chart"],
+      "payload": {"series": [{"id": "base", "label": "Base", "points": [{"x": "Q1", "y": 10, "lower": 8, "upper": 12}, {"x": "Q2", "y": 13, "lower": 11, "upper": 15}]}]},
+      "lineage": [{"source_ref": "src.chart", "method": "table_extract", "locator": "A1:D3"}],
+      "verification": {"source_refs_match": true, "no_invention": true, "source_semantics_preserved": true, "values_verified": true, "uncertainty_preserved": true}
+    }
+  },
+  {
+    "id": "valid_document_content",
+    "expect_valid": true,
+    "request": {
+      "id": "resolve.demo.s04.document_content",
+      "deck_id": "demo",
+      "slide_id": "s04",
+      "resolver": "document",
+      "request_type": "document_content",
+      "source_refs": ["src.paper"],
+      "proof_refs": ["proof.paper"],
+      "fidelity": {"allow_invention": false, "preserve_source_semantics": true}
+    },
+    "result": {
+      "schema_version": "0.1.0",
+      "id": "result.demo.s04.document_content",
+      "request_id": "resolve.demo.s04.document_content",
+      "deck_id": "demo",
+      "slide_id": "s04",
+      "resolver": "document",
+      "request_type": "document_content",
+      "status": "resolved",
+      "source_refs": ["src.paper"],
+      "proof_refs": ["proof.paper"],
+      "payload": {"entries": [{"source_ref": "src.paper", "mode": "summary", "text": "The cited study establishes the prior-work baseline.", "locator": "section:Related Work"}]},
+      "lineage": [{"source_ref": "src.paper", "method": "text_extract", "locator": "section:Related Work"}],
+      "verification": {"source_refs_match": true, "no_invention": true, "source_semantics_preserved": true, "citations_verified": true}
+    }
+  },
+  {
+    "id": "invalid_support_unknown_evidence",
+    "expect_valid": false,
+    "request": {
+      "id": "resolve.demo.s05.supporting_summary",
+      "deck_id": "demo",
+      "slide_id": "s05",
+      "resolver": "content",
+      "request_type": "supporting_summary",
+      "source_refs": ["src.a"],
+      "proof_refs": ["proof.a", "proof.b"],
+      "fidelity": {"allow_invention": false, "preserve_source_semantics": true}
+    },
+    "result": {
+      "schema_version": "0.1.0",
+      "id": "result.demo.s05.supporting_summary",
+      "request_id": "resolve.demo.s05.supporting_summary",
+      "deck_id": "demo",
+      "slide_id": "s05",
+      "resolver": "content",
+      "request_type": "supporting_summary",
+      "status": "resolved",
+      "source_refs": ["src.a"],
+      "proof_refs": ["proof.a", "proof.b"],
+      "payload": {"items": [{"text": "A supported summary point", "evidence_refs": ["proof.unknown"]}]},
+      "lineage": [{"source_ref": "src.a", "method": "text_extract"}],
+      "verification": {"source_refs_match": true, "no_invention": true, "source_semantics_preserved": true}
+    }
+  },
+  {
+    "id": "valid_blocked_source_missing",
+    "expect_valid": true,
+    "request": {
+      "id": "resolve.demo.s06.chart_series",
+      "deck_id": "demo",
+      "slide_id": "s06",
+      "resolver": "data",
+      "request_type": "chart_series",
+      "source_refs": ["src.missing"],
+      "proof_refs": ["proof.chart"],
+      "fidelity": {"allow_invention": false, "preserve_source_semantics": true}
+    },
+    "result": {
+      "schema_version": "0.1.0",
+      "id": "result.demo.s06.chart_series",
+      "request_id": "resolve.demo.s06.chart_series",
+      "deck_id": "demo",
+      "slide_id": "s06",
+      "resolver": "data",
+      "request_type": "chart_series",
+      "status": "blocked",
+      "source_refs": ["src.missing"],
+      "proof_refs": ["proof.chart"],
+      "verification": {"source_refs_match": true, "no_invention": true, "source_semantics_preserved": true},
+      "blockers": [{"code": "SOURCE_NOT_FOUND", "message": "The source artifact is unavailable.", "source_ref": "src.missing"}]
+    }
+  }
+]

@@ -1,0 +1,121 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ppt-skills.local/schemas/timeline-contract.schema.json",
+  "title": "Compiled Timeline Contract",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "slide_id",
+    "target_region",
+    "expression_id",
+    "timeline_kind",
+    "data_binding",
+    "time_semantics",
+    "items",
+    "layout",
+    "style",
+    "fidelity"
+  ],
+  "properties": {
+    "schema_version": {"const": "0.1.0"},
+    "slide_id": {"type": "string", "pattern": "^s[0-9]{2,}$"},
+    "target_region": {"const": "primary"},
+    "expression_id": {"const": "milestone-timeline"},
+    "timeline_kind": {"enum": ["milestone_roadmap", "phase_gate_roadmap", "launch_sequence", "migration_roadmap", "action_tracker"]},
+    "data_binding": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["mode", "source_refs", "status"],
+      "properties": {
+        "mode": {"enum": ["temporal_items", "action_refs"]},
+        "proof_ref": {"type": "string"},
+        "action_refs": {"type": "array", "uniqueItems": true, "items": {"type": "string"}},
+        "source_refs": {"type": "array", "uniqueItems": true, "items": {"type": "string"}},
+        "status": {"const": "resolved"}
+      }
+    },
+    "time_semantics": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["ordering", "gate_mode", "status_mode"],
+      "properties": {
+        "period": {"type": "string"},
+        "ordering": {"enum": ["explicit_order", "due_date", "source_order"]},
+        "gate_mode": {"type": "boolean"},
+        "status_mode": {"type": "boolean"}
+      }
+    },
+    "items": {
+      "type": "array",
+      "minItems": 1,
+      "items": {"$ref": "#/$defs/item"}
+    },
+    "layout": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["direction", "strategy", "track_box", "wrap"],
+      "properties": {
+        "direction": {"const": "left_to_right"},
+        "strategy": {"enum": ["equal_sequence", "alternating_sequence"]},
+        "track_box": {"$ref": "#/$defs/box"},
+        "wrap": {"type": "boolean"}
+      }
+    },
+    "style": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["connector", "marker", "status_encoding", "gate_treatment"],
+      "properties": {
+        "connector": {"enum": ["line", "arrow"]},
+        "marker": {"enum": ["dot", "node", "diamond"]},
+        "status_encoding": {"enum": ["none", "semantic_color", "label"]},
+        "gate_treatment": {"enum": ["none", "diamond", "rule"]}
+      }
+    },
+    "fidelity": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["preserve_order", "preserve_labels", "allow_synthetic_items"],
+      "properties": {
+        "preserve_order": {"const": true},
+        "preserve_labels": {"const": true},
+        "allow_synthetic_items": {"const": false}
+      }
+    }
+  },
+  "$defs": {
+    "box": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["x", "y", "w", "h"],
+      "properties": {
+        "x": {"type": "number", "minimum": 0, "maximum": 1},
+        "y": {"type": "number", "minimum": 0, "maximum": 1},
+        "w": {"type": "number", "exclusiveMinimum": 0, "maximum": 1},
+        "h": {"type": "number", "exclusiveMinimum": 0, "maximum": 1}
+      }
+    },
+    "item": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "label", "order", "position", "box", "gate"],
+      "properties": {
+        "id": {"type": "string", "minLength": 1},
+        "label": {"type": "string", "minLength": 1},
+        "order": {"type": "integer", "minimum": 1},
+        "position": {"type": "number", "minimum": 0, "maximum": 1},
+        "box": {"$ref": "#/$defs/box"},
+        "date": {"type": "string"},
+        "start": {"type": "string"},
+        "end": {"type": "string"},
+        "phase": {"type": "string"},
+        "gate": {"type": "boolean"},
+        "status": {"enum": ["planned", "not_started", "on_track", "at_risk", "blocked", "complete", "cancelled"]},
+        "owners": {"type": "array", "uniqueItems": true, "items": {"type": "string"}},
+        "priority": {"enum": ["low", "medium", "high", "critical"]},
+        "due": {"type": "string"}
+      }
+    }
+  }
+}

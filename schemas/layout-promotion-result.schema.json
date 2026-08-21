@@ -1,0 +1,43 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ppt-skills.local/schemas/layout-promotion-result.schema.json",
+  "title": "Reference Layout Promotion Result",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "status", "candidate_id", "missing_fields", "validation_errors", "evidence"],
+  "properties": {
+    "schema_version": {"const": "0.1.0"},
+    "status": {"enum": ["review_required", "eligible_for_catalog", "rejected"]},
+    "candidate_id": {"type": "string", "minLength": 1},
+    "missing_fields": {"type": "array", "uniqueItems": true, "items": {"type": "string"}},
+    "validation_errors": {"type": "array", "items": {"type": "string"}},
+    "evidence": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["geometry_signature", "count", "example_slides", "observed_density_modes"],
+      "properties": {
+        "geometry_signature": {"type": "string", "minLength": 1},
+        "count": {"type": "integer", "minimum": 1},
+        "example_slides": {"type": "array", "minItems": 1, "uniqueItems": true, "items": {"type": "integer", "minimum": 1}},
+        "observed_density_modes": {"type": "array", "minItems": 1, "uniqueItems": true, "items": {"type": "string"}}
+      }
+    },
+    "archetype": {"type": "object"},
+    "holdout_summary": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["cases", "passed"],
+      "properties": {
+        "cases": {"type": "integer", "minimum": 0},
+        "passed": {"type": "integer", "minimum": 0}
+      }
+    },
+    "notes": {"type": "array", "items": {"type": "string"}}
+  },
+  "allOf": [
+    {
+      "if": {"properties": {"status": {"const": "eligible_for_catalog"}}, "required": ["status"]},
+      "then": {"required": ["archetype", "holdout_summary"], "properties": {"missing_fields": {"maxItems": 0}, "validation_errors": {"maxItems": 0}}}
+    }
+  ]
+}

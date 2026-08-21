@@ -1,0 +1,125 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ppt-skills.local/schemas/deck-brief.schema.json",
+  "title": "Deck Brief",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "deck_id", "topic", "audience", "objective", "delivery", "evidence", "constraints"],
+  "properties": {
+    "schema_version": {"const": "0.1.0"},
+    "deck_id": {"type": "string", "pattern": "^[a-z0-9][a-z0-9._-]+$"},
+    "topic": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["title"],
+      "properties": {
+        "title": {"type": "string", "minLength": 1},
+        "slug": {"type": "string"},
+        "domain": {"type": "string"}
+      }
+    },
+    "audience": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["primary"],
+      "properties": {
+        "primary": {"type": "array", "minItems": 1, "uniqueItems": true, "items": {"type": "string", "minLength": 1}},
+        "secondary": {"type": "array", "uniqueItems": true, "items": {"type": "string", "minLength": 1}}
+      }
+    },
+    "objective": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["primary"],
+      "properties": {
+        "primary": {"enum": ["inform", "persuade", "decide", "teach", "sell"]},
+        "secondary": {"type": "array", "uniqueItems": true, "items": {"enum": ["inform", "persuade", "decide", "teach", "sell"]}}
+      }
+    },
+    "decision": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["required"],
+      "properties": {
+        "required": {"type": "boolean"},
+        "question": {"type": "string", "minLength": 1},
+        "recommendation": {"type": "string", "minLength": 1},
+        "asks": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "oneOf": [
+              {"type": "string", "minLength": 1},
+              {
+                "type": "object",
+                "additionalProperties": false,
+                "required": ["id", "label"],
+                "properties": {
+                  "id": {"type": "string", "minLength": 1},
+                  "label": {"type": "string", "minLength": 1},
+                  "action_ref": {"type": "string", "minLength": 1}
+                }
+              }
+            ]
+          }
+        },
+        "investment": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["amount", "currency"],
+          "properties": {
+            "amount": {"type": "number", "minimum": 0},
+            "currency": {"type": "string", "pattern": "^[A-Z]{3}$"}
+          }
+        }
+      },
+      "allOf": [
+        {
+          "if": {"properties": {"required": {"const": true}}, "required": ["required"]},
+          "then": {"required": ["question"]}
+        }
+      ]
+    },
+    "delivery": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["mode", "standalone_readability"],
+      "properties": {
+        "mode": {"enum": ["live_stage", "meeting", "readable_deck", "document", "classroom", "hybrid"]},
+        "duration_minutes": {"type": "number", "exclusiveMinimum": 0},
+        "presenter_present": {"type": "boolean"},
+        "standalone_readability": {"enum": ["low", "medium", "high"]}
+      }
+    },
+    "evidence": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["fidelity", "invented_data"],
+      "properties": {
+        "fidelity": {"enum": ["relaxed", "normal", "strict"]},
+        "invented_data": {"enum": ["allowed_if_labeled", "forbidden"]},
+        "citation_policy": {"enum": ["none", "important_claims", "all_external_claims"]}
+      }
+    },
+    "brand": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "pack_ref": {"type": "string"},
+        "family": {"type": "string"}
+      }
+    },
+    "constraints": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["target_slides"],
+      "properties": {
+        "target_slides": {"type": "integer", "minimum": 1},
+        "max_slides": {"type": "integer", "minimum": 1},
+        "appendix_allowed": {"type": "boolean"},
+        "aspect_ratio": {"enum": ["16:9", "4:3"]},
+        "language": {"type": "string", "minLength": 2}
+      }
+    }
+  }
+}

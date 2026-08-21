@@ -1,0 +1,102 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ppt-skills.local/schemas/layout-contract.schema.json",
+  "title": "Compiled Slide Layout Contract",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "slide_id", "expression", "layout", "reading_order", "anchor", "slots", "constraints"],
+  "properties": {
+    "schema_version": {"const": "0.1.0"},
+    "slide_id": {"type": "string", "pattern": "^s[0-9]{2,}$"},
+    "expression": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["family", "type"],
+      "properties": {
+        "family": {"enum": ["metric", "chart", "table", "diagram", "map", "timeline", "matrix", "comparison", "flow", "hierarchy", "network", "annotated_figure", "screenshot", "photo", "quote", "statement", "product_hero", "story", "mosaic", "document", "decision_summary", "framework"]},
+        "type": {"type": "string", "minLength": 1},
+        "proof_refs": {"type": "array", "uniqueItems": true, "items": {"type": "string"}}
+      }
+    },
+    "layout": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["family", "variant", "coordinate_space", "density", "rhythm_beat"],
+      "properties": {
+        "family": {"enum": ["center_stage", "dominant_visual", "split", "balanced", "asymmetric_split", "sequence", "grid", "matrix", "radial", "layered", "editorial", "full_bleed"]},
+        "variant": {"type": "string", "minLength": 1},
+        "coordinate_space": {"enum": ["normalized_slide", "normalized_body"]},
+        "density": {"enum": ["zero", "low", "medium", "high", "reference"]},
+        "rhythm_beat": {"enum": ["anchor", "advance", "dense", "breathe", "pivot", "climax"]}
+      }
+    },
+    "reading_order": {"type": "array", "minItems": 1, "uniqueItems": true, "items": {"type": "string"}},
+    "anchor": {"type": "string", "minLength": 1},
+    "slots": {
+      "type": "object",
+      "minProperties": 1,
+      "additionalProperties": {"$ref": "#/$defs/slot"}
+    },
+    "constraints": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "minimum_gap": {"type": "number", "minimum": 0, "maximum": 1},
+        "collision_allowed": {"type": "boolean"},
+        "headline": {"$ref": "#/$defs/textConstraint"},
+        "body": {"$ref": "#/$defs/textConstraint"},
+        "source": {"$ref": "#/$defs/textConstraint"},
+        "max_visual_items": {"type": "integer", "minimum": 1},
+        "max_chart_series": {"type": "integer", "minimum": 1},
+        "overflow_strategy": {"enum": ["reflow_then_fail", "alternate_variant_then_fail", "split_slide", "fail"]}
+      }
+    },
+    "fallbacks": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["variant"],
+        "properties": {
+          "variant": {"type": "string"},
+          "when": {"type": "string"}
+        }
+      }
+    },
+    "compiler_metadata": {
+      "type": "object",
+      "additionalProperties": true,
+      "properties": {
+        "compiler": {"type": "string"},
+        "score": {"type": "number"}
+      }
+    }
+  },
+  "$defs": {
+    "slot": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["x", "y", "w", "h", "component"],
+      "properties": {
+        "x": {"type": "number", "minimum": 0, "maximum": 1},
+        "y": {"type": "number", "minimum": 0, "maximum": 1},
+        "w": {"type": "number", "exclusiveMinimum": 0, "maximum": 1},
+        "h": {"type": "number", "exclusiveMinimum": 0, "maximum": 1},
+        "z": {"type": "integer", "minimum": 0},
+        "component": {"type": "string", "minLength": 1},
+        "content_ref": {"type": "string"},
+        "proof_ref": {"type": "string"},
+        "treatment": {"type": "string"}
+      }
+    },
+    "textConstraint": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "max_lines": {"type": "integer", "minimum": 1},
+        "min_font_size_pt": {"type": "number", "minimum": 6},
+        "max_chars": {"type": "integer", "minimum": 1}
+      }
+    }
+  }
+}

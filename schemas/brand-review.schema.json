@@ -1,0 +1,193 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ppt-skills.local/schemas/brand-review.schema.json",
+  "title": "Reference Brand Review",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "approve_reference_signals"],
+  "properties": {
+    "schema_version": {"const": "0.1.0"},
+    "approve_reference_signals": {"type": "boolean"},
+    "id": {"type": "string", "pattern": "^[a-z0-9][a-z0-9._-]+$"},
+    "family": {"type": "string", "minLength": 1},
+    "identity": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "name": {"type": "string", "minLength": 1},
+        "logo_policy": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["usage", "allowed_positions"],
+          "properties": {
+            "usage": {"enum": ["none", "minimal", "standard", "prominent"]},
+            "allowed_positions": {"type": "array", "uniqueItems": true, "items": {"enum": ["top_left", "top_right", "bottom_left", "bottom_right", "center"]}}
+          }
+        }
+      }
+    },
+    "tokens": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "color_overrides": {"type": "object", "additionalProperties": {"type": "string", "pattern": "^#[0-9A-Fa-f]{6}$"}},
+        "typography": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "display": {"$ref": "#/$defs/reviewFont"},
+            "title": {"$ref": "#/$defs/reviewFont"},
+            "body": {"$ref": "#/$defs/reviewFont"},
+            "caption": {"$ref": "#/$defs/reviewFont"},
+            "mono": {"$ref": "#/$defs/reviewFont"}
+          }
+        },
+        "spacing": {"type": "object", "minProperties": 1, "additionalProperties": {"type": "number", "minimum": 0}},
+        "radius": {"type": "object", "additionalProperties": {"type": "number", "minimum": 0}},
+        "shadow_policy": {"enum": ["none", "minimal", "soft", "expressive"]}
+      }
+    },
+    "visual_grammar": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "composition": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["symmetry", "asymmetry", "preferred_families", "discouraged_families"],
+          "properties": {
+            "symmetry": {"enum": ["low", "medium", "high"]},
+            "asymmetry": {"enum": ["low", "medium", "high"]},
+            "preferred_families": {"type": "array", "uniqueItems": true, "items": {"type": "string"}},
+            "discouraged_families": {"type": "array", "uniqueItems": true, "items": {"type": "string"}}
+          }
+        },
+        "container": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["card_usage", "preferred", "discouraged"],
+          "properties": {
+            "card_usage": {"enum": ["none", "low", "medium", "high"]},
+            "preferred": {"type": "array", "uniqueItems": true, "items": {"type": "string"}},
+            "discouraged": {"type": "array", "uniqueItems": true, "items": {"type": "string"}}
+          }
+        },
+        "hierarchy": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["headline_dominance", "metric_scale"],
+          "properties": {
+            "headline_dominance": {"enum": ["low", "medium", "high", "very_high"]},
+            "metric_scale": {"enum": ["normal", "large", "hero"]}
+          }
+        },
+        "whitespace_override": {"enum": ["low", "medium", "high", "very_high"]},
+        "visual_noise_override": {"enum": ["low", "medium", "high"]},
+        "backgrounds": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["dominant", "dark_slide_roles"],
+          "properties": {
+            "dominant": {"enum": ["light", "dark", "mixed"]},
+            "dark_slide_roles": {"type": "array", "uniqueItems": true, "items": {"type": "string"}}
+          }
+        }
+      }
+    },
+    "data_visualization": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "charts": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["palette_mode", "gridlines", "legend", "three_d"],
+          "properties": {
+            "palette_mode": {"enum": ["brand", "semantic", "mixed"]},
+            "gridlines": {"enum": ["none", "minimal", "standard"]},
+            "legend": {"enum": ["none", "direct_label", "compact_legend", "standard"]},
+            "three_d": {"const": false}
+          }
+        },
+        "tables": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["vertical_rules", "zebra_rows", "header_style"],
+          "properties": {
+            "vertical_rules": {"type": "boolean"},
+            "zebra_rows": {"type": "boolean"},
+            "header_style": {"type": "string", "minLength": 1}
+          }
+        },
+        "diagrams": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["line_weight", "arrow_style", "semantic_color_usage"],
+          "properties": {
+            "line_weight": {"enum": ["light", "medium", "heavy"]},
+            "arrow_style": {"type": "string", "minLength": 1},
+            "semantic_color_usage": {"enum": ["low", "medium", "high"]}
+          }
+        }
+      }
+    },
+    "imagery": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "photography": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["preferred", "forbidden"],
+          "properties": {
+            "preferred": {"type": "array", "uniqueItems": true, "items": {"type": "string"}},
+            "forbidden": {"type": "array", "uniqueItems": true, "items": {"type": "string"}}
+          }
+        },
+        "generated_images": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["allowed_roles", "forbidden_roles"],
+          "properties": {
+            "allowed_roles": {"type": "array", "uniqueItems": true, "items": {"type": "string"}},
+            "forbidden_roles": {"type": "array", "uniqueItems": true, "items": {"type": "string"}}
+          }
+        }
+      }
+    },
+    "iconography": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["usage", "style", "stroke_weight"],
+      "properties": {
+        "usage": {"enum": ["none", "low", "medium", "high"]},
+        "style": {"type": "string", "minLength": 1},
+        "stroke_weight": {"type": "number", "minimum": 0}
+      }
+    },
+    "language": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["tone", "title_style"],
+      "properties": {
+        "tone": {"type": "array", "minItems": 1, "uniqueItems": true, "items": {"type": "string"}},
+        "title_style": {"enum": ["topic", "assertion", "question", "mixed"]},
+        "max_title_chars_zh": {"type": "integer", "minimum": 1},
+        "preferred_terms": {"type": "object", "additionalProperties": {"type": "string"}},
+        "forbidden_terms": {"type": "array", "uniqueItems": true, "items": {"type": "string"}}
+      }
+    }
+  },
+  "$defs": {
+    "reviewFont": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["weight"],
+      "properties": {
+        "family": {"type": "string", "minLength": 1},
+        "fallback": {"type": "array", "items": {"type": "string"}},
+        "weight": {"type": "integer", "minimum": 100, "maximum": 900, "multipleOf": 100}
+      }
+    }
+  }
+}

@@ -1,0 +1,66 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ppt-skills.local/schemas/theme-preview-manifest.schema.json",
+  "title": "Theme Preview Manifest",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "status", "pack", "palette", "typography", "signals", "caveats"],
+  "properties": {
+    "schema_version": {"const": "0.1.0"},
+    "status": {"const": "resolved"},
+    "pack": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "family", "name", "status", "origin", "aliases", "use_cases", "delivery_modes", "intent"],
+      "properties": {
+        "id": {"type": "string"},
+        "family": {"type": "string"},
+        "name": {"type": "string"},
+        "status": {"type": "string"},
+        "origin": {"type": "object"},
+        "aliases": {"type": "array", "items": {"type": "string"}},
+        "use_cases": {"type": "array", "items": {"type": "string"}},
+        "delivery_modes": {"type": "array", "items": {"type": "string"}},
+        "intent": {"type": "string"}
+      }
+    },
+    "palette": {
+      "type": "array",
+      "minItems": 3,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["role", "color"],
+        "properties": {
+          "role": {"type": "string"},
+          "color": {"type": "string", "pattern": "^#[0-9A-Fa-f]{6}$"}
+        }
+      }
+    },
+    "typography": {
+      "type": "object",
+      "additionalProperties": {"type": "object"}
+    },
+    "signals": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["background", "whitespace", "asymmetry", "card_usage", "headline_dominance", "metric_scale", "preferred_compositions", "discouraged_compositions", "charts", "imagery", "iconography", "language"],
+      "properties": {
+        "background": {"type": "string"},
+        "whitespace": {"type": "string"},
+        "asymmetry": {"type": "string"},
+        "card_usage": {"type": "string"},
+        "headline_dominance": {"type": "string"},
+        "metric_scale": {"type": "string"},
+        "preferred_compositions": {"type": "array", "items": {"type": "string"}},
+        "discouraged_compositions": {"type": "array", "items": {"type": "string"}},
+        "charts": {"type": "object"},
+        "imagery": {"type": "object"},
+        "iconography": {"type": "object"},
+        "language": {"type": "object"}
+      }
+    },
+    "deck_lock_preview": {"type": "object"},
+    "caveats": {"type": "array", "items": {"type": "string"}}
+  }
+}

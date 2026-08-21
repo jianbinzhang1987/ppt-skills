@@ -1,0 +1,25 @@
+{
+  "schema_version": "0.1.0",
+  "deck_id": "qbr_2026q2_001",
+  "brand_pack_ref": "operating_review_v1",
+  "design_language": {"family": "operating_review", "variant": "qbr_decision"},
+  "canvas": {"aspect_ratio": "16:9", "dominant_background": "light", "section_dark_allowed": false},
+  "typography": {"title_mode": "assertion", "max_title_lines": 2, "body_density": "compact", "min_body_font_pt": 14},
+  "composition": {
+    "asymmetry": "medium",
+    "whitespace": "medium",
+    "preferred_families": ["center_stage", "dominant_visual", "split", "matrix", "layered", "sequence", "editorial"],
+    "forbidden_families": ["radial", "full_bleed"]
+  },
+  "container": {"card_usage": "low", "border_usage": "low"},
+  "data_visualization": {"chart_system": "operating_review_data", "direct_labels": "preferred", "gridlines": "minimal", "three_d": false},
+  "imagery": {"usage": "low", "roles": ["documentary"]},
+  "iconography": {"usage": "low", "system": "outline_1_5px"},
+  "source_policy": {"evidence_slide_required": true, "minimum_source_font_pt": 8},
+  "rhythm": {
+    "max_consecutive_dense": 2,
+    "target_breathe_ratio": 0.1,
+    "beats": ["anchor", "dense", "dense", "advance", "dense", "advance", "climax", "advance", "dense", "anchor"]
+  },
+  "repetition": {"max_same_composition_consecutive": 2, "controlled_diversity": true}
+}

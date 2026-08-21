@@ -1,0 +1,149 @@
+[
+  {
+    "schema_version": "0.1.0",
+    "slide_id": "s01",
+    "expression": {"family": "diagram", "type": "c4_system_context", "proof_refs": ["proof.system_context"]},
+    "layout": {"family": "center_stage", "variant": "system_context_focus", "coordinate_space": "normalized_body", "density": "low", "rhythm_beat": "anchor"},
+    "reading_order": ["headline", "context_diagram", "source"],
+    "anchor": "context_diagram",
+    "slots": {
+      "headline": {"x": 0.05, "y": 0.04, "w": 0.90, "h": 0.13, "component": "headline", "content_ref": "claim.s01"},
+      "context_diagram": {"x": 0.13, "y": 0.25, "w": 0.74, "h": 0.54, "component": "system_context_diagram", "proof_ref": "proof.system_context"},
+      "source": {"x": 0.05, "y": 0.92, "w": 0.90, "h": 0.04, "component": "source_line", "proof_ref": "proof.system_context"}
+    },
+    "constraints": {"collision_allowed": false, "headline": {"max_lines": 2, "min_font_size_pt": 28}, "source": {"max_lines": 1, "min_font_size_pt": 8}, "max_visual_items": 8, "overflow_strategy": "alternate_variant_then_fail"}
+  },
+  {
+    "schema_version": "0.1.0",
+    "slide_id": "s02",
+    "expression": {"family": "chart", "type": "critical_path_bottleneck", "proof_refs": ["proof.bottleneck"]},
+    "layout": {"family": "dominant_visual", "variant": "benchmark_with_hotspot", "coordinate_space": "normalized_body", "density": "high", "rhythm_beat": "dense"},
+    "reading_order": ["headline", "chart", "hotspot", "source"],
+    "anchor": "chart",
+    "slots": {
+      "headline": {"x": 0.03, "y": 0.02, "w": 0.94, "h": 0.13, "component": "headline", "content_ref": "claim.s02"},
+      "chart": {"x": 0.04, "y": 0.21, "w": 0.66, "h": 0.60, "component": "bottleneck_chart", "proof_ref": "proof.bottleneck"},
+      "hotspot": {"x": 0.76, "y": 0.30, "w": 0.20, "h": 0.30, "component": "hotspot_annotation", "proof_ref": "proof.bottleneck"},
+      "source": {"x": 0.03, "y": 0.92, "w": 0.94, "h": 0.04, "component": "source_line", "proof_ref": "proof.bottleneck"}
+    },
+    "constraints": {"minimum_gap": 0.02, "collision_allowed": false, "headline": {"max_lines": 2, "min_font_size_pt": 26}, "source": {"max_lines": 1, "min_font_size_pt": 8}, "max_chart_series": 5, "overflow_strategy": "alternate_variant_then_fail"}
+  },
+  {
+    "schema_version": "0.1.0",
+    "slide_id": "s03",
+    "expression": {"family": "diagram", "type": "c4_current_container", "proof_refs": ["proof.current_architecture"]},
+    "layout": {"family": "layered", "variant": "current_container_hotspots", "coordinate_space": "normalized_body", "density": "medium", "rhythm_beat": "advance"},
+    "reading_order": ["headline", "architecture", "failure_note", "source"],
+    "anchor": "architecture",
+    "slots": {
+      "headline": {"x": 0.04, "y": 0.03, "w": 0.92, "h": 0.13, "component": "headline", "content_ref": "claim.s03"},
+      "architecture": {"x": 0.05, "y": 0.22, "w": 0.68, "h": 0.58, "component": "container_diagram", "proof_ref": "proof.current_architecture"},
+      "failure_note": {"x": 0.78, "y": 0.31, "w": 0.18, "h": 0.29, "component": "failure_domain_note", "proof_ref": "proof.current_architecture"},
+      "source": {"x": 0.04, "y": 0.92, "w": 0.92, "h": 0.04, "component": "source_line", "proof_ref": "proof.current_architecture"}
+    },
+    "constraints": {"minimum_gap": 0.02, "collision_allowed": false, "headline": {"max_lines": 2, "min_font_size_pt": 26}, "source": {"max_lines": 1, "min_font_size_pt": 8}, "max_visual_items": 10, "overflow_strategy": "alternate_variant_then_fail"}
+  },
+  {
+    "schema_version": "0.1.0",
+    "slide_id": "s04",
+    "expression": {"family": "framework", "type": "architecture_principles", "proof_refs": ["proof.architecture_principles"]},
+    "layout": {"family": "editorial", "variant": "four_principles_open", "coordinate_space": "normalized_body", "density": "low", "rhythm_beat": "breathe"},
+    "reading_order": ["headline", "principles", "source"],
+    "anchor": "principles",
+    "slots": {
+      "headline": {"x": 0.06, "y": 0.08, "w": 0.88, "h": 0.14, "component": "headline", "content_ref": "claim.s04"},
+      "principles": {"x": 0.12, "y": 0.34, "w": 0.76, "h": 0.34, "component": "principles_framework", "proof_ref": "proof.architecture_principles"},
+      "source": {"x": 0.06, "y": 0.91, "w": 0.88, "h": 0.04, "component": "source_line", "proof_ref": "proof.architecture_principles"}
+    },
+    "constraints": {"collision_allowed": false, "headline": {"max_lines": 2, "min_font_size_pt": 28}, "source": {"max_lines": 1, "min_font_size_pt": 8}, "max_visual_items": 6, "overflow_strategy": "alternate_variant_then_fail"}
+  },
+  {
+    "schema_version": "0.1.0",
+    "slide_id": "s05",
+    "expression": {"family": "diagram", "type": "c4_target_container", "proof_refs": ["proof.target_architecture"]},
+    "layout": {"family": "layered", "variant": "target_container_with_boundaries", "coordinate_space": "normalized_body", "density": "high", "rhythm_beat": "dense"},
+    "reading_order": ["headline", "architecture", "boundary_legend", "source"],
+    "anchor": "architecture",
+    "slots": {
+      "headline": {"x": 0.03, "y": 0.02, "w": 0.94, "h": 0.13, "component": "headline", "content_ref": "claim.s05"},
+      "architecture": {"x": 0.03, "y": 0.19, "w": 0.76, "h": 0.64, "component": "container_diagram", "proof_ref": "proof.target_architecture"},
+      "boundary_legend": {"x": 0.83, "y": 0.30, "w": 0.14, "h": 0.27, "component": "boundary_legend", "proof_ref": "proof.target_architecture"},
+      "source": {"x": 0.03, "y": 0.92, "w": 0.94, "h": 0.04, "component": "source_line", "proof_ref": "proof.target_architecture"}
+    },
+    "constraints": {"minimum_gap": 0.015, "collision_allowed": false, "headline": {"max_lines": 2, "min_font_size_pt": 25}, "source": {"max_lines": 1, "min_font_size_pt": 8}, "max_visual_items": 14, "overflow_strategy": "alternate_variant_then_fail"}
+  },
+  {
+    "schema_version": "0.1.0",
+    "slide_id": "s06",
+    "expression": {"family": "flow", "type": "checkout_sequence", "proof_refs": ["proof.checkout_sequence"]},
+    "layout": {"family": "sequence", "variant": "critical_flow_sequence", "coordinate_space": "normalized_body", "density": "medium", "rhythm_beat": "advance"},
+    "reading_order": ["headline", "sequence", "note", "source"],
+    "anchor": "sequence",
+    "slots": {
+      "headline": {"x": 0.04, "y": 0.03, "w": 0.92, "h": 0.13, "component": "headline", "content_ref": "claim.s06"},
+      "sequence": {"x": 0.05, "y": 0.22, "w": 0.90, "h": 0.51, "component": "sequence_diagram", "proof_ref": "proof.checkout_sequence"},
+      "note": {"x": 0.20, "y": 0.79, "w": 0.60, "h": 0.08, "component": "architecture_note", "proof_ref": "proof.checkout_sequence"},
+      "source": {"x": 0.04, "y": 0.92, "w": 0.92, "h": 0.04, "component": "source_line", "proof_ref": "proof.checkout_sequence"}
+    },
+    "constraints": {"collision_allowed": false, "headline": {"max_lines": 2, "min_font_size_pt": 26}, "source": {"max_lines": 1, "min_font_size_pt": 8}, "max_visual_items": 12, "overflow_strategy": "alternate_variant_then_fail"}
+  },
+  {
+    "schema_version": "0.1.0",
+    "slide_id": "s07",
+    "expression": {"family": "comparison", "type": "architecture_before_after", "proof_refs": ["proof.architecture_comparison"]},
+    "layout": {"family": "split", "variant": "current_vs_target", "coordinate_space": "normalized_body", "density": "high", "rhythm_beat": "dense"},
+    "reading_order": ["headline", "current", "target", "tradeoff"],
+    "anchor": "target",
+    "slots": {
+      "headline": {"x": 0.03, "y": 0.02, "w": 0.94, "h": 0.13, "component": "headline", "content_ref": "claim.s07"},
+      "current": {"x": 0.04, "y": 0.22, "w": 0.41, "h": 0.50, "component": "architecture_summary", "proof_ref": "proof.architecture_comparison", "treatment": "current_state"},
+      "target": {"x": 0.55, "y": 0.22, "w": 0.41, "h": 0.50, "component": "architecture_summary", "proof_ref": "proof.architecture_comparison", "treatment": "target_state"},
+      "tradeoff": {"x": 0.18, "y": 0.79, "w": 0.64, "h": 0.09, "component": "tradeoff_summary", "proof_ref": "proof.architecture_comparison"}
+    },
+    "constraints": {"minimum_gap": 0.03, "collision_allowed": false, "headline": {"max_lines": 2, "min_font_size_pt": 25}, "max_visual_items": 10, "overflow_strategy": "alternate_variant_then_fail"}
+  },
+  {
+    "schema_version": "0.1.0",
+    "slide_id": "s08",
+    "expression": {"family": "chart", "type": "prototype_benchmark", "proof_refs": ["proof.prototype_benchmark"]},
+    "layout": {"family": "dominant_visual", "variant": "benchmark_with_assumption", "coordinate_space": "normalized_body", "density": "low", "rhythm_beat": "anchor"},
+    "reading_order": ["headline", "benchmark", "assumption", "source"],
+    "anchor": "benchmark",
+    "slots": {
+      "headline": {"x": 0.05, "y": 0.05, "w": 0.90, "h": 0.13, "component": "headline", "content_ref": "claim.s08"},
+      "benchmark": {"x": 0.07, "y": 0.26, "w": 0.62, "h": 0.48, "component": "benchmark_chart", "proof_ref": "proof.prototype_benchmark"},
+      "assumption": {"x": 0.75, "y": 0.32, "w": 0.20, "h": 0.26, "component": "assumption_note", "proof_ref": "proof.prototype_benchmark"},
+      "source": {"x": 0.05, "y": 0.91, "w": 0.90, "h": 0.04, "component": "source_line", "proof_ref": "proof.prototype_benchmark"}
+    },
+    "constraints": {"collision_allowed": false, "headline": {"max_lines": 2, "min_font_size_pt": 27}, "source": {"max_lines": 1, "min_font_size_pt": 8}, "max_chart_series": 4, "overflow_strategy": "alternate_variant_then_fail"}
+  },
+  {
+    "schema_version": "0.1.0",
+    "slide_id": "s09",
+    "expression": {"family": "timeline", "type": "migration_phase_gates", "proof_refs": ["proof.migration_plan"]},
+    "layout": {"family": "sequence", "variant": "three_phase_migration", "coordinate_space": "normalized_body", "density": "medium", "rhythm_beat": "advance"},
+    "reading_order": ["headline", "roadmap", "rollback", "source"],
+    "anchor": "roadmap",
+    "slots": {
+      "headline": {"x": 0.04, "y": 0.04, "w": 0.92, "h": 0.13, "component": "headline", "content_ref": "claim.s09"},
+      "roadmap": {"x": 0.07, "y": 0.28, "w": 0.86, "h": 0.35, "component": "migration_roadmap", "proof_ref": "proof.migration_plan"},
+      "rollback": {"x": 0.18, "y": 0.72, "w": 0.64, "h": 0.11, "component": "rollback_note", "proof_ref": "proof.migration_plan"},
+      "source": {"x": 0.04, "y": 0.92, "w": 0.92, "h": 0.04, "component": "source_line", "proof_ref": "proof.migration_plan"}
+    },
+    "constraints": {"collision_allowed": false, "headline": {"max_lines": 2, "min_font_size_pt": 27}, "source": {"max_lines": 1, "min_font_size_pt": 8}, "max_visual_items": 8, "overflow_strategy": "alternate_variant_then_fail"}
+  },
+  {
+    "schema_version": "0.1.0",
+    "slide_id": "s10",
+    "expression": {"family": "decision_summary", "type": "architecture_decision_ask", "proof_refs": ["proof.architecture_decision"]},
+    "layout": {"family": "center_stage", "variant": "architecture_decision", "coordinate_space": "normalized_body", "density": "low", "rhythm_beat": "anchor"},
+    "reading_order": ["headline", "decision", "asks"],
+    "anchor": "decision",
+    "slots": {
+      "headline": {"x": 0.06, "y": 0.06, "w": 0.88, "h": 0.14, "component": "headline", "content_ref": "claim.s10"},
+      "decision": {"x": 0.14, "y": 0.31, "w": 0.72, "h": 0.18, "component": "decision_statement", "proof_ref": "proof.architecture_decision"},
+      "asks": {"x": 0.18, "y": 0.61, "w": 0.64, "h": 0.20, "component": "decision_asks"}
+    },
+    "constraints": {"collision_allowed": false, "headline": {"max_lines": 2, "min_font_size_pt": 30}, "max_visual_items": 5, "overflow_strategy": "alternate_variant_then_fail"}
+  }
+]

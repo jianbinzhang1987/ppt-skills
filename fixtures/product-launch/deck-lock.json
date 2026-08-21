@@ -1,0 +1,51 @@
+{
+  "schema_version": "0.1.0",
+  "deck_id": "product_launch_001",
+  "brand_pack_ref": "product_launch_dark_v1",
+  "design_language": {
+    "family": "product_launch_dark",
+    "variant": "cinematic_reveal"
+  },
+  "canvas": {
+    "aspect_ratio": "16:9",
+    "dominant_background": "dark",
+    "section_dark_allowed": true
+  },
+  "typography": {
+    "title_mode": "mixed",
+    "max_title_lines": 2,
+    "body_density": "spacious",
+    "min_body_font_pt": 18
+  },
+  "composition": {
+    "asymmetry": "high",
+    "whitespace": "very_high",
+    "preferred_families": ["full_bleed", "center_stage", "dominant_visual", "asymmetric_split", "layered", "sequence"],
+    "forbidden_families": ["radial"]
+  },
+  "container": {"card_usage": "none", "border_usage": "low"},
+  "data_visualization": {
+    "chart_system": "launch_minimal",
+    "direct_labels": "required",
+    "gridlines": "none",
+    "three_d": false
+  },
+  "imagery": {
+    "usage": "high",
+    "roles": ["product_hero", "product_macro", "contextual", "demo"]
+  },
+  "iconography": {"usage": "low", "system": "minimal_outline_1_25px"},
+  "source_policy": {
+    "evidence_slide_required": true,
+    "minimum_source_font_pt": 8
+  },
+  "rhythm": {
+    "max_consecutive_dense": 1,
+    "target_breathe_ratio": 0.3,
+    "beats": ["anchor", "advance", "pivot", "climax", "advance", "anchor", "advance", "dense", "advance", "breathe"]
+  },
+  "repetition": {
+    "max_same_composition_consecutive": 2,
+    "controlled_diversity": true
+  }
+}

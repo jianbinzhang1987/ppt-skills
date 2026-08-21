@@ -1,0 +1,105 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ppt-skills.local/schemas/chart-contract.schema.json",
+  "title": "Chart Expression Contract",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "slide_id", "target_region", "expression_id", "proof_id", "chart_kind", "data_binding", "encoding", "uncertainty", "local_layout", "style", "fidelity"],
+  "properties": {
+    "schema_version": {"const": "0.1.0"},
+    "slide_id": {"type": "string", "pattern": "^s[0-9]{2,}$"},
+    "target_region": {"const": "primary"},
+    "expression_id": {"type": "string", "minLength": 1},
+    "proof_id": {"type": "string", "minLength": 1},
+    "chart_kind": {"enum": ["line", "scenario_lines", "benchmark_bar", "waterfall", "scatter_interval"]},
+    "data_binding": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["mode", "proof_ref", "source_refs", "status"],
+      "properties": {
+        "mode": {"enum": ["proof_ref", "resolved_series"]},
+        "proof_ref": {"type": "string"},
+        "source_refs": {"type": "array", "uniqueItems": true, "items": {"type": "string"}},
+        "status": {"enum": ["semantic_only", "resolved"]}
+      }
+    },
+    "encoding": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["x", "y"],
+      "properties": {
+        "x": {"enum": ["time", "category", "value", "entity"]},
+        "y": {"enum": ["value", "metric", "delta", "estimate"]},
+        "series_role": {"enum": ["single", "comparison", "scenario", "segment", "association"]},
+        "benchmark_role": {"enum": ["none", "target", "baseline", "peer", "prior_period", "custom"]}
+      }
+    },
+    "uncertainty": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["level", "representation"],
+      "properties": {
+        "level": {"enum": ["none", "low", "medium", "high"]},
+        "representation": {"enum": ["none", "note", "scenario", "interval", "band"]},
+        "required": {"type": "boolean"}
+      }
+    },
+    "annotations": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["type", "label"],
+        "properties": {
+          "type": {"enum": ["benchmark", "assumption", "hotspot", "interval", "scenario", "caution"]},
+          "label": {"type": "string"},
+          "ref": {"type": "string"}
+        }
+      }
+    },
+    "local_layout": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["plot"],
+      "properties": {
+        "plot": {"$ref": "#/$defs/box"},
+        "annotation_rail": {"$ref": "#/$defs/box"},
+        "legend": {"$ref": "#/$defs/box"}
+      }
+    },
+    "style": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["gridlines", "legend", "label_mode", "palette_mode"],
+      "properties": {
+        "gridlines": {"enum": ["none", "minimal", "standard"]},
+        "legend": {"enum": ["none", "direct_label", "compact_legend", "standard"]},
+        "label_mode": {"enum": ["direct", "selective", "axis_only"]},
+        "palette_mode": {"enum": ["brand", "semantic", "mixed"]}
+      }
+    },
+    "fidelity": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["preserve_values", "allow_synthetic_series", "uncertainty_required"],
+      "properties": {
+        "preserve_values": {"enum": ["strict", "normal", "not_applicable"]},
+        "allow_synthetic_series": {"const": false},
+        "uncertainty_required": {"type": "boolean"}
+      }
+    }
+  },
+  "$defs": {
+    "box": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["x", "y", "w", "h"],
+      "properties": {
+        "x": {"type": "number", "minimum": 0, "maximum": 1},
+        "y": {"type": "number", "minimum": 0, "maximum": 1},
+        "w": {"type": "number", "exclusiveMinimum": 0, "maximum": 1},
+        "h": {"type": "number", "exclusiveMinimum": 0, "maximum": 1}
+      }
+    }
+  }
+}

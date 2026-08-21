@@ -1,0 +1,36 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ppt-skills.local/schemas/action.schema.json",
+  "title": "Operational Action Registry Entry",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["id", "text", "owners", "status"],
+  "properties": {
+    "id": {"type": "string", "pattern": "^[a-zA-Z0-9._-]+$"},
+    "text": {"type": "string", "minLength": 1},
+    "owners": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {"type": "string", "minLength": 1}
+    },
+    "status": {
+      "enum": ["not_started", "on_track", "at_risk", "blocked", "complete", "cancelled"]
+    },
+    "priority": {"enum": ["low", "medium", "high", "critical"]},
+    "due": {"type": "string", "minLength": 1},
+    "phase": {"type": "string", "minLength": 1},
+    "proof_refs": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {"type": "string", "minLength": 1}
+    },
+    "source_refs": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {"type": "string", "minLength": 1}
+    },
+    "notes": {"type": "string"},
+    "metadata": {"type": "object"}
+  }
+}

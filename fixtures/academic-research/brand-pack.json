@@ -1,0 +1,47 @@
+{
+  "schema_version": "0.1.0",
+  "id": "academic_research_v1",
+  "family": "academic_research",
+  "identity": {"name": "Academic Research", "logo_policy": {"usage": "none", "allowed_positions": ["bottom_right"]}},
+  "tokens": {
+    "colors": {
+      "brand_primary": "#173B57",
+      "brand_accent": "#2D6C8E",
+      "text_primary": "#15191E",
+      "text_secondary": "#5C6670",
+      "surface": "#FAFBFC",
+      "surface_alt": "#EEF3F6",
+      "line": "#D5DEE5",
+      "highlight": "#A75A2A"
+    },
+    "typography": {
+      "display": {"family": "Aptos", "fallback": ["Arial"], "weight": 700},
+      "title": {"family": "Aptos", "fallback": ["Arial"], "weight": 600},
+      "body": {"family": "Aptos", "fallback": ["Arial"], "weight": 400},
+      "caption": {"family": "Aptos", "fallback": ["Arial"], "weight": 400},
+      "mono": {"family": "SF Mono", "fallback": ["Menlo", "monospace"], "weight": 400}
+    },
+    "spacing": {"xs": 0.016, "sm": 0.028, "md": 0.045, "lg": 0.065},
+    "radius": {"panel": 0.004},
+    "shadow_policy": "none"
+  },
+  "visual_grammar": {
+    "composition": {"symmetry": "medium", "asymmetry": "medium", "preferred_families": ["dominant_visual", "editorial", "layered", "sequence", "center_stage", "split"], "discouraged_families": ["radial"]},
+    "whitespace": "medium",
+    "visual_noise": "low",
+    "container": {"card_usage": "none", "preferred": ["open_regions", "figure_caption", "quiet_rules"], "discouraged": ["floating_cards", "glass_panels"]},
+    "hierarchy": {"headline_dominance": "high", "metric_scale": "large"},
+    "backgrounds": {"dominant": "light", "dark_slide_roles": ["transition"]}
+  },
+  "data_visualization": {
+    "charts": {"palette_mode": "semantic", "gridlines": "minimal", "legend": "direct_label", "three_d": false},
+    "tables": {"vertical_rules": false, "zebra_rows": false, "header_style": "quiet_fill"},
+    "diagrams": {"line_weight": "light", "arrow_style": "simple", "semantic_color_usage": "medium"}
+  },
+  "imagery": {
+    "photography": {"preferred": ["documentary", "experimental_setup"], "forbidden": ["generic_stock", "decorative_ai_art"]},
+    "generated_images": {"allowed_roles": ["concept_art"], "forbidden_roles": ["source_figure", "result_chart", "evidence", "experimental_setup"]}
+  },
+  "iconography": {"usage": "low", "style": "minimal_outline", "stroke_weight": 1.25},
+  "language": {"tone": ["precise", "evidence_led", "cautious"], "title_style": "assertion", "max_title_chars_zh": 30, "preferred_terms": {}, "forbidden_terms": ["证明了绝对", "革命性", "史无前例"]}
+}

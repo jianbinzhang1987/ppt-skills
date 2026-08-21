@@ -1,0 +1,71 @@
+{
+  "schema_version": "0.1.0",
+  "role_rules": {
+    "open": {"allowed_density": ["zero", "low"], "preferred_rhythm": ["anchor", "breathe"]},
+    "orient": {"allowed_density": ["low", "medium", "high"], "preferred_rhythm": ["anchor", "advance"]},
+    "frame": {"allowed_density": ["low", "medium"], "preferred_rhythm": ["breathe", "advance"]},
+    "claim": {"allowed_density": ["zero", "low", "medium"], "preferred_rhythm": ["anchor", "climax", "advance"]},
+    "evidence": {"allowed_density": ["low", "medium", "high"], "preferred_rhythm": ["advance", "dense", "anchor"]},
+    "explain": {"allowed_density": ["low", "medium", "high"], "preferred_rhythm": ["advance", "dense", "breathe"]},
+    "compare": {"allowed_density": ["medium", "high"], "preferred_rhythm": ["advance", "dense"]},
+    "explore": {"allowed_density": ["medium", "high"], "preferred_rhythm": ["advance", "dense"]},
+    "recommend": {"allowed_density": ["low", "medium"], "preferred_rhythm": ["climax", "anchor", "advance"]},
+    "decide": {"allowed_density": ["low", "medium"], "preferred_rhythm": ["anchor", "climax"]},
+    "act": {"allowed_density": ["low", "medium", "high"], "preferred_rhythm": ["advance", "anchor"]},
+    "transition": {"allowed_density": ["zero", "low"], "preferred_rhythm": ["pivot", "breathe"]},
+    "close": {"allowed_density": ["zero", "low"], "preferred_rhythm": ["breathe", "anchor"]},
+    "reference": {"allowed_density": ["medium", "high", "reference"], "preferred_rhythm": ["breathe", "dense"]}
+  },
+  "proof_family_rules": {
+    "quantitative": {
+      "allowed_expression_families": ["metric", "chart", "table", "matrix", "comparison", "statement"]
+    },
+    "relational": {
+      "allowed_expression_families": ["statement", "framework", "comparison", "matrix", "diagram", "flow", "timeline", "decision_summary", "product_hero", "table"]
+    },
+    "temporal": {
+      "allowed_expression_families": ["timeline", "flow", "diagram", "comparison", "statement", "table"]
+    },
+    "structural": {
+      "allowed_expression_families": ["diagram", "flow", "hierarchy", "network", "map", "comparison", "framework"]
+    },
+    "documentary": {
+      "allowed_expression_families": ["document", "annotated_figure", "screenshot", "photo", "table", "quote", "statement"]
+    },
+    "experiential": {
+      "allowed_expression_families": ["product_hero", "screenshot", "photo", "story", "quote", "statement", "mosaic"]
+    }
+  },
+  "delivery_rules": {
+    "live_stage": {
+      "max_dense_ratio": 0.30,
+      "requires_stage_intent": true,
+      "preferred_rhythm": ["anchor", "advance", "pivot", "climax", "breathe"]
+    },
+    "meeting": {
+      "max_dense_ratio": 0.50,
+      "requires_stage_intent": false,
+      "preferred_rhythm": ["anchor", "advance", "dense", "climax"]
+    },
+    "readable_deck": {
+      "max_dense_ratio": 0.60,
+      "requires_stage_intent": false,
+      "preferred_rhythm": ["anchor", "advance", "dense", "breathe"]
+    },
+    "document": {
+      "max_dense_ratio": 0.75,
+      "requires_stage_intent": false,
+      "preferred_rhythm": ["advance", "dense"]
+    },
+    "classroom": {
+      "max_dense_ratio": 0.40,
+      "requires_stage_intent": false,
+      "preferred_rhythm": ["anchor", "advance", "breathe", "dense"]
+    },
+    "hybrid": {
+      "max_dense_ratio": 0.50,
+      "requires_stage_intent": false,
+      "preferred_rhythm": ["anchor", "advance", "dense", "breathe"]
+    }
+  }
+}

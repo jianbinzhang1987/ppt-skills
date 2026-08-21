@@ -1,0 +1,41 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ppt-skills.local/schemas/brand-pack-catalog.schema.json",
+  "title": "Brand Pack Catalog",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "catalog_version", "entries"],
+  "properties": {
+    "schema_version": {"const": "0.1.0"},
+    "catalog_version": {"type": "string", "minLength": 1},
+    "entries": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "family", "pack_path", "status", "aliases", "tags", "use_cases", "delivery_modes", "intent", "origin"],
+        "properties": {
+          "id": {"type": "string", "pattern": "^[a-z0-9][a-z0-9._-]+$"},
+          "family": {"type": "string", "minLength": 1},
+          "pack_path": {"type": "string", "pattern": "^catalog/brand-packs/[A-Za-z0-9._-]+\\.json$"},
+          "status": {"enum": ["active", "experimental", "deprecated"]},
+          "aliases": {"type": "array", "uniqueItems": true, "items": {"type": "string", "minLength": 1}},
+          "tags": {"type": "array", "uniqueItems": true, "items": {"type": "string", "minLength": 1}},
+          "use_cases": {"type": "array", "uniqueItems": true, "items": {"type": "string", "minLength": 1}},
+          "delivery_modes": {"type": "array", "uniqueItems": true, "items": {"type": "string", "minLength": 1}},
+          "intent": {"type": "string", "minLength": 1},
+          "origin": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["type"],
+            "properties": {
+              "type": {"enum": ["validated_fixture", "curated", "reference_reviewed"]},
+              "source_ref": {"type": "string"}
+            }
+          }
+        }
+      }
+    }
+  }
+}

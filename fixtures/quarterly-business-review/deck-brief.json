@@ -1,0 +1,49 @@
+{
+  "schema_version": "0.1.0",
+  "deck_id": "qbr_2026q2_001",
+  "topic": {
+    "title": "2026 Q2 经营复盘与下半年行动",
+    "slug": "2026-q2-business-review",
+    "domain": "business_operations"
+  },
+  "audience": {
+    "primary": ["executive_team"],
+    "secondary": ["business_unit_leads", "finance"]
+  },
+  "objective": {
+    "primary": "decide",
+    "secondary": ["inform", "persuade"]
+  },
+  "decision": {
+    "required": true,
+    "question": "是否批准三项下半年纠偏行动及资源优先级？",
+    "recommendation": "approve_recovery_plan",
+    "asks": [
+      {"id": "approve_customer_retention_program", "label": "批准 90 天客户续费挽回计划", "action_ref": "action.retention_program"},
+      {"id": "approve_pricing_adjustment", "label": "批准中型客户续费价格与打包策略调整", "action_ref": "action.pricing_adjustment"},
+      {"id": "approve_platform_reliability_sprint", "label": "批准平台可靠性专项并解除工程容量阻塞", "action_ref": "action.reliability_sprint"}
+    ]
+  },
+  "delivery": {
+    "mode": "meeting",
+    "duration_minutes": 35,
+    "presenter_present": true,
+    "standalone_readability": "high"
+  },
+  "evidence": {
+    "fidelity": "strict",
+    "invented_data": "forbidden",
+    "citation_policy": "important_claims"
+  },
+  "brand": {
+    "pack_ref": "operating_review_v1",
+    "family": "operating_review"
+  },
+  "constraints": {
+    "target_slides": 10,
+    "max_slides": 12,
+    "appendix_allowed": true,
+    "aspect_ratio": "16:9",
+    "language": "zh-CN"
+  }
+}

@@ -1,0 +1,103 @@
+{
+  "schema_version": "0.1.0",
+  "id": "executive_consulting_v1",
+  "family": "executive_consulting",
+  "identity": {
+    "name": "Executive Consulting Neutral",
+    "logo_policy": {
+      "usage": "minimal",
+      "allowed_positions": ["bottom_right"]
+    }
+  },
+  "tokens": {
+    "colors": {
+      "brand_primary": "#153A5B",
+      "brand_accent": "#2C6E9B",
+      "text_primary": "#16181B",
+      "text_secondary": "#5D636B",
+      "surface": "#F7F8FA",
+      "line": "#D9DEE5",
+      "positive": "#2E6B4F",
+      "warning": "#A66A1F"
+    },
+    "typography": {
+      "display": {"family": "PingFang SC", "fallback": ["Microsoft YaHei", "Arial"], "weight": 700},
+      "title": {"family": "PingFang SC", "fallback": ["Microsoft YaHei", "Arial"], "weight": 600},
+      "body": {"family": "PingFang SC", "fallback": ["Microsoft YaHei", "Arial"], "weight": 400},
+      "caption": {"family": "PingFang SC", "fallback": ["Microsoft YaHei", "Arial"], "weight": 400}
+    },
+    "spacing": {
+      "xs": 0.02,
+      "sm": 0.035,
+      "md": 0.055,
+      "lg": 0.08
+    },
+    "radius": {
+      "panel": 0.008
+    },
+    "shadow_policy": "none"
+  },
+  "visual_grammar": {
+    "composition": {
+      "symmetry": "medium",
+      "asymmetry": "medium",
+      "preferred_families": ["dominant_visual", "editorial", "matrix", "center_stage", "sequence"],
+      "discouraged_families": ["radial"]
+    },
+    "whitespace": "medium",
+    "visual_noise": "low",
+    "container": {
+      "card_usage": "low",
+      "preferred": ["open_regions", "quiet_rules", "bands"],
+      "discouraged": ["floating_cards", "glass_panels"]
+    },
+    "hierarchy": {
+      "headline_dominance": "high",
+      "metric_scale": "large"
+    },
+    "backgrounds": {
+      "dominant": "light",
+      "dark_slide_roles": ["transition", "close"]
+    }
+  },
+  "data_visualization": {
+    "charts": {
+      "palette_mode": "semantic",
+      "gridlines": "minimal",
+      "legend": "direct_label",
+      "three_d": false
+    },
+    "tables": {
+      "vertical_rules": false,
+      "zebra_rows": false,
+      "header_style": "quiet_fill"
+    },
+    "diagrams": {
+      "line_weight": "light",
+      "arrow_style": "simple",
+      "semantic_color_usage": "low"
+    }
+  },
+  "imagery": {
+    "photography": {
+      "preferred": ["documentary", "natural_light", "contextual"],
+      "forbidden": ["generic_handshake", "exaggerated_ai_glow"]
+    },
+    "generated_images": {
+      "allowed_roles": ["atmosphere", "concept_art"],
+      "forbidden_roles": ["factual_chart", "source_evidence", "screenshot"]
+    }
+  },
+  "iconography": {
+    "usage": "low",
+    "style": "outline",
+    "stroke_weight": 1.5
+  },
+  "language": {
+    "tone": ["concise", "factual", "executive"],
+    "title_style": "assertion",
+    "max_title_chars_zh": 26,
+    "preferred_terms": {},
+    "forbidden_terms": ["赋能", "颠覆式", "史诗级"]
+  }
+}

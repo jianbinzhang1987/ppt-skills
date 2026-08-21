@@ -1,0 +1,68 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ppt-skills.local/schemas/region-layout-contract.schema.json",
+  "title": "Compiled Region Layout Contract",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "slide_id", "archetype_id", "family", "expression", "density", "rhythm_beat", "regions", "reading_order", "anchor", "constraints"],
+  "properties": {
+    "schema_version": {"const": "0.2.0"},
+    "slide_id": {"type": "string", "pattern": "^s[0-9]{2,}$"},
+    "archetype_id": {"type": "string", "minLength": 1},
+    "family": {"type": "string", "minLength": 1},
+    "expression": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "family"],
+      "properties": {
+        "id": {"type": "string"},
+        "family": {"type": "string"}
+      }
+    },
+    "density": {"enum": ["zero", "low", "medium", "high", "reference"]},
+    "rhythm_beat": {"enum": ["anchor", "advance", "dense", "breathe", "pivot", "climax"]},
+    "regions": {
+      "type": "object",
+      "minProperties": 1,
+      "additionalProperties": {"$ref": "#/$defs/compiledRegion"}
+    },
+    "reading_order": {"type": "array", "minItems": 1, "uniqueItems": true, "items": {"type": "string"}},
+    "anchor": {"type": "string"},
+    "constraints": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["collision_allowed", "overflow_strategy"],
+      "properties": {
+        "collision_allowed": {"type": "boolean"},
+        "minimum_gap": {"type": "number", "minimum": 0, "maximum": 1},
+        "overflow_strategy": {"enum": ["reflow_then_fail", "alternate_archetype_then_fail", "split_slide", "fail"]}
+      }
+    },
+    "compiler_metadata": {"type": "object"}
+  },
+  "$defs": {
+    "binding": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["type", "refs"],
+      "properties": {
+        "type": {"enum": ["claim", "expression", "proof", "sources", "actions", "brand", "none"]},
+        "refs": {"type": "array", "uniqueItems": true, "items": {"type": "string"}}
+      }
+    },
+    "compiledRegion": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["kind", "x", "y", "w", "h", "z", "binding"],
+      "properties": {
+        "kind": {"enum": ["headline", "primary", "secondary", "tertiary", "source", "brand"]},
+        "x": {"type": "number", "minimum": 0, "maximum": 1},
+        "y": {"type": "number", "minimum": 0, "maximum": 1},
+        "w": {"type": "number", "exclusiveMinimum": 0, "maximum": 1},
+        "h": {"type": "number", "exclusiveMinimum": 0, "maximum": 1},
+        "z": {"type": "integer", "minimum": 0},
+        "binding": {"$ref": "#/$defs/binding"}
+      }
+    }
+  }
+}

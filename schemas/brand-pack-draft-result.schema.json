@@ -1,0 +1,36 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ppt-skills.local/schemas/brand-pack-draft-result.schema.json",
+  "title": "Brand Pack Draft Result",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "status", "source", "missing_fields", "accepted_reference_signals", "review_required"],
+  "properties": {
+    "schema_version": {"const": "0.1.0"},
+    "status": {"enum": ["review_required", "candidate_ready", "rejected"]},
+    "source": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["deck_path", "deck_sha256"],
+      "properties": {
+        "deck_path": {"type": "string"},
+        "deck_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"}
+      }
+    },
+    "missing_fields": {"type": "array", "uniqueItems": true, "items": {"type": "string"}},
+    "accepted_reference_signals": {"type": "array", "uniqueItems": true, "items": {"type": "string"}},
+    "review_required": {"type": "boolean"},
+    "candidate": {"type": "object"},
+    "notes": {"type": "array", "items": {"type": "string"}}
+  },
+  "allOf": [
+    {
+      "if": {"properties": {"status": {"const": "candidate_ready"}}, "required": ["status"]},
+      "then": {"required": ["candidate"], "properties": {"review_required": {"const": false}, "missing_fields": {"maxItems": 0}}}
+    },
+    {
+      "if": {"properties": {"status": {"const": "review_required"}}, "required": ["status"]},
+      "then": {"properties": {"review_required": {"const": true}}}
+    }
+  ]
+}

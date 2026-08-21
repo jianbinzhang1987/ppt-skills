@@ -1,0 +1,215 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ppt-skills.local/schemas/matrix-contract.schema.json",
+  "title": "Compiled Comparison / Risk Matrix Contract",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "slide_id",
+    "expression_id",
+    "proof_id",
+    "matrix_kind",
+    "region_bindings",
+    "data_binding",
+    "layout",
+    "style",
+    "fidelity"
+  ],
+  "properties": {
+    "schema_version": {"const": "0.1.0"},
+    "slide_id": {"type": "string", "pattern": "^s[0-9]{2,}$"},
+    "expression_id": {"enum": ["comparison-matrix", "risk-matrix"]},
+    "proof_id": {"type": "string", "minLength": 1},
+    "matrix_kind": {"enum": ["weighted_scorecard", "capability_comparison", "segment_comparison", "before_after", "risk_matrix"]},
+    "region_bindings": {
+      "type": "object",
+      "minProperties": 1,
+      "additionalProperties": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["content"],
+        "properties": {
+          "content": {"type": "string", "minLength": 1},
+          "required": {"type": "boolean"}
+        }
+      }
+    },
+    "data_binding": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["mode", "proof_ref", "source_refs", "status"],
+      "properties": {
+        "mode": {"enum": ["comparison_model", "risk_model"]},
+        "proof_ref": {"type": "string", "minLength": 1},
+        "source_refs": {"type": "array", "uniqueItems": true, "items": {"type": "string"}},
+        "status": {"const": "resolved"}
+      }
+    },
+    "comparison": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["dimensions", "items"],
+      "properties": {
+        "dimensions": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["id", "label"],
+            "properties": {
+              "id": {"type": "string"},
+              "label": {"type": "string"},
+              "weight": {"type": "number"},
+              "direction": {"enum": ["higher_better", "lower_better", "neutral"]}
+            }
+          }
+        },
+        "items": {
+          "type": "array",
+          "minItems": 2,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["id", "label", "values", "emphasis"],
+            "properties": {
+              "id": {"type": "string"},
+              "label": {"type": "string"},
+              "values": {"type": "object", "minProperties": 1},
+              "emphasis": {"enum": ["primary", "normal", "secondary"]}
+            }
+          }
+        }
+      }
+    },
+    "risk": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["axes", "items"],
+      "properties": {
+        "axes": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["x", "y"],
+          "properties": {
+            "x": {"$ref": "#/$defs/axis"},
+            "y": {"$ref": "#/$defs/axis"}
+          }
+        },
+        "items": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["id", "label", "probability", "impact", "position"],
+            "properties": {
+              "id": {"type": "string"},
+              "label": {"type": "string"},
+              "probability": {"type": "integer"},
+              "impact": {"type": "integer"},
+              "position": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": ["x", "y"],
+                "properties": {
+                  "x": {"type": "number", "minimum": 0, "maximum": 1},
+                  "y": {"type": "number", "minimum": 0, "maximum": 1}
+                }
+              },
+              "mitigation": {"type": "string"},
+              "indicator": {"type": "string"},
+              "exit_condition": {"type": "string"},
+              "owner": {"type": "string"},
+              "status": {"enum": ["open", "mitigating", "accepted", "closed"]}
+            }
+          }
+        }
+      }
+    },
+    "layout": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["strategy"],
+      "properties": {
+        "strategy": {"enum": ["table_grid", "split_comparison", "risk_scatter"]},
+        "grid": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["target_region", "box", "label_column_width", "header_height"],
+          "properties": {
+            "target_region": {"type": "string"},
+            "box": {"$ref": "#/$defs/box"},
+            "label_column_width": {"type": "number", "minimum": 0, "maximum": 1},
+            "header_height": {"type": "number", "minimum": 0, "maximum": 1}
+          }
+        },
+        "split": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["item_region_map"],
+          "properties": {
+            "item_region_map": {"type": "object", "minProperties": 2, "additionalProperties": {"type": "string"}},
+            "dimension_region": {"type": "string"}
+          }
+        },
+        "risk_plot": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["target_region", "box"],
+          "properties": {
+            "target_region": {"type": "string"},
+            "box": {"$ref": "#/$defs/box"},
+            "mitigation_region": {"type": "string"}
+          }
+        }
+      }
+    },
+    "style": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["vertical_rules", "zebra_rows", "header_style", "semantic_color_usage"],
+      "properties": {
+        "vertical_rules": {"type": "boolean"},
+        "zebra_rows": {"type": "boolean"},
+        "header_style": {"type": "string"},
+        "semantic_color_usage": {"enum": ["low", "medium", "high"]}
+      }
+    },
+    "fidelity": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["preserve_dimensions", "preserve_items", "preserve_values", "allow_synthetic_items", "allow_synthetic_dimensions"],
+      "properties": {
+        "preserve_dimensions": {"const": true},
+        "preserve_items": {"const": true},
+        "preserve_values": {"const": true},
+        "allow_synthetic_items": {"const": false},
+        "allow_synthetic_dimensions": {"const": false}
+      }
+    }
+  },
+  "$defs": {
+    "box": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["x", "y", "w", "h"],
+      "properties": {
+        "x": {"type": "number", "minimum": 0, "maximum": 1},
+        "y": {"type": "number", "minimum": 0, "maximum": 1},
+        "w": {"type": "number", "exclusiveMinimum": 0, "maximum": 1},
+        "h": {"type": "number", "exclusiveMinimum": 0, "maximum": 1}
+      }
+    },
+    "axis": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["label", "scale_max"],
+      "properties": {
+        "label": {"type": "string"},
+        "scale_max": {"type": "integer", "minimum": 3, "maximum": 10}
+      }
+    }
+  }
+}

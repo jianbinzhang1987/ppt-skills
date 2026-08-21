@@ -1,0 +1,59 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ppt-skills.local/schemas/compiled-deck.schema.json",
+  "title": "Compiled Presentation Deck",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "deck_id", "brand_pack_ref", "build_status", "slides", "resolution_requests"],
+  "properties": {
+    "schema_version": {"const": "0.1.0"},
+    "deck_id": {"type": "string", "minLength": 1},
+    "brand_pack_ref": {"type": "string", "minLength": 1},
+    "build_status": {"enum": ["render_ready", "resolution_required", "failed"]},
+    "slides": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["slide_id", "order", "role", "claim", "expression", "readiness", "promotion_status", "region_layout", "internal_contract", "content_budget"],
+        "properties": {
+          "slide_id": {"type": "string", "pattern": "^s[0-9]{2,}$"},
+          "order": {"type": "integer", "minimum": 1},
+          "role": {"type": "string"},
+          "claim": {"type": ["object", "null"]},
+          "expression": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["id", "family", "composition_family", "composition_variant", "estimated_density"],
+            "properties": {
+              "id": {"type": "string"},
+              "family": {"type": "string"},
+              "composition_family": {"type": "string"},
+              "composition_variant": {"type": "string"},
+              "estimated_density": {"enum": ["zero", "low", "medium", "high", "reference"]}
+            }
+          },
+          "readiness": {"enum": ["contract_ready", "data_resolution_required", "source_resolution_required", "content_resolution_required"]},
+          "promotion_status": {"enum": ["not_required", "pending", "verified", "blocked"]},
+          "region_layout": {"type": "object"},
+          "internal_contract": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["compiler", "contract"],
+            "properties": {
+              "compiler": {"type": "string"},
+              "contract": {"type": "object"}
+            }
+          },
+          "content_budget": {"type": "object"},
+          "resolution_request_ids": {"type": "array", "uniqueItems": true, "items": {"type": "string"}},
+          "resolution_result_ids": {"type": "array", "uniqueItems": true, "items": {"type": "string"}}
+        }
+      }
+    },
+    "resolution_requests": {"type": "array", "items": {"type": "object"}},
+    "resolution_results": {"type": "array", "items": {"type": "object"}},
+    "diagnostics": {"type": "array", "items": {"type": "object"}}
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "schema_version": "0.1.0",
+  "deck_id": "academic_research_001",
+  "brand_pack_ref": "academic_research_v1",
+  "design_language": {"family": "academic_research", "variant": "assertion_evidence_talk"},
+  "canvas": {"aspect_ratio": "16:9", "dominant_background": "light", "section_dark_allowed": true},
+  "typography": {"title_mode": "assertion", "max_title_lines": 2, "body_density": "normal", "min_body_font_pt": 16},
+  "composition": {"asymmetry": "medium", "whitespace": "medium", "preferred_families": ["center_stage", "dominant_visual", "editorial", "layered", "sequence", "split"], "forbidden_families": ["radial"]},
+  "container": {"card_usage": "none", "border_usage": "low"},
+  "data_visualization": {"chart_system": "scientific_evidence", "direct_labels": "preferred", "gridlines": "minimal", "three_d": false},
+  "imagery": {"usage": "medium", "roles": ["source_figure", "experimental_setup"]},
+  "iconography": {"usage": "low", "system": "minimal_outline_1_25px"},
+  "source_policy": {"evidence_slide_required": true, "minimum_source_font_pt": 9},
+  "rhythm": {"max_consecutive_dense": 1, "target_breathe_ratio": 0.2, "beats": ["anchor", "advance", "breathe", "advance", "dense", "anchor", "dense", "advance", "climax", "breathe"]},
+  "repetition": {"max_same_composition_consecutive": 2, "controlled_diversity": true}
+}

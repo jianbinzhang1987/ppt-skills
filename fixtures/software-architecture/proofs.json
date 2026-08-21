@@ -1,0 +1,203 @@
+[
+  {
+    "id": "proof.system_context",
+    "mode": "direct",
+    "family": "structural",
+    "kind": "system",
+    "supports_claims": ["claim.s01"],
+    "source_refs": ["src.arch.inventory"],
+    "abstraction": {"model": "c4", "level": "system_context", "audience": ["cto", "architecture_board"]},
+    "entities": [
+      {"id": "customer", "label": "Customer", "kind": "person"},
+      {"id": "web_app", "label": "Web / App", "kind": "external_system"},
+      {"id": "trading_platform", "label": "Core Trading Platform", "kind": "software_system"},
+      {"id": "payment_partner", "label": "Payment Partner", "kind": "external_system"}
+    ],
+    "relationships": [
+      {"from": "customer", "to": "web_app", "kind": "uses", "direction": "forward"},
+      {"from": "web_app", "to": "trading_platform", "kind": "HTTPS API", "direction": "forward"},
+      {"from": "trading_platform", "to": "payment_partner", "kind": "payment_authorization", "direction": "forward"}
+    ],
+    "fidelity": {"source_grounded": true, "mode": "transform_with_constraints", "preserve_values": "not_applicable"},
+    "editability": "required",
+    "preferred_expressions": ["system_context_diagram"]
+  },
+  {
+    "id": "proof.bottleneck",
+    "mode": "direct",
+    "family": "quantitative",
+    "kind": "benchmark",
+    "supports_claims": ["claim.s02"],
+    "source_refs": ["src.arch.performance"],
+    "benchmark": {"type": "baseline", "label": "current production baseline"},
+    "uncertainty": {"level": "none", "basis": "observed"},
+    "fidelity": {"source_grounded": true, "mode": "derived", "preserve_values": "strict"},
+    "editability": "required",
+    "preferred_expressions": ["latency_breakdown", "error_hotspot"]
+  },
+  {
+    "id": "proof.current_architecture",
+    "mode": "direct",
+    "family": "structural",
+    "kind": "architecture",
+    "supports_claims": ["claim.s03"],
+    "source_refs": ["src.arch.inventory"],
+    "abstraction": {"model": "c4", "level": "container", "audience": ["cto", "architecture_board", "engineering_leads"]},
+    "entities": [
+      {"id": "web", "label": "Web / App", "kind": "client"},
+      {"id": "gateway", "label": "API Gateway", "kind": "container"},
+      {"id": "monolith", "label": "Trading Monolith", "kind": "container"},
+      {"id": "shared_db", "label": "Shared Database", "kind": "database"},
+      {"id": "partner", "label": "Payment Partner", "kind": "external_system"}
+    ],
+    "relationships": [
+      {"from": "web", "to": "gateway", "kind": "HTTPS", "direction": "forward"},
+      {"from": "gateway", "to": "monolith", "kind": "request", "direction": "forward"},
+      {"from": "monolith", "to": "shared_db", "kind": "read_write", "direction": "bidirectional"},
+      {"from": "monolith", "to": "partner", "kind": "payment_api", "direction": "forward"}
+    ],
+    "fidelity": {"source_grounded": true, "mode": "transform_with_constraints", "preserve_values": "not_applicable"},
+    "editability": "required",
+    "preferred_expressions": ["container_diagram"]
+  },
+  {
+    "id": "proof.architecture_principles",
+    "mode": "direct",
+    "family": "relational",
+    "kind": "priority",
+    "supports_claims": ["claim.s04"],
+    "source_refs": ["src.arch.principles", "src.arch.security"],
+    "framework_items": [
+      {"id": "isolate_failure_domains", "label": "故障域隔离", "priority": 1},
+      {"id": "preserve_transaction_integrity", "label": "交易一致性", "priority": 2},
+      {"id": "incremental_migration", "label": "渐进迁移", "priority": 3},
+      {"id": "explicit_trust_boundaries", "label": "明确安全边界", "priority": 4}
+    ],
+    "fidelity": {"source_grounded": true, "mode": "preserve_source", "preserve_values": "not_applicable"},
+    "editability": "preferred",
+    "preferred_expressions": ["architecture_principles_framework"]
+  },
+  {
+    "id": "proof.target_architecture",
+    "mode": "direct",
+    "family": "structural",
+    "kind": "architecture",
+    "supports_claims": ["claim.s05"],
+    "source_refs": ["src.arch.target", "src.arch.security"],
+    "abstraction": {"model": "c4", "level": "container", "audience": ["cto", "architecture_board", "engineering_leads"]},
+    "entities": [
+      {"id": "web", "label": "Web / App", "kind": "client"},
+      {"id": "gateway", "label": "API Gateway", "kind": "container", "group": "edge"},
+      {"id": "identity", "label": "Identity Service", "kind": "container", "group": "platform"},
+      {"id": "orders", "label": "Order Service", "kind": "container", "group": "trading"},
+      {"id": "payments", "label": "Payment Service", "kind": "container", "group": "trading"},
+      {"id": "event_bus", "label": "Event Bus", "kind": "infrastructure", "group": "platform"},
+      {"id": "order_db", "label": "Order DB", "kind": "database", "group": "trading"},
+      {"id": "payment_db", "label": "Payment DB", "kind": "database", "group": "trading"},
+      {"id": "partner", "label": "Payment Partner", "kind": "external_system"}
+    ],
+    "relationships": [
+      {"from": "web", "to": "gateway", "kind": "HTTPS", "direction": "forward"},
+      {"from": "gateway", "to": "identity", "kind": "auth", "direction": "forward"},
+      {"from": "gateway", "to": "orders", "kind": "order_request", "direction": "forward"},
+      {"from": "orders", "to": "order_db", "kind": "read_write", "direction": "bidirectional"},
+      {"from": "orders", "to": "payments", "kind": "payment_command", "direction": "forward"},
+      {"from": "payments", "to": "payment_db", "kind": "read_write", "direction": "bidirectional"},
+      {"from": "payments", "to": "partner", "kind": "payment_api", "direction": "forward"},
+      {"from": "orders", "to": "event_bus", "kind": "domain_event", "direction": "forward"},
+      {"from": "payments", "to": "event_bus", "kind": "domain_event", "direction": "forward"}
+    ],
+    "fidelity": {"source_grounded": true, "mode": "transform_with_constraints", "preserve_values": "not_applicable"},
+    "editability": "required",
+    "preferred_expressions": ["container_diagram", "trust_boundary_diagram"]
+  },
+  {
+    "id": "proof.checkout_sequence",
+    "mode": "direct",
+    "family": "temporal",
+    "kind": "sequence",
+    "supports_claims": ["claim.s06"],
+    "source_refs": ["src.arch.target"],
+    "abstraction": {"model": "sequence", "level": "critical_flow", "audience": ["architecture_board", "engineering_leads"]},
+    "entities": [
+      {"id": "client", "label": "Client", "kind": "actor"},
+      {"id": "gateway", "label": "Gateway", "kind": "container"},
+      {"id": "orders", "label": "Order Service", "kind": "container"},
+      {"id": "payments", "label": "Payment Service", "kind": "container"},
+      {"id": "partner", "label": "Payment Partner", "kind": "external_system"}
+    ],
+    "relationships": [
+      {"from": "client", "to": "gateway", "kind": "1 create order", "direction": "forward"},
+      {"from": "gateway", "to": "orders", "kind": "2 validate and create", "direction": "forward"},
+      {"from": "orders", "to": "payments", "kind": "3 authorize payment", "direction": "forward"},
+      {"from": "payments", "to": "partner", "kind": "4 partner authorization", "direction": "forward"},
+      {"from": "payments", "to": "orders", "kind": "5 payment result", "direction": "reverse"},
+      {"from": "orders", "to": "client", "kind": "6 order confirmed", "direction": "reverse"}
+    ],
+    "fidelity": {"source_grounded": true, "mode": "transform_with_constraints", "preserve_values": "not_applicable"},
+    "editability": "required",
+    "preferred_expressions": ["sequence_diagram"]
+  },
+  {
+    "id": "proof.architecture_comparison",
+    "mode": "synthesis",
+    "family": "relational",
+    "kind": "before_after",
+    "supports_claims": ["claim.s07"],
+    "evidence_refs": ["proof.current_architecture", "proof.target_architecture", "proof.architecture_principles"],
+    "comparison_model": {
+      "dimensions": [
+        {"id": "failure_domain", "label": "故障域", "direction": "lower_better"},
+        {"id": "ownership", "label": "所有权清晰度", "direction": "higher_better"},
+        {"id": "migration", "label": "渐进迁移能力", "direction": "higher_better"},
+        {"id": "component_count", "label": "组件数量", "direction": "lower_better"}
+      ],
+      "items": [
+        {"id": "current", "label": "当前架构", "values": {"failure_domain": "large", "ownership": "low", "migration": "low", "component_count": "low"}, "emphasis": "normal"},
+        {"id": "target", "label": "目标架构", "values": {"failure_domain": "small", "ownership": "high", "migration": "high", "component_count": "higher"}, "emphasis": "primary"}
+      ]
+    },
+    "fidelity": {"source_grounded": true, "mode": "derived", "preserve_values": "not_applicable"},
+    "editability": "required",
+    "preferred_expressions": ["before_after_architecture", "tradeoff_table"]
+  },
+  {
+    "id": "proof.prototype_benchmark",
+    "mode": "direct",
+    "family": "quantitative",
+    "kind": "benchmark",
+    "supports_claims": ["claim.s08"],
+    "source_refs": ["src.arch.prototype"],
+    "benchmark": {"type": "baseline", "label": "current production baseline"},
+    "uncertainty": {"level": "medium", "basis": "observed", "assumptions": ["prototype load profile approximates production mix"]},
+    "fidelity": {"source_grounded": true, "mode": "derived", "preserve_values": "strict"},
+    "editability": "required",
+    "preferred_expressions": ["benchmark_bar", "latency_distribution"]
+  },
+  {
+    "id": "proof.migration_plan",
+    "mode": "direct",
+    "family": "temporal",
+    "kind": "milestones",
+    "supports_claims": ["claim.s09"],
+    "source_refs": ["src.arch.migration"],
+    "temporal_items": [
+      {"id": "edge", "label": "Extract gateway and identity boundary", "order": 1, "phase": "Edge", "gate": true, "status": "planned"},
+      {"id": "services", "label": "Extract orders and payments services", "order": 2, "phase": "Core services", "gate": true, "status": "planned"},
+      {"id": "cutover", "label": "Cut over traffic and retire monolith paths", "order": 3, "phase": "Cutover", "gate": true, "status": "planned"}
+    ],
+    "fidelity": {"source_grounded": true, "mode": "preserve_source", "preserve_values": "strict"},
+    "editability": "required",
+    "preferred_expressions": ["migration_roadmap", "phase_gates"]
+  },
+  {
+    "id": "proof.architecture_decision",
+    "mode": "reference",
+    "family": "relational",
+    "kind": "priority",
+    "supports_claims": ["claim.s10"],
+    "evidence_refs": ["proof.target_architecture", "proof.prototype_benchmark", "proof.migration_plan"],
+    "fidelity": {"source_grounded": true, "mode": "derived", "preserve_values": "not_applicable"},
+    "editability": "preferred"
+  }
+]

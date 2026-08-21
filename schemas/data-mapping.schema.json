@@ -1,0 +1,68 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ppt-skills.local/schemas/data-mapping.schema.json",
+  "title": "Explicit Data Resolution Mapping",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "id", "request_id", "source_ref", "snapshot_id", "snapshot_sha256", "mapping_type"],
+  "properties": {
+    "schema_version": {"const": "0.1.0"},
+    "id": {"type": "string", "minLength": 1},
+    "request_id": {"type": "string", "minLength": 1},
+    "source_ref": {"type": "string", "minLength": 1},
+    "snapshot_id": {"type": "string", "minLength": 1},
+    "snapshot_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+    "mapping_type": {"enum": ["metric_cell", "chart_table"]},
+    "metric": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["value_cell"],
+      "properties": {
+        "value_cell": {"type": "string", "pattern": "^[A-Z]+[1-9][0-9]*$"},
+        "unit": {"type": "string"},
+        "unit_cell": {"type": "string", "pattern": "^[A-Z]+[1-9][0-9]*$"},
+        "label": {"type": "string"},
+        "label_cell": {"type": "string", "pattern": "^[A-Z]+[1-9][0-9]*$"},
+        "benchmark_value_cell": {"type": "string", "pattern": "^[A-Z]+[1-9][0-9]*$"},
+        "benchmark_label": {"type": "string"}
+      }
+    },
+    "chart": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["data_start_row", "data_end_row", "category_column", "series"],
+      "properties": {
+        "data_start_row": {"type": "integer", "minimum": 1},
+        "data_end_row": {"type": "integer", "minimum": 1},
+        "category_column": {"type": "string", "pattern": "^[A-Z]+$"},
+        "series": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["id", "label", "value_column"],
+            "properties": {
+              "id": {"type": "string", "minLength": 1},
+              "label": {"type": "string", "minLength": 1},
+              "role": {"type": "string"},
+              "value_column": {"type": "string", "pattern": "^[A-Z]+$"},
+              "lower_column": {"type": "string", "pattern": "^[A-Z]+$"},
+              "upper_column": {"type": "string", "pattern": "^[A-Z]+$"}
+            }
+          }
+        }
+      }
+    }
+  },
+  "allOf": [
+    {
+      "if": {"properties": {"mapping_type": {"const": "metric_cell"}}, "required": ["mapping_type"]},
+      "then": {"required": ["metric"]}
+    },
+    {
+      "if": {"properties": {"mapping_type": {"const": "chart_table"}}, "required": ["mapping_type"]},
+      "then": {"required": ["chart"]}
+    }
+  ]
+}

@@ -1,0 +1,106 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ppt-skills.local/schemas/metric-contract.schema.json",
+  "title": "Compiled Hero Metric Contract",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "slide_id", "target_region", "expression_id", "proof_id", "metric_kind", "data_binding", "uncertainty", "layout", "style", "fidelity"],
+  "properties": {
+    "schema_version": {"const": "0.1.0"},
+    "slide_id": {"type": "string", "pattern": "^s[0-9]{2,}$"},
+    "target_region": {"const": "primary"},
+    "expression_id": {"const": "hero-metric"},
+    "proof_id": {"type": "string", "minLength": 1},
+    "metric_kind": {"enum": ["effect_size", "benchmark"]},
+    "data_binding": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["mode", "proof_ref", "source_refs", "status"],
+      "properties": {
+        "mode": {"enum": ["statistics", "proof_ref"]},
+        "proof_ref": {"type": "string", "minLength": 1},
+        "source_refs": {"type": "array", "uniqueItems": true, "items": {"type": "string"}},
+        "status": {"enum": ["resolved", "semantic_only"]}
+      }
+    },
+    "value": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["value"],
+      "properties": {
+        "value": {"type": "number"},
+        "unit": {"type": "string"}
+      }
+    },
+    "benchmark": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "type": {"type": "string"},
+        "label": {"type": "string"},
+        "value": {}
+      }
+    },
+    "uncertainty": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["level", "representation", "required"],
+      "properties": {
+        "level": {"enum": ["none", "low", "medium", "high"]},
+        "representation": {"enum": ["none", "interval", "note"]},
+        "required": {"type": "boolean"},
+        "confidence_interval": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["lower", "upper", "level"],
+          "properties": {
+            "lower": {"type": "number"},
+            "upper": {"type": "number"},
+            "level": {"type": "number", "exclusiveMinimum": 0, "maximum": 1}
+          }
+        }
+      }
+    },
+    "layout": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["value_box", "support_box"],
+      "properties": {
+        "value_box": {"$ref": "#/$defs/box"},
+        "support_box": {"$ref": "#/$defs/box"},
+        "interval_box": {"$ref": "#/$defs/box"}
+      }
+    },
+    "style": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["metric_scale", "label_mode"],
+      "properties": {
+        "metric_scale": {"enum": ["normal", "large", "hero"]},
+        "label_mode": {"enum": ["benchmark", "statistical", "minimal"]}
+      }
+    },
+    "fidelity": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["preserve_values", "allow_synthetic_value"],
+      "properties": {
+        "preserve_values": {"enum": ["strict", "normal", "not_applicable"]},
+        "allow_synthetic_value": {"const": false}
+      }
+    }
+  },
+  "$defs": {
+    "box": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["x", "y", "w", "h"],
+      "properties": {
+        "x": {"type": "number", "minimum": 0, "maximum": 1},
+        "y": {"type": "number", "minimum": 0, "maximum": 1},
+        "w": {"type": "number", "exclusiveMinimum": 0, "maximum": 1},
+        "h": {"type": "number", "exclusiveMinimum": 0, "maximum": 1}
+      }
+    }
+  }
+}

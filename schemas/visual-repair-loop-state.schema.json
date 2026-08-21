@@ -1,0 +1,36 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ppt-skills.local/schemas/visual-repair-loop-state.schema.json",
+  "title": "Visual Repair Loop State",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "deck_id", "status", "max_iterations", "minimum_score", "iterations"],
+  "properties": {
+    "schema_version": {"const": "0.1.0"},
+    "deck_id": {"type": "string", "minLength": 1},
+    "status": {"enum": ["active", "completed", "manual_review", "environment_blocked"]},
+    "max_iterations": {"type": "integer", "minimum": 1, "maximum": 10},
+    "minimum_score": {"type": "number", "minimum": 0, "maximum": 100},
+    "stop_reason": {"type": "string"},
+    "iterations": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["iteration", "critic_status", "score", "diagnostic_fingerprints", "cleared", "added", "plan_status", "actions_count"],
+        "properties": {
+          "iteration": {"type": "integer", "minimum": 1},
+          "critic_status": {"enum": ["pass", "pass_with_warnings", "repair_required", "failed", "environment_blocked"]},
+          "score": {"type": "number", "minimum": 0, "maximum": 100},
+          "score_delta": {"type": "number"},
+          "diagnostic_fingerprints": {"type": "array", "uniqueItems": true, "items": {"type": "string"}},
+          "cleared": {"type": "array", "uniqueItems": true, "items": {"type": "string"}},
+          "added": {"type": "array", "uniqueItems": true, "items": {"type": "string"}},
+          "plan_status": {"enum": ["no_repair_needed", "repair_required", "manual_review", "environment_blocked"]},
+          "actions_count": {"type": "integer", "minimum": 0}
+        }
+      }
+    }
+  }
+}

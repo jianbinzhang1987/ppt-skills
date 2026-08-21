@@ -1,0 +1,136 @@
+[
+  {
+    "id": "proof.latency_problem",
+    "mode": "direct",
+    "family": "quantitative",
+    "kind": "benchmark",
+    "supports_claims": ["claim.s02"],
+    "source_refs": ["src.benchmark.latency"],
+    "data": {"metric": "cloud_round_trip_latency", "comparison": "local_vs_cloud"},
+    "benchmark": {"type": "baseline", "label": "cloud workflow baseline"},
+    "uncertainty": {"level": "low", "basis": "observed"},
+    "fidelity": {"source_grounded": true, "mode": "derived", "preserve_values": "strict"},
+    "editability": "required",
+    "preferred_expressions": ["latency_comparison", "hero_metric"],
+    "forbidden_expressions": ["generic_cards"]
+  },
+  {
+    "id": "proof.product_artifact",
+    "mode": "direct",
+    "family": "experiential",
+    "kind": "artifact",
+    "supports_claims": ["claim.s04"],
+    "source_refs": ["src.product.brief", "src.product.renders"],
+    "fidelity": {
+      "source_grounded": true,
+      "mode": "preserve_source",
+      "preserve_values": "not_applicable",
+      "allowed_transform": ["crop", "mask", "background_removal"],
+      "forbidden_transform": ["alter_product_geometry", "invent_ports"]
+    },
+    "editability": "not_required",
+    "preferred_expressions": ["product_hero", "product_macro"]
+  },
+  {
+    "id": "proof.architecture",
+    "mode": "direct",
+    "family": "structural",
+    "kind": "mechanism",
+    "supports_claims": ["claim.s05"],
+    "source_refs": ["src.architecture"],
+    "entities": [
+      {"id": "input", "label": "User input", "kind": "input"},
+      {"id": "local_runtime", "label": "Local runtime", "kind": "runtime"},
+      {"id": "accelerator", "label": "On-device accelerator", "kind": "compute"},
+      {"id": "response", "label": "Validated response", "kind": "output"}
+    ],
+    "relationships": [
+      {"from": "input", "to": "local_runtime", "kind": "request", "direction": "forward"},
+      {"from": "local_runtime", "to": "accelerator", "kind": "inference", "direction": "forward"},
+      {"from": "accelerator", "to": "response", "kind": "result", "direction": "forward"}
+    ],
+    "abstraction": {"model": "product_runtime", "level": "mechanism", "audience": ["customers", "developers"]},
+    "fidelity": {"source_grounded": true, "mode": "transform_with_constraints", "preserve_values": "not_applicable"},
+    "editability": "required",
+    "preferred_expressions": ["mechanism_diagram", "layered_exploded_view"]
+  },
+  {
+    "id": "proof.performance",
+    "mode": "direct",
+    "family": "quantitative",
+    "kind": "benchmark",
+    "supports_claims": ["claim.s06"],
+    "source_refs": ["src.benchmark.latency"],
+    "data": {"metric": "validated_task_response", "comparison": "nova_one_vs_cloud_baseline"},
+    "benchmark": {"type": "baseline", "label": "validated cloud baseline"},
+    "uncertainty": {"level": "low", "basis": "observed"},
+    "fidelity": {"source_grounded": true, "mode": "derived", "preserve_values": "strict"},
+    "editability": "required",
+    "preferred_expressions": ["hero_metric", "benchmark_bar"]
+  },
+  {
+    "id": "proof.demo",
+    "mode": "direct",
+    "family": "experiential",
+    "kind": "demo",
+    "supports_claims": ["claim.s07"],
+    "source_refs": ["src.demo.runbook", "src.demo.capture"],
+    "fidelity": {"source_grounded": true, "mode": "preserve_source", "preserve_values": "not_applicable"},
+    "editability": "not_required",
+    "preferred_expressions": ["live_demo", "screenshot_sequence"]
+  },
+  {
+    "id": "proof.competitive",
+    "mode": "direct",
+    "family": "relational",
+    "kind": "comparison",
+    "supports_claims": ["claim.s08"],
+    "source_refs": ["src.competitive.matrix"],
+    "data": {"comparison_dimensions": ["latency", "privacy", "offline_capability", "developer_access"]},
+    "comparison_model": {
+      "dimensions": [
+        {"id": "latency", "label": "响应延迟", "direction": "lower_better"},
+        {"id": "privacy", "label": "隐私", "direction": "higher_better"},
+        {"id": "offline", "label": "离线能力", "direction": "higher_better"},
+        {"id": "developer", "label": "开发开放性", "direction": "higher_better"}
+      ],
+      "items": [
+        {"id": "nova_one", "label": "Nova One", "values": {"latency": "low", "privacy": "high", "offline": "full", "developer": "open"}, "emphasis": "primary"},
+        {"id": "cloud_ai", "label": "Cloud AI device", "values": {"latency": "network-dependent", "privacy": "medium", "offline": "limited", "developer": "medium"}, "emphasis": "normal"},
+        {"id": "mobile_npu", "label": "Mobile NPU baseline", "values": {"latency": "low", "privacy": "high", "offline": "partial", "developer": "limited"}, "emphasis": "normal"}
+      ]
+    },
+    "fidelity": {"source_grounded": true, "mode": "derived", "preserve_values": "strict"},
+    "editability": "required",
+    "preferred_expressions": ["feature_comparison", "competitive_matrix"],
+    "forbidden_expressions": ["radar_chart"]
+  },
+  {
+    "id": "proof.rollout",
+    "mode": "direct",
+    "family": "temporal",
+    "kind": "milestones",
+    "supports_claims": ["claim.s09"],
+    "source_refs": ["src.launch.plan"],
+    "time": {"period": "launch_window", "lookback_periods": 0, "compare_to": []},
+    "temporal_items": [
+      {"id": "announce", "label": "Product announcement", "order": 1, "phase": "Reveal", "gate": false, "status": "planned"},
+      {"id": "developer", "label": "Developer access opens", "order": 2, "phase": "Developer", "gate": true, "status": "planned"},
+      {"id": "availability", "label": "General availability", "order": 3, "phase": "Launch", "gate": true, "status": "planned"}
+    ],
+    "fidelity": {"source_grounded": true, "mode": "derived", "preserve_values": "strict"},
+    "editability": "required",
+    "preferred_expressions": ["launch_timeline", "availability_sequence"]
+  },
+  {
+    "id": "proof.launch_synthesis",
+    "mode": "synthesis",
+    "family": "relational",
+    "kind": "positioning",
+    "supports_claims": ["claim.s01", "claim.s10"],
+    "evidence_refs": ["proof.product_artifact", "proof.performance", "proof.demo", "proof.rollout"],
+    "fidelity": {"source_grounded": true, "mode": "derived", "preserve_values": "not_applicable"},
+    "editability": "preferred",
+    "preferred_expressions": ["product_hero", "launch_summary"]
+  }
+]

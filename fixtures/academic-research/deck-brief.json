@@ -1,0 +1,11 @@
+{
+  "schema_version": "0.1.0",
+  "deck_id": "academic_research_001",
+  "topic": {"title": "EdgePlan：端侧规划对任务完成效率的影响", "slug": "edgeplan-research-talk", "domain": "academic_research"},
+  "audience": {"primary": ["researchers"], "secondary": ["graduate_students", "industry_researchers"]},
+  "objective": {"primary": "inform", "secondary": ["teach", "persuade"]},
+  "delivery": {"mode": "live_stage", "duration_minutes": 15, "presenter_present": true, "standalone_readability": "medium"},
+  "evidence": {"fidelity": "strict", "invented_data": "forbidden", "citation_policy": "all_external_claims"},
+  "brand": {"pack_ref": "academic_research_v1", "family": "academic_research"},
+  "constraints": {"target_slides": 10, "max_slides": 11, "appendix_allowed": true, "aspect_ratio": "16:9", "language": "zh-CN"}
+}

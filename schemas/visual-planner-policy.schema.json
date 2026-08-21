@@ -1,0 +1,41 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ppt-skills.local/schemas/visual-planner-policy.schema.json",
+  "title": "Visual Planner Policy",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "policy_version", "preferred_rank", "discouraged_penalty", "unlisted_penalty", "asymmetry", "whitespace"],
+  "properties": {
+    "schema_version": {"const": "0.1.0"},
+    "policy_version": {"type": "string", "minLength": 1},
+    "preferred_rank": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["max_bonus", "min_bonus"],
+      "properties": {
+        "max_bonus": {"type": "number", "minimum": 0, "maximum": 1},
+        "min_bonus": {"type": "number", "minimum": 0, "maximum": 1}
+      }
+    },
+    "discouraged_penalty": {"type": "number", "minimum": 0, "maximum": 1},
+    "unlisted_penalty": {"type": "number", "minimum": 0, "maximum": 1},
+    "asymmetry": {"$ref": "#/$defs/affinityMap"},
+    "whitespace": {"$ref": "#/$defs/affinityMap"}
+  },
+  "$defs": {
+    "affinityMap": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["prefer", "avoid", "bonus", "penalty"],
+        "properties": {
+          "prefer": {"type": "array", "uniqueItems": true, "items": {"type": "string"}},
+          "avoid": {"type": "array", "uniqueItems": true, "items": {"type": "string"}},
+          "bonus": {"type": "number", "minimum": 0, "maximum": 1},
+          "penalty": {"type": "number", "minimum": 0, "maximum": 1}
+        }
+      }
+    }
+  }
+}

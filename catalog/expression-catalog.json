@@ -1,0 +1,504 @@
+{
+  "schema_version": "0.1.0",
+  "catalog_version": "0.1.0",
+  "expressions": [
+    {
+      "id": "stage-statement",
+      "family": "statement",
+      "intent": "Low-density statement, question, conclusion, or pivot with a single dominant verbal message.",
+      "aliases": ["cinematic_opening_statement", "question_pivot", "research_question_open", "research_conclusion"],
+      "compatibility": {
+        "roles": ["open", "claim", "transition", "close"],
+        "proof_families": ["relational"],
+        "proof_kinds": ["positioning"],
+        "delivery_modes": ["live_stage", "meeting", "classroom", "hybrid"],
+        "densities": ["zero", "low"],
+        "rhythm_beats": ["anchor", "pivot", "climax", "breathe"],
+        "requires_proof": false,
+        "supports_multiple_proofs": false
+      },
+      "composition_candidates": [
+        {"family": "center_stage", "variant": "single_statement", "priority": 1.0},
+        {"family": "full_bleed", "variant": "statement_over_atmosphere", "priority": 0.92, "requires_visual_support": true, "compatible_roles": ["open", "claim", "close"]}
+      ],
+      "capabilities": {"editability": "native", "stage_readiness": "high", "source_fidelity": "medium", "supports_annotations": false, "supports_uncertainty": false, "supports_progressive_reveal": true},
+      "base_rendering_risk": 0.08,
+      "tags": ["statement", "stage", "pivot", "conclusion"]
+    },
+    {
+      "id": "executive-summary",
+      "family": "statement",
+      "intent": "Compact management summary that combines status, implication, and a concise headline.",
+      "aliases": ["executive_summary_with_status"],
+      "compatibility": {
+        "roles": ["orient"],
+        "proof_families": ["relational"],
+        "proof_kinds": ["positioning"],
+        "delivery_modes": ["meeting", "readable_deck", "document", "hybrid"],
+        "densities": ["low", "medium"],
+        "rhythm_beats": ["anchor", "advance"],
+        "requires_proof": true,
+        "supports_multiple_proofs": true
+      },
+      "composition_candidates": [
+        {"family": "center_stage", "variant": "executive_summary", "priority": 1.0},
+        {"family": "editorial", "variant": "summary_with_status_rail", "priority": 0.88}
+      ],
+      "capabilities": {"editability": "native", "stage_readiness": "medium", "source_fidelity": "high", "supports_annotations": true, "supports_uncertainty": true, "supports_progressive_reveal": false},
+      "base_rendering_risk": 0.10,
+      "tags": ["executive", "summary", "status"]
+    },
+    {
+      "id": "executive-answer",
+      "family": "decision_summary",
+      "intent": "Lead with the management answer before exposing the supporting evidence chain.",
+      "aliases": ["executive_answer"],
+      "compatibility": {
+        "roles": ["orient"],
+        "proof_families": ["relational"],
+        "proof_kinds": ["priority"],
+        "delivery_modes": ["meeting", "readable_deck", "hybrid"],
+        "densities": ["low"],
+        "rhythm_beats": ["anchor"],
+        "requires_proof": true,
+        "supports_multiple_proofs": true
+      },
+      "composition_candidates": [
+        {"family": "center_stage", "variant": "executive_answer", "priority": 1.0}
+      ],
+      "capabilities": {"editability": "native", "stage_readiness": "medium", "source_fidelity": "high", "supports_annotations": true, "supports_uncertainty": true, "supports_progressive_reveal": false},
+      "base_rendering_risk": 0.08,
+      "tags": ["executive", "answer", "summary"]
+    },
+    {
+      "id": "recommendation-summary",
+      "family": "decision_summary",
+      "intent": "Synthesize comparison evidence into a single recommended option or course of action.",
+      "aliases": ["recommendation_stage"],
+      "compatibility": {
+        "roles": ["recommend"],
+        "proof_families": ["relational"],
+        "proof_kinds": ["comparison"],
+        "delivery_modes": ["meeting", "readable_deck", "hybrid"],
+        "densities": ["low", "medium"],
+        "rhythm_beats": ["climax", "anchor"],
+        "requires_proof": true,
+        "supports_multiple_proofs": true
+      },
+      "composition_candidates": [
+        {"family": "center_stage", "variant": "recommendation_stage", "priority": 1.0},
+        {"family": "editorial", "variant": "recommendation_with_evidence_rail", "priority": 0.78}
+      ],
+      "capabilities": {"editability": "native", "stage_readiness": "high", "source_fidelity": "high", "supports_annotations": true, "supports_uncertainty": true, "supports_progressive_reveal": true},
+      "base_rendering_risk": 0.10,
+      "tags": ["recommendation", "synthesis"]
+    },
+    {
+      "id": "decision-ask",
+      "family": "decision_summary",
+      "intent": "Present the explicit decision request, authorization, or approval gate after the evidence has been established.",
+      "aliases": ["board_decision_ask", "qbr_decision_ask", "architecture_decision_ask"],
+      "compatibility": {
+        "roles": ["decide"],
+        "proof_families": ["relational"],
+        "proof_kinds": ["priority", "positioning", "comparison"],
+        "delivery_modes": ["meeting", "readable_deck", "hybrid"],
+        "densities": ["low", "medium"],
+        "rhythm_beats": ["anchor", "climax"],
+        "requires_proof": true,
+        "supports_multiple_proofs": true
+      },
+      "composition_candidates": [
+        {"family": "center_stage", "variant": "decision_ask", "priority": 1.0}
+      ],
+      "capabilities": {"editability": "native", "stage_readiness": "high", "source_fidelity": "high", "supports_annotations": true, "supports_uncertainty": true, "supports_progressive_reveal": true},
+      "base_rendering_risk": 0.08,
+      "tags": ["decision", "approval", "authorization"]
+    },
+    {
+      "id": "trend-chart",
+      "family": "chart",
+      "intent": "Show a measured quantity changing over time, optionally segmented or compared with a target.",
+      "aliases": ["line_trend_actual_vs_target", "retention_trend_by_segment"],
+      "compatibility": {
+        "roles": ["evidence"],
+        "proof_families": ["quantitative"],
+        "proof_kinds": ["trend"],
+        "delivery_modes": ["meeting", "readable_deck", "document", "classroom", "hybrid"],
+        "densities": ["medium", "high"],
+        "rhythm_beats": ["dense", "advance"],
+        "requires_proof": true,
+        "supports_multiple_proofs": false
+      },
+      "composition_candidates": [
+        {"family": "dominant_visual", "variant": "headline_chart_annotation", "priority": 1.0},
+        {"family": "asymmetric_split", "variant": "chart_with_implication", "priority": 0.82}
+      ],
+      "capabilities": {"editability": "native", "stage_readiness": "medium", "source_fidelity": "high", "supports_annotations": true, "supports_uncertainty": true, "supports_progressive_reveal": false},
+      "base_rendering_risk": 0.14,
+      "tags": ["trend", "time-series", "target"]
+    },
+    {
+      "id": "forecast-chart",
+      "family": "chart",
+      "intent": "Show forecast trajectories, market outlook, or scenario-based quantitative futures with explicit uncertainty.",
+      "aliases": ["market_opportunity_scenario", "scenario_return_chart", "h2_scenario_forecast"],
+      "compatibility": {
+        "roles": ["evidence"],
+        "proof_families": ["quantitative"],
+        "proof_kinds": ["forecast"],
+        "delivery_modes": ["meeting", "readable_deck", "document", "hybrid"],
+        "densities": ["medium", "high"],
+        "rhythm_beats": ["advance", "dense"],
+        "requires_proof": true,
+        "supports_multiple_proofs": false
+      },
+      "composition_candidates": [
+        {"family": "dominant_visual", "variant": "scenario_chart", "priority": 0.94},
+        {"family": "asymmetric_split", "variant": "forecast_with_market_context", "priority": 1.0}
+      ],
+      "capabilities": {"editability": "native", "stage_readiness": "medium", "source_fidelity": "high", "supports_annotations": true, "supports_uncertainty": true, "supports_progressive_reveal": false},
+      "base_rendering_risk": 0.18,
+      "tags": ["forecast", "scenario", "outlook"]
+    },
+    {
+      "id": "benchmark-chart",
+      "family": "chart",
+      "intent": "Compare measured performance with a baseline, target, peer, or reference system.",
+      "aliases": ["latency_actual_vs_cloud", "critical_path_bottleneck", "prototype_benchmark"],
+      "compatibility": {
+        "roles": ["evidence"],
+        "proof_families": ["quantitative"],
+        "proof_kinds": ["benchmark"],
+        "delivery_modes": ["live_stage", "meeting", "readable_deck", "document", "hybrid"],
+        "densities": ["low", "medium", "high"],
+        "rhythm_beats": ["anchor", "advance", "dense"],
+        "requires_proof": true,
+        "supports_multiple_proofs": false
+      },
+      "composition_candidates": [
+        {"family": "dominant_visual", "variant": "benchmark_chart", "priority": 1.0},
+        {"family": "center_stage", "variant": "single_benchmark", "priority": 0.78}
+      ],
+      "capabilities": {"editability": "native", "stage_readiness": "high", "source_fidelity": "high", "supports_annotations": true, "supports_uncertainty": false, "supports_progressive_reveal": true},
+      "base_rendering_risk": 0.12,
+      "tags": ["benchmark", "baseline", "performance"]
+    },
+    {
+      "id": "variance-chart",
+      "family": "chart",
+      "intent": "Explain actual-versus-target or actual-versus-plan variance and major contributors.",
+      "aliases": ["revenue_variance_waterfall"],
+      "compatibility": {
+        "roles": ["evidence"],
+        "proof_families": ["quantitative"],
+        "proof_kinds": ["variance"],
+        "delivery_modes": ["meeting", "readable_deck", "document", "hybrid"],
+        "densities": ["high"],
+        "rhythm_beats": ["dense"],
+        "requires_proof": true,
+        "supports_multiple_proofs": false
+      },
+      "composition_candidates": [
+        {"family": "dominant_visual", "variant": "waterfall_with_driver_notes", "priority": 1.0}
+      ],
+      "capabilities": {"editability": "native", "stage_readiness": "low", "source_fidelity": "high", "supports_annotations": true, "supports_uncertainty": false, "supports_progressive_reveal": false},
+      "base_rendering_risk": 0.16,
+      "tags": ["variance", "waterfall", "target"]
+    },
+    {
+      "id": "association-chart",
+      "family": "chart",
+      "intent": "Show correlation or modeled association while preserving interval or uncertainty information.",
+      "aliases": ["association_with_interval"],
+      "compatibility": {
+        "roles": ["evidence"],
+        "proof_families": ["quantitative"],
+        "proof_kinds": ["correlation"],
+        "delivery_modes": ["live_stage", "classroom", "readable_deck", "document"],
+        "densities": ["high"],
+        "rhythm_beats": ["dense"],
+        "requires_proof": true,
+        "supports_multiple_proofs": false
+      },
+      "composition_candidates": [
+        {"family": "dominant_visual", "variant": "association_with_interval", "priority": 1.0}
+      ],
+      "capabilities": {"editability": "native", "stage_readiness": "medium", "source_fidelity": "preserve_source", "supports_annotations": true, "supports_uncertainty": true, "supports_progressive_reveal": false},
+      "base_rendering_risk": 0.18,
+      "tags": ["correlation", "interval", "research"]
+    },
+    {
+      "id": "hero-metric",
+      "family": "metric",
+      "intent": "Make one benchmark or effect size the dominant visual anchor, optionally with interval or compact context.",
+      "aliases": ["hero_benchmark_metric", "effect_size_with_ci"],
+      "compatibility": {
+        "roles": ["evidence"],
+        "proof_families": ["quantitative"],
+        "proof_kinds": ["benchmark", "metric"],
+        "delivery_modes": ["live_stage", "classroom", "hybrid"],
+        "densities": ["low"],
+        "rhythm_beats": ["anchor", "climax"],
+        "requires_proof": true,
+        "supports_multiple_proofs": false
+      },
+      "composition_candidates": [
+        {"family": "center_stage", "variant": "hero_metric", "priority": 1.0}
+      ],
+      "capabilities": {"editability": "native", "stage_readiness": "high", "source_fidelity": "high", "supports_annotations": true, "supports_uncertainty": true, "supports_progressive_reveal": true},
+      "base_rendering_risk": 0.06,
+      "tags": ["metric", "hero", "benchmark", "effect-size"]
+    },
+    {
+      "id": "evaluation-framework",
+      "family": "framework",
+      "intent": "Present a small set of criteria, principles, priorities, or evaluation dimensions before applying them.",
+      "aliases": ["four_criteria_evaluation_framework", "architecture_principles", "recovery_priority_stack"],
+      "compatibility": {
+        "roles": ["frame", "recommend"],
+        "proof_families": ["relational"],
+        "proof_kinds": ["priority"],
+        "delivery_modes": ["meeting", "readable_deck", "document", "hybrid"],
+        "densities": ["low", "medium"],
+        "rhythm_beats": ["breathe", "advance", "climax"],
+        "requires_proof": true,
+        "supports_multiple_proofs": true
+      },
+      "composition_candidates": [
+        {"family": "editorial", "variant": "open_framework", "priority": 1.0},
+        {"family": "grid", "variant": "criteria_grid", "priority": 0.72}
+      ],
+      "capabilities": {"editability": "native", "stage_readiness": "medium", "source_fidelity": "high", "supports_annotations": true, "supports_uncertainty": false, "supports_progressive_reveal": true},
+      "base_rendering_risk": 0.10,
+      "tags": ["framework", "criteria", "principles", "priority"]
+    },
+    {
+      "id": "comparison-matrix",
+      "family": "comparison",
+      "intent": "Compare options, segments, competitors, or before/after states across multiple criteria.",
+      "aliases": ["weighted_option_score_matrix", "segment_performance_matrix", "competitive_capability_matrix", "architecture_before_after"],
+      "compatibility": {
+        "roles": ["compare"],
+        "proof_families": ["relational"],
+        "proof_kinds": ["tradeoff", "comparison", "before_after"],
+        "delivery_modes": ["live_stage", "meeting", "readable_deck", "document", "hybrid"],
+        "densities": ["medium", "high"],
+        "rhythm_beats": ["advance", "dense"],
+        "requires_proof": true,
+        "supports_multiple_proofs": true
+      },
+      "composition_candidates": [
+        {"family": "matrix", "variant": "criteria_matrix", "priority": 1.0},
+        {"family": "split", "variant": "before_after", "priority": 0.88}
+      ],
+      "capabilities": {"editability": "native", "stage_readiness": "medium", "source_fidelity": "high", "supports_annotations": true, "supports_uncertainty": true, "supports_progressive_reveal": true},
+      "base_rendering_risk": 0.15,
+      "tags": ["comparison", "matrix", "tradeoff", "before-after"]
+    },
+    {
+      "id": "risk-matrix",
+      "family": "matrix",
+      "intent": "Map risks, scenarios, or priorities across two dimensions and attach mitigations or implications.",
+      "aliases": ["risk_matrix_with_mitigation", "operational_risk_matrix"],
+      "compatibility": {
+        "roles": ["explore"],
+        "proof_families": ["relational"],
+        "proof_kinds": ["risk"],
+        "delivery_modes": ["meeting", "readable_deck", "document", "hybrid"],
+        "densities": ["medium", "high"],
+        "rhythm_beats": ["advance", "dense"],
+        "requires_proof": true,
+        "supports_multiple_proofs": false
+      },
+      "composition_candidates": [
+        {"family": "matrix", "variant": "risk_matrix_with_mitigation", "priority": 1.0},
+        {"family": "split", "variant": "risk_matrix_plus_actions", "priority": 0.94}
+      ],
+      "capabilities": {"editability": "native", "stage_readiness": "low", "source_fidelity": "high", "supports_annotations": true, "supports_uncertainty": true, "supports_progressive_reveal": false},
+      "base_rendering_risk": 0.13,
+      "tags": ["risk", "matrix", "mitigation"]
+    },
+    {
+      "id": "causal-diagram",
+      "family": "diagram",
+      "intent": "Explain drivers, causal relationships, or conceptual mechanisms with a small directed structure.",
+      "aliases": ["retention_driver_tree", "conceptual_mechanism", "local_inference_mechanism", "mechanism_interpretation"],
+      "compatibility": {
+        "roles": ["explain", "frame"],
+        "proof_families": ["relational", "structural"],
+        "proof_kinds": ["cause_effect", "mechanism"],
+        "delivery_modes": ["live_stage", "meeting", "readable_deck", "classroom", "hybrid"],
+        "densities": ["low", "medium"],
+        "rhythm_beats": ["advance", "breathe"],
+        "requires_proof": true,
+        "supports_multiple_proofs": false
+      },
+      "composition_candidates": [
+        {"family": "layered", "variant": "mechanism_diagram", "priority": 1.0},
+        {"family": "split", "variant": "diagram_with_interpretation", "priority": 0.9}
+      ],
+      "capabilities": {"editability": "native", "stage_readiness": "high", "source_fidelity": "high", "supports_annotations": true, "supports_uncertainty": false, "supports_progressive_reveal": true},
+      "base_rendering_risk": 0.18,
+      "tags": ["cause", "mechanism", "drivers"]
+    },
+    {
+      "id": "architecture-diagram",
+      "family": "diagram",
+      "intent": "Render a structured system or architecture graph at an explicit abstraction level.",
+      "aliases": ["c4_system_context", "c4_current_container", "c4_target_container"],
+      "compatibility": {
+        "roles": ["orient", "explain"],
+        "proof_families": ["structural"],
+        "proof_kinds": ["system", "architecture"],
+        "delivery_modes": ["meeting", "readable_deck", "document", "hybrid"],
+        "densities": ["low", "medium", "high"],
+        "rhythm_beats": ["anchor", "advance", "dense"],
+        "requires_proof": true,
+        "supports_multiple_proofs": false
+      },
+      "composition_candidates": [
+        {"family": "layered", "variant": "architecture_graph", "priority": 1.0},
+        {"family": "center_stage", "variant": "system_context", "priority": 0.96}
+      ],
+      "capabilities": {"editability": "native", "stage_readiness": "medium", "source_fidelity": "high", "supports_annotations": true, "supports_uncertainty": false, "supports_progressive_reveal": true},
+      "base_rendering_risk": 0.24,
+      "tags": ["architecture", "c4", "system", "graph"]
+    },
+    {
+      "id": "sequence-flow",
+      "family": "flow",
+      "intent": "Show a process, method, or interaction sequence with ordered steps and directional relationships.",
+      "aliases": ["checkout_sequence", "study_design_flow"],
+      "compatibility": {
+        "roles": ["explain"],
+        "proof_families": ["temporal", "structural"],
+        "proof_kinds": ["sequence", "process"],
+        "delivery_modes": ["live_stage", "meeting", "readable_deck", "classroom", "hybrid"],
+        "densities": ["medium"],
+        "rhythm_beats": ["advance"],
+        "requires_proof": true,
+        "supports_multiple_proofs": false
+      },
+      "composition_candidates": [
+        {"family": "sequence", "variant": "ordered_flow", "priority": 1.0},
+        {"family": "layered", "variant": "interaction_sequence", "priority": 0.75}
+      ],
+      "capabilities": {"editability": "native", "stage_readiness": "medium", "source_fidelity": "high", "supports_annotations": true, "supports_uncertainty": false, "supports_progressive_reveal": true},
+      "base_rendering_risk": 0.20,
+      "tags": ["sequence", "process", "flow"]
+    },
+    {
+      "id": "milestone-timeline",
+      "family": "timeline",
+      "intent": "Show milestones, rollout, migration phases, availability, or action progression over time.",
+      "aliases": ["phase_gate_roadmap", "action_tracker_sequence", "migration_phase_gates", "launch_availability_sequence"],
+      "compatibility": {
+        "roles": ["act"],
+        "proof_families": ["temporal", "relational"],
+        "proof_kinds": ["milestones", "priority"],
+        "delivery_modes": ["live_stage", "meeting", "readable_deck", "document", "hybrid"],
+        "densities": ["medium"],
+        "rhythm_beats": ["advance"],
+        "requires_proof": true,
+        "supports_multiple_proofs": true
+      },
+      "composition_candidates": [
+        {"family": "sequence", "variant": "phase_gate_timeline", "priority": 1.0}
+      ],
+      "capabilities": {"editability": "native", "stage_readiness": "medium", "source_fidelity": "high", "supports_annotations": true, "supports_uncertainty": false, "supports_progressive_reveal": true},
+      "base_rendering_risk": 0.12,
+      "tags": ["timeline", "milestones", "roadmap", "actions"]
+    },
+    {
+      "id": "product-hero",
+      "family": "product_hero",
+      "intent": "Use a product or artifact as the dominant stage object for reveal, availability, or closing recall.",
+      "aliases": ["product_reveal", "closing_product_availability"],
+      "compatibility": {
+        "roles": ["claim", "close"],
+        "proof_families": ["experiential", "relational", "temporal"],
+        "proof_kinds": ["artifact", "positioning", "milestones"],
+        "delivery_modes": ["live_stage", "hybrid"],
+        "densities": ["zero", "low"],
+        "rhythm_beats": ["climax", "breathe", "anchor"],
+        "requires_proof": true,
+        "supports_multiple_proofs": true
+      },
+      "composition_candidates": [
+        {"family": "full_bleed", "variant": "product_stage", "priority": 1.0},
+        {"family": "center_stage", "variant": "isolated_product", "priority": 0.9}
+      ],
+      "capabilities": {"editability": "mixed", "stage_readiness": "high", "source_fidelity": "high", "supports_annotations": false, "supports_uncertainty": false, "supports_progressive_reveal": true},
+      "base_rendering_risk": 0.16,
+      "tags": ["product", "hero", "reveal", "closing"]
+    },
+    {
+      "id": "demo-screenshot",
+      "family": "screenshot",
+      "intent": "Show a live or captured product experience with a small amount of contextual explanation.",
+      "aliases": ["live_demo_stage"],
+      "compatibility": {
+        "roles": ["evidence"],
+        "proof_families": ["experiential", "documentary"],
+        "proof_kinds": ["demo", "screenshot"],
+        "delivery_modes": ["live_stage", "meeting", "hybrid"],
+        "densities": ["low", "medium"],
+        "rhythm_beats": ["advance", "anchor"],
+        "requires_proof": true,
+        "supports_multiple_proofs": false
+      },
+      "composition_candidates": [
+        {"family": "asymmetric_split", "variant": "demo_with_context", "priority": 1.0},
+        {"family": "full_bleed", "variant": "demo_full_stage", "priority": 0.84}
+      ],
+      "capabilities": {"editability": "mixed", "stage_readiness": "high", "source_fidelity": "preserve_source", "supports_annotations": true, "supports_uncertainty": false, "supports_progressive_reveal": true},
+      "base_rendering_risk": 0.10,
+      "tags": ["demo", "screenshot", "product"]
+    },
+    {
+      "id": "source-figure",
+      "family": "annotated_figure",
+      "intent": "Preserve a source figure while enlarging, cropping, annotating, or highlighting without changing its scientific or factual meaning.",
+      "aliases": ["source_figure_annotated"],
+      "compatibility": {
+        "roles": ["evidence"],
+        "proof_families": ["documentary"],
+        "proof_kinds": ["source_figure"],
+        "delivery_modes": ["live_stage", "meeting", "readable_deck", "document", "classroom"],
+        "densities": ["medium", "high"],
+        "rhythm_beats": ["dense", "advance"],
+        "requires_proof": true,
+        "supports_multiple_proofs": false
+      },
+      "composition_candidates": [
+        {"family": "dominant_visual", "variant": "source_figure_with_annotation", "priority": 1.0}
+      ],
+      "capabilities": {"editability": "mixed", "stage_readiness": "medium", "source_fidelity": "preserve_source", "supports_annotations": true, "supports_uncertainty": true, "supports_progressive_reveal": false},
+      "base_rendering_risk": 0.08,
+      "tags": ["source", "figure", "annotation", "fidelity"]
+    },
+    {
+      "id": "document-evidence",
+      "family": "document",
+      "intent": "Summarize literature, citations, references, or document evidence while keeping provenance visible.",
+      "aliases": ["literature_gap", "reference_list"],
+      "compatibility": {
+        "roles": ["orient", "reference"],
+        "proof_families": ["documentary"],
+        "proof_kinds": ["citation", "document_excerpt"],
+        "delivery_modes": ["live_stage", "classroom", "readable_deck", "document"],
+        "densities": ["medium", "high", "reference"],
+        "rhythm_beats": ["advance", "breathe", "dense"],
+        "requires_proof": true,
+        "supports_multiple_proofs": true
+      },
+      "composition_candidates": [
+        {"family": "editorial", "variant": "document_evidence", "priority": 1.0}
+      ],
+      "capabilities": {"editability": "native", "stage_readiness": "low", "source_fidelity": "preserve_source", "supports_annotations": true, "supports_uncertainty": false, "supports_progressive_reveal": false},
+      "base_rendering_risk": 0.08,
+      "tags": ["document", "citation", "references", "literature"]
+    }
+  ]
+}

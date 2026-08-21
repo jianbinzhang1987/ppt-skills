@@ -1,0 +1,160 @@
+[
+  {
+    "id": "s01",
+    "order": 1,
+    "role": "open",
+    "claim": {"id": "claim.s01", "text": "智能体验，不该等待云端", "importance": "primary"},
+    "purpose": {"audience_should_feel": "现有 AI 体验仍有明显摩擦"},
+    "proof_refs": ["proof.launch_synthesis"],
+    "emphasis": ["不该等待"],
+    "context": {
+      "audience": ["customers", "media"],
+      "decision_relevance": "none",
+      "uncertainty": "none",
+      "fidelity": "strict",
+      "stage": {"reveal": "single_reveal", "motion_intent": "reveal", "presenter_cue_before": "停顿两秒后出现标题"}
+    },
+    "continuity": {"to_slide": "s02", "relation": "continue"}
+  },
+  {
+    "id": "s02",
+    "order": 2,
+    "role": "evidence",
+    "claim": {"id": "claim.s02", "text": "今天的 AI 工作流仍被云端往返延迟打断", "importance": "primary"},
+    "proof_refs": ["proof.latency_problem"],
+    "emphasis": ["云端往返延迟"],
+    "context": {
+      "audience": ["customers", "media"],
+      "decision_relevance": "medium",
+      "uncertainty": "low",
+      "fidelity": "strict",
+      "stage": {"reveal": "progressive", "motion_intent": "compare_change"}
+    },
+    "continuity": {"from_slide": "s01", "to_slide": "s03", "relation": "continue"}
+  },
+  {
+    "id": "s03",
+    "order": 3,
+    "role": "transition",
+    "claim": {"id": "claim.s03", "text": "如果模型就在你的桌面上？", "importance": "primary"},
+    "purpose": {"audience_should_feel": "期待答案揭晓"},
+    "context": {
+      "audience": ["customers", "media"],
+      "decision_relevance": "none",
+      "uncertainty": "none",
+      "fidelity": "normal",
+      "stage": {"reveal": "single_reveal", "motion_intent": "focus_shift", "presenter_cue_after": "停顿后进入产品揭晓"}
+    },
+    "continuity": {"from_slide": "s02", "to_slide": "s04", "relation": "reveal"}
+  },
+  {
+    "id": "s04",
+    "order": 4,
+    "role": "claim",
+    "claim": {"id": "claim.s04", "text": "Meet Nova One", "importance": "primary"},
+    "proof_refs": ["proof.product_artifact"],
+    "emphasis": ["Nova One"],
+    "context": {
+      "audience": ["customers", "media"],
+      "decision_relevance": "high",
+      "uncertainty": "none",
+      "fidelity": "preserve_source",
+      "stage": {"reveal": "single_reveal", "motion_intent": "reveal", "presenter_cue_before": "产品实物同步亮相"}
+    },
+    "continuity": {"from_slide": "s03", "to_slide": "s05", "relation": "zoom", "object_refs": ["nova_one"], "focus_next": ["local_runtime"]}
+  },
+  {
+    "id": "s05",
+    "order": 5,
+    "role": "explain",
+    "claim": {"id": "claim.s05", "text": "Nova One 把关键推理链路留在本地", "importance": "primary"},
+    "proof_refs": ["proof.architecture"],
+    "emphasis": ["本地推理"],
+    "context": {
+      "audience": ["customers", "developers"],
+      "decision_relevance": "medium",
+      "uncertainty": "low",
+      "fidelity": "strict",
+      "abstraction": {"model": "product_runtime", "level": "mechanism"},
+      "stage": {"reveal": "progressive", "motion_intent": "focus_shift"}
+    },
+    "continuity": {"from_slide": "s04", "to_slide": "s06", "relation": "continue", "object_refs": ["nova_one", "local_runtime"]}
+  },
+  {
+    "id": "s06",
+    "order": 6,
+    "role": "evidence",
+    "claim": {"id": "claim.s06", "text": "关键任务的验证响应时间显著低于云端基线", "importance": "primary"},
+    "proof_refs": ["proof.performance"],
+    "context": {
+      "audience": ["customers", "media", "developers"],
+      "decision_relevance": "high",
+      "uncertainty": "low",
+      "fidelity": "strict",
+      "stage": {"reveal": "progressive", "motion_intent": "reveal"}
+    },
+    "continuity": {"from_slide": "s05", "to_slide": "s07", "relation": "continue"}
+  },
+  {
+    "id": "s07",
+    "order": 7,
+    "role": "evidence",
+    "claim": {"id": "claim.s07", "text": "现在，一次完整 AI 工作流可以现场完成", "importance": "primary"},
+    "proof_refs": ["proof.demo"],
+    "context": {
+      "audience": ["customers", "media"],
+      "decision_relevance": "high",
+      "uncertainty": "low",
+      "fidelity": "preserve_source",
+      "stage": {"reveal": "none", "motion_intent": "none", "presenter_cue_before": "切换到现场 Demo", "presenter_cue_after": "Demo 完成后回到主舞台"}
+    },
+    "continuity": {"from_slide": "s06", "to_slide": "s08", "relation": "conclude"}
+  },
+  {
+    "id": "s08",
+    "order": 8,
+    "role": "compare",
+    "claim": {"id": "claim.s08", "text": "Nova One 在本地能力、隐私与开发开放性之间取得更完整的平衡", "importance": "primary"},
+    "proof_refs": ["proof.competitive"],
+    "context": {
+      "audience": ["customers", "media", "developers"],
+      "decision_relevance": "high",
+      "uncertainty": "low",
+      "fidelity": "strict",
+      "stage": {"reveal": "progressive", "motion_intent": "compare_change"}
+    },
+    "continuity": {"from_slide": "s07", "to_slide": "s09", "relation": "continue"}
+  },
+  {
+    "id": "s09",
+    "order": 9,
+    "role": "act",
+    "claim": {"id": "claim.s09", "text": "开发者版、预售与正式上市将分三阶段展开", "importance": "primary"},
+    "proof_refs": ["proof.rollout"],
+    "context": {
+      "audience": ["customers", "media", "partners", "developers"],
+      "decision_relevance": "medium",
+      "uncertainty": "low",
+      "fidelity": "strict",
+      "time": {"period": "launch_window", "compare_to": []},
+      "stage": {"reveal": "progressive", "motion_intent": "reveal"}
+    },
+    "continuity": {"from_slide": "s08", "to_slide": "s10", "relation": "conclude"}
+  },
+  {
+    "id": "s10",
+    "order": 10,
+    "role": "close",
+    "claim": {"id": "claim.s10", "text": "Nova One — AI，离你更近一步", "importance": "primary"},
+    "proof_refs": ["proof.launch_synthesis", "proof.rollout"],
+    "emphasis": ["Nova One"],
+    "context": {
+      "audience": ["customers", "media", "partners", "developers"],
+      "decision_relevance": "medium",
+      "uncertainty": "low",
+      "fidelity": "preserve_source",
+      "stage": {"reveal": "single_reveal", "motion_intent": "continuity", "presenter_cue_after": "保持产品画面，进入现场体验环节"}
+    },
+    "continuity": {"from_slide": "s09", "relation": "conclude", "object_refs": ["nova_one"]}
+  }
+]

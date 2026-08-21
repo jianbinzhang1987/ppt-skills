@@ -1,0 +1,161 @@
+[
+  {
+    "id": "p01.executive_summary",
+    "mode": "synthesis",
+    "family": "relational",
+    "kind": "priority",
+    "supports_claims": ["claim.s01"],
+    "evidence_refs": ["p02.growth_ceiling", "p03.market_opportunity", "p05.option_tradeoff", "p07.financial_case"],
+    "fidelity": {"source_grounded": true, "mode": "derived", "preserve_values": "strict"},
+    "editability": "required",
+    "preferred_expressions": ["executive_answer"]
+  },
+  {
+    "id": "p02.growth_ceiling",
+    "mode": "direct",
+    "family": "quantitative",
+    "kind": "trend",
+    "supports_claims": ["claim.s02"],
+    "source_refs": ["src.finance.history"],
+    "time": {"period": "5Y", "lookback_periods": 5, "compare_to": ["management_target"]},
+    "benchmark": {"type": "target", "label": "Management target"},
+    "uncertainty": {"level": "low", "basis": "observed"},
+    "fidelity": {"source_grounded": true, "mode": "transform_with_constraints", "preserve_values": "strict", "forbidden_transform": ["invent_missing_periods", "alter_scale"]},
+    "editability": "required",
+    "preferred_expressions": ["line_trend", "actual_target_gap"],
+    "forbidden_expressions": ["generic_cards"]
+  },
+  {
+    "id": "p03.market_opportunity",
+    "mode": "direct",
+    "family": "quantitative",
+    "kind": "forecast",
+    "supports_claims": ["claim.s03"],
+    "source_refs": ["src.market.report"],
+    "time": {"period": "2026-2030", "compare_to": ["current_market"]},
+    "uncertainty": {"level": "medium", "basis": "modeled", "assumptions": ["Base-case industry growth assumptions remain valid"]},
+    "fidelity": {"source_grounded": true, "mode": "transform_with_constraints", "preserve_values": "strict", "forbidden_transform": ["invent_segments", "remove_forecast_label"]},
+    "editability": "preferred",
+    "preferred_expressions": ["market_opportunity_chart", "market_composition"]
+  },
+  {
+    "id": "p04.evaluation_criteria",
+    "mode": "direct",
+    "family": "relational",
+    "kind": "priority",
+    "supports_claims": ["claim.s04"],
+    "source_refs": ["src.strategy.principles"],
+    "framework_items": [
+      {"id": "market_attractiveness", "label": "市场吸引力", "priority": 1},
+      {"id": "capability_fit", "label": "能力匹配", "priority": 2},
+      {"id": "capital_efficiency", "label": "资本效率", "priority": 3},
+      {"id": "execution_risk", "label": "执行风险", "priority": 4}
+    ],
+    "fidelity": {"source_grounded": true, "mode": "derived", "preserve_values": "not_applicable"},
+    "editability": "required",
+    "preferred_expressions": ["evaluation_framework"]
+  },
+  {
+    "id": "p05.option_tradeoff",
+    "mode": "direct",
+    "family": "relational",
+    "kind": "tradeoff",
+    "supports_claims": ["claim.s05"],
+    "source_refs": ["src.option.model"],
+    "benchmark": {"type": "custom", "label": "Weighted strategy criteria"},
+    "comparison_model": {
+      "dimensions": [
+        {"id": "market", "label": "市场吸引力", "weight": 0.30, "direction": "higher_better"},
+        {"id": "capability", "label": "能力匹配度", "weight": 0.25, "direction": "higher_better"},
+        {"id": "capital", "label": "资本效率", "weight": 0.25, "direction": "higher_better"},
+        {"id": "risk", "label": "执行风险", "weight": 0.20, "direction": "lower_better"}
+      ],
+      "items": [
+        {"id": "option_a", "label": "方案 A", "values": {"market": 4, "capability": 3, "capital": 2, "risk": 4}, "emphasis": "normal"},
+        {"id": "option_b", "label": "方案 B", "values": {"market": 4, "capability": 4, "capital": 4, "risk": 2}, "emphasis": "primary"},
+        {"id": "option_c", "label": "方案 C", "values": {"market": 3, "capability": 5, "capital": 3, "risk": 3}, "emphasis": "normal"}
+      ]
+    },
+    "uncertainty": {"level": "low", "basis": "observed"},
+    "fidelity": {"source_grounded": true, "mode": "transform_with_constraints", "preserve_values": "strict"},
+    "editability": "required",
+    "preferred_expressions": ["option_score_matrix", "tradeoff_table"]
+  },
+  {
+    "id": "p06.recommendation",
+    "mode": "synthesis",
+    "family": "relational",
+    "kind": "comparison",
+    "supports_claims": ["claim.s06"],
+    "evidence_refs": ["p03.market_opportunity", "p05.option_tradeoff", "p07.financial_case"],
+    "fidelity": {"source_grounded": true, "mode": "derived", "preserve_values": "strict"},
+    "editability": "required",
+    "preferred_expressions": ["recommendation_stage"]
+  },
+  {
+    "id": "p07.financial_case",
+    "mode": "direct",
+    "family": "quantitative",
+    "kind": "forecast",
+    "supports_claims": ["claim.s07"],
+    "source_refs": ["src.financial.model"],
+    "time": {"period": "3Y", "compare_to": ["base_case", "downside", "upside"]},
+    "benchmark": {"type": "target", "label": "Investment hurdle rate"},
+    "uncertainty": {"level": "medium", "basis": "scenario", "scenarios": ["downside", "base", "upside"]},
+    "fidelity": {"source_grounded": true, "mode": "transform_with_constraints", "preserve_values": "strict", "forbidden_transform": ["hide_downside", "invent_payback"]},
+    "editability": "required",
+    "preferred_expressions": ["scenario_return_chart", "financial_case"]
+  },
+  {
+    "id": "p08.risk_scenarios",
+    "mode": "direct",
+    "family": "relational",
+    "kind": "risk",
+    "supports_claims": ["claim.s08"],
+    "source_refs": ["src.risk.register"],
+    "risk_model": {
+      "axes": {
+        "probability": {"label": "发生概率", "scale_max": 5},
+        "impact": {"label": "业务影响", "scale_max": 5}
+      },
+      "items": [
+        {"id": "adoption", "label": "客户采用速度低于预期", "probability": 3, "impact": 4, "mitigation": "阶段化验证客户需求", "indicator": "试点转化率", "exit_condition": "连续两个 Gate 未达到最低转化阈值", "status": "mitigating"},
+        {"id": "capability", "label": "关键能力建设慢于计划", "probability": 3, "impact": 3, "mitigation": "提前补齐关键岗位与合作能力", "indicator": "关键岗位到位率", "status": "mitigating"},
+        {"id": "capital", "label": "资本消耗超过阶段预算", "probability": 2, "impact": 5, "mitigation": "按 Gate 释放投资", "indicator": "阶段现金消耗", "exit_condition": "超出阶段预算上限", "status": "open"}
+      ]
+    },
+    "uncertainty": {"level": "medium", "basis": "estimated"},
+    "fidelity": {"source_grounded": true, "mode": "derived", "preserve_values": "strict"},
+    "editability": "required",
+    "preferred_expressions": ["risk_matrix", "risk_scenario_map"]
+  },
+  {
+    "id": "p09.roadmap",
+    "mode": "direct",
+    "family": "temporal",
+    "kind": "milestones",
+    "supports_claims": ["claim.s09"],
+    "source_refs": ["src.implementation.plan"],
+    "time": {"period": "18M", "compare_to": ["phase_gates"]},
+    "temporal_items": [
+      {"id": "phase1", "label": "验证客户需求与单位经济模型", "order": 1, "start": "M0", "end": "M6", "phase": "Validate", "gate": true, "status": "planned"},
+      {"id": "phase2", "label": "扩大经过验证的商业模式", "order": 2, "start": "M6", "end": "M12", "phase": "Scale", "gate": true, "status": "planned"},
+      {"id": "phase3", "label": "扩展产品与渠道组合", "order": 3, "start": "M12", "end": "M18", "phase": "Expand", "gate": true, "status": "planned"}
+    ],
+    "uncertainty": {"level": "low", "basis": "estimated"},
+    "fidelity": {"source_grounded": true, "mode": "derived", "preserve_values": "strict"},
+    "editability": "required",
+    "preferred_expressions": ["phase_gate_roadmap"]
+  },
+  {
+    "id": "p10.decision",
+    "mode": "reference",
+    "family": "relational",
+    "kind": "priority",
+    "supports_claims": ["claim.s10"],
+    "evidence_refs": ["p06.recommendation"],
+    "fidelity": {"source_grounded": true, "mode": "derived", "preserve_values": "strict"},
+    "editability": "required",
+    "preferred_expressions": ["decision_summary"]
+  }
+]

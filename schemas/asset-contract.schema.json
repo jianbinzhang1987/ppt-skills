@@ -1,0 +1,108 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ppt-skills.local/schemas/asset-contract.schema.json",
+  "title": "Compiled Visual Asset Contract",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "slide_id",
+    "expression_id",
+    "asset_kind",
+    "semantic_proof_ref",
+    "asset_proof_ref",
+    "region_bindings",
+    "asset_binding",
+    "fit",
+    "transforms",
+    "annotations",
+    "generated_replacement",
+    "fidelity"
+  ],
+  "properties": {
+    "schema_version": {"const": "0.1.0"},
+    "slide_id": {"type": "string", "pattern": "^s[0-9]{2,}$"},
+    "expression_id": {"enum": ["source-figure", "demo-screenshot", "product-hero"]},
+    "asset_kind": {"enum": ["source_figure", "screenshot", "product_render"]},
+    "semantic_proof_ref": {"type": "string", "minLength": 1},
+    "asset_proof_ref": {"type": "string", "minLength": 1},
+    "region_bindings": {
+      "type": "object",
+      "minProperties": 1,
+      "additionalProperties": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["content"],
+        "properties": {
+          "content": {"type": "string", "minLength": 1},
+          "required": {"type": "boolean"}
+        }
+      }
+    },
+    "asset_binding": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["source_ref", "source_type", "origin", "trust_level", "verified", "attribution_required", "status"],
+      "properties": {
+        "source_ref": {"type": "string", "minLength": 1},
+        "source_type": {"const": "image"},
+        "origin": {"type": "object"},
+        "locator": {"type": "object"},
+        "trust_level": {"enum": ["authoritative", "high", "medium", "low"]},
+        "verified": {"type": "boolean"},
+        "attribution_required": {"type": "boolean"},
+        "usage": {"enum": ["internal", "licensed", "public", "unknown"]},
+        "status": {"enum": ["registry_only", "source_resolved"]}
+      }
+    },
+    "fit": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["target_region", "mode", "focal_policy"],
+      "properties": {
+        "target_region": {"const": "primary"},
+        "mode": {"enum": ["contain", "cover", "full_bleed"]},
+        "focal_policy": {"enum": ["preserve_full_asset", "preserve_product_geometry", "preserve_interface_content"]},
+        "background_removal": {"type": "boolean"}
+      }
+    },
+    "transforms": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["allowed", "forbidden"],
+      "properties": {
+        "allowed": {"type": "array", "uniqueItems": true, "items": {"type": "string"}},
+        "forbidden": {"type": "array", "uniqueItems": true, "items": {"type": "string"}}
+      }
+    },
+    "annotations": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["allowed", "preserve_source_labels"],
+      "properties": {
+        "allowed": {"type": "boolean"},
+        "target_region": {"type": "string"},
+        "preserve_source_labels": {"type": "boolean"}
+      }
+    },
+    "generated_replacement": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["allowed"],
+      "properties": {
+        "allowed": {"const": false},
+        "reason": {"type": "string"}
+      }
+    },
+    "fidelity": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["source_grounded", "preserve_asset_content", "preserve_values"],
+      "properties": {
+        "source_grounded": {"const": true},
+        "preserve_asset_content": {"const": true},
+        "preserve_values": {"enum": ["strict", "normal", "not_applicable"]}
+      }
+    }
+  }
+}

@@ -1,0 +1,37 @@
+[
+  {
+    "id": "action.retention_program",
+    "text": "针对中型客户启动 90 天续费挽回计划",
+    "owners": ["Customer Success"],
+    "status": "at_risk",
+    "priority": "critical",
+    "due": "2026-09-30",
+    "phase": "H2 recovery",
+    "proof_refs": ["proof.retention_trend", "proof.driver_tree"],
+    "source_refs": ["src.qbr.actions"],
+    "notes": "优先覆盖即将到期且使用深度下降的中型客户。"
+  },
+  {
+    "id": "action.pricing_adjustment",
+    "text": "完成中型客户续费价格与打包策略调整",
+    "owners": ["Revenue Operations", "Sales"],
+    "status": "on_track",
+    "priority": "high",
+    "due": "2026-09-15",
+    "phase": "H2 recovery",
+    "proof_refs": ["proof.segment_comparison", "proof.driver_tree"],
+    "source_refs": ["src.qbr.actions"]
+  },
+  {
+    "id": "action.reliability_sprint",
+    "text": "集中修复影响续费的前三项平台可靠性问题",
+    "owners": ["Platform Engineering"],
+    "status": "blocked",
+    "priority": "critical",
+    "due": "2026-10-15",
+    "phase": "H2 recovery",
+    "proof_refs": ["proof.driver_tree", "proof.risk_register"],
+    "source_refs": ["src.qbr.actions"],
+    "notes": "需要从新功能路线图中重新分配工程容量。"
+  }
+]

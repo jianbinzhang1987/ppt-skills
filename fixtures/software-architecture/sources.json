@@ -1,0 +1,65 @@
+[
+  {
+    "id": "src.arch.inventory",
+    "type": "document",
+    "title": "核心交易平台现状架构清单",
+    "origin": {"path": "inputs/current-architecture.md", "author": "Architecture Team"},
+    "locator": {"section": "System inventory"},
+    "trust": {"level": "authoritative", "verified": true},
+    "rights": {"usage": "internal", "attribution_required": false}
+  },
+  {
+    "id": "src.arch.performance",
+    "type": "workbook",
+    "title": "核心交易链路性能与故障画像",
+    "origin": {"path": "inputs/performance-profile.xlsx", "author": "SRE"},
+    "locator": {"sheet": "Checkout", "range": "A1:L42"},
+    "trust": {"level": "authoritative", "verified": true},
+    "rights": {"usage": "internal", "attribution_required": false}
+  },
+  {
+    "id": "src.arch.principles",
+    "type": "document",
+    "title": "目标架构原则与约束",
+    "origin": {"path": "inputs/architecture-principles.md", "author": "Architecture Board"},
+    "locator": {"section": "Decision principles"},
+    "trust": {"level": "authoritative", "verified": true},
+    "rights": {"usage": "internal", "attribution_required": false}
+  },
+  {
+    "id": "src.arch.target",
+    "type": "document",
+    "title": "目标交易平台架构设计",
+    "origin": {"path": "inputs/target-architecture.md", "author": "Platform Architecture"},
+    "locator": {"section": "Container model"},
+    "trust": {"level": "authoritative", "verified": true},
+    "rights": {"usage": "internal", "attribution_required": false}
+  },
+  {
+    "id": "src.arch.prototype",
+    "type": "workbook",
+    "title": "目标架构原型性能验证",
+    "origin": {"path": "inputs/prototype-benchmark.xlsx", "author": "Performance Lab"},
+    "locator": {"sheet": "Validated", "range": "A1:J30"},
+    "trust": {"level": "high", "verified": true},
+    "rights": {"usage": "internal", "attribution_required": false}
+  },
+  {
+    "id": "src.arch.migration",
+    "type": "document",
+    "title": "分阶段迁移与回滚计划",
+    "origin": {"path": "inputs/migration-plan.md", "author": "Platform PMO"},
+    "locator": {"section": "Phase gates"},
+    "trust": {"level": "authoritative", "verified": true},
+    "rights": {"usage": "internal", "attribution_required": false}
+  },
+  {
+    "id": "src.arch.security",
+    "type": "document",
+    "title": "目标架构安全评审结论",
+    "origin": {"path": "inputs/security-review.md", "author": "Security"},
+    "locator": {"section": "Trust boundaries"},
+    "trust": {"level": "authoritative", "verified": true},
+    "rights": {"usage": "internal", "attribution_required": false}
+  }
+]

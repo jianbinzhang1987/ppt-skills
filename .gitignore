@@ -1,0 +1,19 @@
+# macOS
+.DS_Store
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Node
+node_modules/
+
+# Editors & IDE
+.idea/
+.vscode/
+
+# Logs & temp
+*.log
+tmp/

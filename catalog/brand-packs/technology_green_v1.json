@@ -1,0 +1,38 @@
+{
+  "schema_version": "0.1.0",
+  "id": "technology_green_v1",
+  "family": "technology_green",
+  "identity": {"name": "Technology Green", "logo_policy": {"usage": "minimal", "allowed_positions": ["bottom_right"]}},
+  "tokens": {
+    "colors": {"brand_primary": "#0E6B50", "brand_accent": "#22A06B", "text_primary": "#13221C", "text_secondary": "#5A6A63", "surface": "#F6FAF8", "surface_alt": "#EAF4EF", "line": "#CDDCD4", "positive": "#168257", "warning": "#A86B1E", "critical": "#A13F48"},
+    "typography": {
+      "display": {"family": "Inter", "fallback": ["PingFang SC", "Microsoft YaHei", "Arial"], "weight": 700},
+      "title": {"family": "Inter", "fallback": ["PingFang SC", "Microsoft YaHei", "Arial"], "weight": 600},
+      "body": {"family": "Inter", "fallback": ["PingFang SC", "Microsoft YaHei", "Arial"], "weight": 400},
+      "caption": {"family": "Inter", "fallback": ["PingFang SC", "Microsoft YaHei", "Arial"], "weight": 400},
+      "mono": {"family": "SF Mono", "fallback": ["Menlo", "monospace"], "weight": 400}
+    },
+    "spacing": {"xs": 0.016, "sm": 0.03, "md": 0.048, "lg": 0.072},
+    "radius": {"panel": 0.01},
+    "shadow_policy": "minimal"
+  },
+  "visual_grammar": {
+    "composition": {"symmetry": "medium", "asymmetry": "medium", "preferred_families": ["layered", "dominant_visual", "split", "asymmetric_split", "sequence", "matrix"], "discouraged_families": ["radial"]},
+    "whitespace": "high",
+    "visual_noise": "low",
+    "container": {"card_usage": "low", "preferred": ["open_regions", "system_boundaries", "quiet_rules"], "discouraged": ["glass_panels", "decorative_cards"]},
+    "hierarchy": {"headline_dominance": "high", "metric_scale": "large"},
+    "backgrounds": {"dominant": "light", "dark_slide_roles": ["transition", "close"]}
+  },
+  "data_visualization": {
+    "charts": {"palette_mode": "semantic", "gridlines": "minimal", "legend": "direct_label", "three_d": false},
+    "tables": {"vertical_rules": false, "zebra_rows": false, "header_style": "quiet_fill"},
+    "diagrams": {"line_weight": "medium", "arrow_style": "directional", "semantic_color_usage": "medium"}
+  },
+  "imagery": {
+    "photography": {"preferred": ["technical_context", "real_environment", "clean_macro"], "forbidden": ["generic_stock", "neon_ai_cliche", "busy_collage"]},
+    "generated_images": {"allowed_roles": ["atmosphere", "concept_art", "hero_background"], "forbidden_roles": ["architecture_evidence", "benchmark", "source_evidence", "screenshot"]}
+  },
+  "iconography": {"usage": "medium", "style": "technical_outline", "stroke_weight": 1.5},
+  "language": {"tone": ["technical", "clear", "modern", "credible"], "title_style": "assertion", "max_title_chars_zh": 26, "preferred_terms": {}, "forbidden_terms": ["黑科技", "颠覆一切", "无敌"]}
+}

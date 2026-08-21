@@ -1,0 +1,54 @@
+{
+  "schema_version": "0.1.0",
+  "policy_version": "2026.08.17-v1",
+  "delivery": {
+    "live_stage": {
+      "max_title_lines": 2,
+      "min_body_font_pt": 18,
+      "max_consecutive_dense": 1,
+      "max_same_composition_consecutive": 2
+    },
+    "meeting": {
+      "max_title_lines": 2,
+      "min_body_font_pt": 15,
+      "max_consecutive_dense": 2,
+      "max_same_composition_consecutive": 2
+    },
+    "readable_deck": {
+      "max_title_lines": 2,
+      "min_body_font_pt": 13,
+      "max_consecutive_dense": 2,
+      "max_same_composition_consecutive": 2
+    },
+    "document": {
+      "max_title_lines": 3,
+      "min_body_font_pt": 11,
+      "max_consecutive_dense": 3,
+      "max_same_composition_consecutive": 3
+    },
+    "classroom": {
+      "max_title_lines": 2,
+      "min_body_font_pt": 17,
+      "max_consecutive_dense": 2,
+      "max_same_composition_consecutive": 2
+    },
+    "hybrid": {
+      "max_title_lines": 2,
+      "min_body_font_pt": 15,
+      "max_consecutive_dense": 2,
+      "max_same_composition_consecutive": 2
+    }
+  },
+  "whitespace": {
+    "low": {"body_density": "compact", "target_breathe_ratio": 0.05},
+    "medium": {"body_density": "normal", "target_breathe_ratio": 0.10},
+    "high": {"body_density": "normal", "target_breathe_ratio": 0.16},
+    "very_high": {"body_density": "spacious", "target_breathe_ratio": 0.22}
+  },
+  "legend": {
+    "none": "forbidden",
+    "direct_label": "preferred",
+    "compact_legend": "allowed",
+    "standard": "allowed"
+  }
+}

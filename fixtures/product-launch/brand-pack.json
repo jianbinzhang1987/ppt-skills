@@ -1,0 +1,69 @@
+{
+  "schema_version": "0.1.0",
+  "id": "product_launch_dark_v1",
+  "family": "product_launch_dark",
+  "identity": {
+    "name": "Product Launch Dark",
+    "logo_policy": {"usage": "minimal", "allowed_positions": ["bottom_right"]}
+  },
+  "tokens": {
+    "colors": {
+      "brand_primary": "#F2F4F7",
+      "brand_accent": "#7EE8FF",
+      "text_primary": "#F8FAFC",
+      "text_secondary": "#9AA4B2",
+      "surface": "#080B10",
+      "surface_alt": "#111722",
+      "line": "#263041"
+    },
+    "typography": {
+      "display": {"family": "SF Pro Display", "fallback": ["Arial"], "weight": 700},
+      "title": {"family": "SF Pro Display", "fallback": ["Arial"], "weight": 600},
+      "body": {"family": "SF Pro Text", "fallback": ["Arial"], "weight": 400},
+      "caption": {"family": "SF Pro Text", "fallback": ["Arial"], "weight": 400}
+    },
+    "spacing": {"xs": 0.02, "sm": 0.035, "md": 0.06, "lg": 0.10},
+    "radius": {"panel": 0.02},
+    "shadow_policy": "minimal"
+  },
+  "visual_grammar": {
+    "composition": {
+      "symmetry": "low",
+      "asymmetry": "high",
+      "preferred_families": ["full_bleed", "center_stage", "dominant_visual", "asymmetric_split", "layered"],
+      "discouraged_families": ["grid"]
+    },
+    "whitespace": "very_high",
+    "visual_noise": "low",
+    "container": {
+      "card_usage": "none",
+      "preferred": ["open_regions", "full_bleed_media", "floating_label"],
+      "discouraged": ["floating_cards", "dashboard_panels"]
+    },
+    "hierarchy": {"headline_dominance": "very_high", "metric_scale": "hero"},
+    "backgrounds": {"dominant": "dark", "dark_slide_roles": ["open", "claim", "transition", "close", "evidence"]}
+  },
+  "data_visualization": {
+    "charts": {"palette_mode": "brand", "gridlines": "none", "legend": "direct_label", "three_d": false},
+    "tables": {"vertical_rules": false, "zebra_rows": false, "header_style": "minimal"},
+    "diagrams": {"line_weight": "light", "arrow_style": "clean", "semantic_color_usage": "medium"}
+  },
+  "imagery": {
+    "photography": {
+      "preferred": ["cinematic", "high_contrast", "product_macro", "real_context"],
+      "forbidden": ["generic_stock", "busy_collage"]
+    },
+    "generated_images": {
+      "allowed_roles": ["atmosphere", "concept_art", "hero_background"],
+      "forbidden_roles": ["factual_chart", "benchmark", "source_evidence"]
+    }
+  },
+  "iconography": {"usage": "low", "style": "minimal_outline", "stroke_weight": 1.25},
+  "language": {
+    "tone": ["confident", "minimal", "product_led"],
+    "title_style": "mixed",
+    "max_title_chars_zh": 18,
+    "preferred_terms": {},
+    "forbidden_terms": ["赋能", "重塑一切", "遥遥领先"]
+  }
+}

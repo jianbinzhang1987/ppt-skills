@@ -1,0 +1,154 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ppt-skills.local/schemas/message-contract.schema.json",
+  "title": "Compiled Message / Decision Contract",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "slide_id",
+    "expression_id",
+    "message_kind",
+    "content_status",
+    "region_bindings",
+    "content",
+    "delivery",
+    "fidelity"
+  ],
+  "properties": {
+    "schema_version": {"const": "0.1.0"},
+    "slide_id": {"type": "string", "pattern": "^s[0-9]{2,}$"},
+    "expression_id": {
+      "enum": ["stage-statement", "executive-summary", "executive-answer", "recommendation-summary", "decision-ask"]
+    },
+    "message_kind": {
+      "enum": ["statement", "question", "executive_summary", "executive_answer", "recommendation", "decision"]
+    },
+    "content_status": {"enum": ["resolved", "semantic_only"]},
+    "region_bindings": {
+      "type": "object",
+      "minProperties": 1,
+      "additionalProperties": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["content", "required"],
+        "properties": {
+          "content": {"type": "string", "minLength": 1},
+          "required": {"type": "boolean"}
+        }
+      }
+    },
+    "content": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["claim"],
+      "properties": {
+        "claim": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["id", "text"],
+          "properties": {
+            "id": {"type": "string", "minLength": 1},
+            "text": {"type": "string", "minLength": 1}
+          }
+        },
+        "purpose": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "audience_should_understand": {"type": "string"},
+            "audience_should_feel": {"type": "string"},
+            "audience_should_do": {"type": "string"}
+          }
+        },
+        "evidence_refs": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {"type": "string", "minLength": 1}
+        },
+        "source_refs": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {"type": "string", "minLength": 1}
+        },
+        "decision": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["question", "asks"],
+          "properties": {
+            "question": {"type": "string", "minLength": 1},
+            "recommendation": {"type": "string"},
+            "asks": {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": ["id", "label"],
+                "properties": {
+                  "id": {"type": "string", "minLength": 1},
+                  "label": {"type": "string", "minLength": 1},
+                  "action_ref": {"type": "string"}
+                }
+              }
+            },
+            "investment": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["amount", "currency"],
+              "properties": {
+                "amount": {"type": "number", "minimum": 0},
+                "currency": {"type": "string", "pattern": "^[A-Z]{3}$"}
+              }
+            }
+          }
+        },
+        "actions": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["id", "text", "owners", "status"],
+            "properties": {
+              "id": {"type": "string"},
+              "text": {"type": "string"},
+              "owners": {"type": "array", "items": {"type": "string"}},
+              "status": {"type": "string"},
+              "priority": {"type": "string"},
+              "due": {"type": "string"}
+            }
+          }
+        }
+      }
+    },
+    "delivery": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["mode", "stage_intent"],
+      "properties": {
+        "mode": {"enum": ["live_stage", "meeting", "readable_deck", "document", "classroom", "hybrid"]},
+        "stage_intent": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["reveal", "motion_intent"],
+          "properties": {
+            "reveal": {"enum": ["none", "progressive", "single_reveal"]},
+            "motion_intent": {"enum": ["none", "reveal", "continuity", "compare_change", "focus_shift"]},
+            "presenter_cue_before": {"type": "string"},
+            "presenter_cue_after": {"type": "string"}
+          }
+        }
+      }
+    },
+    "fidelity": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["preserve_claim_text", "allow_generated_support_copy", "evidence_refs_are_display_copy"],
+      "properties": {
+        "preserve_claim_text": {"const": true},
+        "allow_generated_support_copy": {"const": false},
+        "evidence_refs_are_display_copy": {"const": false}
+      }
+    }
+  }
+}
